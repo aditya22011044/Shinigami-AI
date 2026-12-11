@@ -1,0 +1,57 @@
+{
+  "model_id": "modern_ai",
+  "display_name": "Modern AI Detector (SwinV2)",
+  "architecture": "hf_ai_image_classifier",
+  "model_version": "1.0.0",
+  "hf_repo_id": "haywoodsloan/ai-image-detector-deploy",
+  "local_dir": "hf_model",
+  "class_to_idx": {
+    "authentic": 0,
+    "ai_generated": 1
+  },
+  "input_size": [
+    256,
+    256
+  ],
+  "resize_strategy": "hf_processor",
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "checkpoint_filename": "hf_model/model.safetensors",
+  "sha256": "",
+  "calibration_temperature": null,
+  "decision_thresholds": {
+    "authentic": 0.25,
+    "ai_generated": 0.75
+  },
+  "dataset_info": {
+    "source": "HuggingFace: haywoodsloan/ai-image-detector-deploy (SwinV2)",
+    "purpose": "Second-stage generalist detector for modern diffusion/generative models, used after the GAN-specialist gate reports authentic."
+  },
+  "validation_metrics": {
+    "check_set": {
+      "ai_test.jpeg": 0.98,
+      "ai_test3.jpeg": 1.0,
+      "ai_test_2.png": 0.997,
+      "Passport_photo.jpg": 0.001
+    },
+    "stylegan3_domain": {
+      "fake_recall": 0.72,
+      "real_false_positive_rate": 0.37
+    }
+  },
+  "test_metrics": null,
+  "limitations": [
+    "Generalist transformer classifier trained on a broad 'artificial vs real' web corpus; it is not a GAN-family specialist.",
+    "Probabilities are uncalibrated raw softmax outputs and must not be treated as calibrated statistical confidence.",
+    "Label semantics are resolved dynamically from the checkpoint config (id2label) and mapped to 0=authentic, 1=ai_generated.",
+    "Generator-tool attribution is derived from descriptive metadata only and cannot be cryptographically proven."
+  ]
+}

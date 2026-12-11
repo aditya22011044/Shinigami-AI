@@ -70,6 +70,17 @@ export interface ImageUploadResponse {
   created_at: string;
 }
 
+export interface CascadeStage {
+  stage: string;
+  model_id: string;
+  model_name: string;
+  status: string;
+  prediction?: string | null;
+  generator_family?: string | null;
+  ai_probability?: number | null;
+  authentic_probability?: number | null;
+}
+
 export interface DetectionResult {
   status: string;
   model_id: string;
@@ -78,6 +89,10 @@ export interface DetectionResult {
   architecture?: string | null;
   prediction?: "likely_authentic" | "likely_ai_generated" | "inconclusive" | null;
   raw_label?: string | null;
+  detection_mode?: "cascade" | "single_model" | null;
+  generator_family?: "gan" | "modern_ai" | "real" | "unknown" | null;
+  generator_attribution?: string | null;
+  cascade_stages?: CascadeStage[];
   authentic_probability?: number | null;
   ai_probability?: number | null;
   raw_authentic_probability?: number | null;

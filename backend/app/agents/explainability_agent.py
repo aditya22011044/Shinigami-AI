@@ -15,7 +15,9 @@ from app.services.gradcam import generate_gradcam_artifacts
 def explainability_agent_node(state: InvestigationState) -> dict[str, Any]:
     analysis_id = state["analysis_id"]
     image_id = state["image_id"]
-    model_id = state["selected_model"]
+    # Prefer the model that actually produced the cascade decision so that Grad-CAM
+    # highlights the winning detector; fall back to the requested model.
+    model_id = (state.get("detection_result") or {}).get("model_id") or state["selected_model"]
     cfg = state.get("analysis_configuration") or {}
     events = get_event_manager()
     settings = get_settings()

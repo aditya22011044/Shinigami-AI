@@ -30,6 +30,9 @@ def test_env(tmp_path, monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "disabled")
     monkeypatch.setenv("MAX_UPLOAD_MB", "5")
     monkeypatch.setenv("MAX_IMAGE_PIXELS", "2000000")
+    # Cascade routing is exercised by its own dedicated unit tests; keep the
+    # existing single-model agent/API tests deterministic here.
+    monkeypatch.setenv("ENABLE_CASCADE_DETECTION", "false")
 
     # Reset singletons before importing/creating app
     import app.config as cfg_mod

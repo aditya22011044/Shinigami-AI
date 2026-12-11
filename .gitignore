@@ -32,4 +32,5 @@ checkpoints/**/*.safetensors
 
 # Data
 Data/
+check/
 *.log

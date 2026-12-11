@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     AUTHENTIC_THRESHOLD: float = Field(default=0.25, ge=0.01, le=0.49)
     AI_GENERATED_THRESHOLD: float = Field(default=0.75, ge=0.51, le=0.99)
 
+    # Cascade detection: run the GAN-specialist gate first; only if it reports
+    # authentic, fall through to the modern-AI transformer detector.
+    ENABLE_CASCADE_DETECTION: bool = True
+    GAN_GATE_MODEL: str = "convnext_tiny"
+    MODERN_AI_MODEL: str = "modern_ai"
+
     LLM_PROVIDER: Literal["disabled", "openai", "azure_openai", "ollama", "nvidia"] = "disabled"
     LLM_MODEL: str = ""
     OPENAI_API_KEY: str = ""
@@ -142,6 +148,7 @@ class Settings(BaseSettings):
             self.checkpoint_path / "efficientnet",
             self.checkpoint_path / "convnext",
             self.checkpoint_path / "vit",
+            self.checkpoint_path / "modern_ai",
         ]:
             d.mkdir(parents=True, exist_ok=True)
 

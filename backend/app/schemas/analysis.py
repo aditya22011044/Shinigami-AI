@@ -44,6 +44,10 @@ class DetectionResultSchema(BaseModel):
     architecture: Optional[str] = None
     prediction: Optional[Literal["likely_authentic", "likely_ai_generated", "inconclusive"]] = None
     raw_label: Optional[str] = None
+    detection_mode: Optional[Literal["cascade", "single_model"]] = None
+    generator_family: Optional[Literal["gan", "modern_ai", "real", "unknown"]] = None
+    generator_attribution: Optional[str] = None
+    cascade_stages: list[dict[str, Any]] = Field(default_factory=list)
     authentic_probability: Optional[float] = None
     ai_probability: Optional[float] = None
     raw_authentic_probability: Optional[float] = None

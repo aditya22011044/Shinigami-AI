@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { AlertTriangle, ChevronDown, ChevronUp, Cpu, ShieldAlert, ShieldCheck } from "lucide-react";
+import { AlertTriangle, ChevronDown, ChevronUp, Cpu, GitBranch, ShieldAlert, ShieldCheck } from "lucide-react";
 import { GlassCard, LoadingSkeleton, SectionHeader, StatusPill } from "@/components/shared/UIPrimitives";
 import type { DetectionResult } from "@/types/api";
-import { formatDurationMs, formatPercent } from "@/utils/format";
+import { cn, formatDurationMs, formatPercent } from "@/utils/format";
 
 interface DetectionResultCardProps {
   detection?: DetectionResult | null;
@@ -66,6 +66,20 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
       : detection?.status === "failed" || detection?.status === "invalid_checkpoint"
       ? "failed"
       : "unverified";
+
+  const family = detection?.generator_family;
+  const familyLabel: Record<string, string> = {
+    gan: "AI-Generated · GAN family",
+    modern_ai: "AI-Generated · Modern AI tool",
+    real: "Real / Authentic",
+    unknown: "Inconclusive generator family",
+  };
+  const familyColor: Record<string, string> = {
+    gan: "border-pink-500/40 bg-pink-500/10 text-pink-200",
+    modern_ai: "border-fuchsia-500/40 bg-fuchsia-500/10 text-fuchsia-200",
+    real: "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
+    unknown: "border-amber-500/40 bg-amber-500/10 text-amber-200",
+  };
 
   return (
     <GlassCard className="h-full flex flex-col">
@@ -258,6 +272,47 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
                 {showDetails ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
               </button>
             </div>
+
+            {detection?.detection_mode === "cascade" && (
+              <div className="rounded-xl bg-[#0D1320] border border-[#283344] p-3 space-y-2">
+                <div className="flex items-center gap-2 text-[11px] text-[#64748B]">
+                  <GitBranch className="w-3.5 h-3.5 text-cyan-400" />
+                  <span className="font-semibold uppercase tracking-wider">Cascade Routing</span>
+                </div>
+                {family && (
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-medium",
+                      familyColor[family] || familyColor.unknown
+                    )}
+                  >
+                    {familyLabel[family] || family}
+                  </span>
+                )}
+                {detection.generator_attribution && (
+                  <p className="text-[11px] text-[#A7B3C8] leading-snug">{detection.generator_attribution}</p>
+                )}
+                {detection.cascade_stages && detection.cascade_stages.length > 0 && (
+                  <div className="space-y-1 pt-1 border-t border-[#283344]/60">
+                    {detection.cascade_stages.map((s, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#A7B3C8]"
+                      >
+                        <span className="truncate">
+                          {s.stage === "gan_gate" ? "1 · GAN gate" : "2 · Modern-AI"} · {s.model_name}
+                        </span>
+                        <span className="shrink-0">
+                          {s.status === "completed" && s.ai_probability != null
+                            ? `${(s.prediction || "—").replace(/_/g, " ")} (AI ${(s.ai_probability * 100).toFixed(1)}%)`
+                            : s.status.replace(/_/g, " ")}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {showDetails && (
               <div className="rounded-xl bg-[#0D1320] border border-[#283344] p-3 text-xs space-y-1.5 text-[#A7B3C8]">

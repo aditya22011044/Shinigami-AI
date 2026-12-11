@@ -47,16 +47,20 @@ evidence_references (list of valid evidence_id strings).
 
 
 # Built-in NVIDIA NIM fallback chain (tried in order until one succeeds).
+# Measured on the FULL forensic JSON prompt (2026-12-11), valid JSON + latency:
+#   minimax-m3.1-flash 12.8s OK | super-vl-120b 21.2s OK | lightning-30b 33.7s OK | ultra-550b 85.2s OK
+#   bolt-e4b FAILS (returns a non-string in `limitations` -> schema error), and
+#   kimi-k3.1-pro / mistral-large-4-1t / step-5-preview stall and time out (~135s each),
+#   so those are kept only as last-resort entries after every known-good model.
 DEFAULT_NVIDIA_MODELS = [
+    "minimaxai/minimax-m3.1-flash",
     "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "nvidia/nemotron-3.5-lightning-30b-a3b",
     "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3.5-bolt-e4b",
     "moonshotai/kimi-k3.1-pro",
     "mistralai/mistral-large-4-1t-a52b",
-    "nvidia/nemotron-3.5-bolt-e4b",
-    "minimaxai/minimax-m3.1-flash",
     "stepfun-ai/step-5-preview",
-    "z-ai/glm-5.3-flash",
 ]
 
 
@@ -395,6 +399,7 @@ def generate_llm_explanation(
                 api_key=settings.NVIDIA_API_KEY,
                 base_url=settings.NVIDIA_BASE_URL or None,
                 timeout=float(settings.AGENT_TIMEOUT_SECONDS),
+                max_retries=0,
             )
             model_chain = _resolve_nvidia_models(settings)
             errors: list[str] = []
@@ -527,6 +532,7 @@ def test_llm_connection(settings: Optional[Settings] = None) -> LLMTestResponse:
                 api_key=settings.NVIDIA_API_KEY,
                 base_url=settings.NVIDIA_BASE_URL or None,
                 timeout=10.0,
+                max_retries=0,
             )
             errors: list[str] = []
             for model_name in _resolve_nvidia_models(settings):

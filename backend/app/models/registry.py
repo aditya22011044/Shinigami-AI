@@ -9,6 +9,7 @@ from app.config import Settings, get_settings
 from app.models.base import BaseAIDetector
 from app.models.convnext import ConvNeXtTinyDetector
 from app.models.efficientnet import EfficientNetB0Detector
+from app.models.modern_ai import HuggingFaceModernDetector
 from app.models.vit import ViTB16Detector
 from app.schemas.common import ModelInfoResponse
 
@@ -38,6 +39,7 @@ class ModelRegistry:
             "efficientnet_b0": EfficientNetB0Detector(ckpt_root / "efficientnet", self.device),
             "convnext_tiny": ConvNeXtTinyDetector(ckpt_root / "convnext", self.device),
             "vit_b_16": ViTB16Detector(ckpt_root / "vit", self.device),
+            "modern_ai": HuggingFaceModernDetector(ckpt_root / "modern_ai", self.device),
         }
 
     def get(self, model_id: str) -> Optional[BaseAIDetector]:

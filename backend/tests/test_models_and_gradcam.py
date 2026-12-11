@@ -11,7 +11,7 @@ def test_model_registry_missing_and_invalid_checkpoint(client, test_env):
     models_resp = client.get("/api/models")
     assert models_resp.status_code == 200
     models = models_resp.json()
-    assert len(models) == 3
+    assert len(models) == 4
     assert all(m["status"] == "model_not_configured" for m in models)
 
     # Create invalid class mapping manifest
