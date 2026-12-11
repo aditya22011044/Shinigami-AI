@@ -1,0 +1,49 @@
+{
+  "model_id": "convnext_tiny",
+  "display_name": "ConvNeXt-Tiny",
+  "architecture": "convnext_tiny",
+  "model_version": "1.0.0",
+  "class_to_idx": {
+    "authentic": 0,
+    "ai_generated": 1
+  },
+  "input_size": [
+    224,
+    224
+  ],
+  "resize_strategy": "resize",
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "checkpoint_filename": "convnext_tiny_best.safetensors",
+  "sha256": "27b493132d08e80d1fa96947170a6e5fe35408506bfc50b48cefc8c3b1662064",
+  "calibration_temperature": null,
+  "decision_thresholds": {
+    "authentic": 0.25,
+    "ai_generated": 0.75
+  },
+  "dataset_info": {
+    "source": "Local Data/ (Real faces vs Fake faces)",
+    "train_samples": 14000,
+    "val_samples": 3000
+  },
+  "validation_metrics": {
+    "accuracy": 0.996,
+    "precision": 0.9921,
+    "recall": 1.0,
+    "f1_score": 0.996,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "val_latency_ms_per_image": 11.631,
+    "training_duration_s": 3670.33,
+    "param_count": 27821666
+  },
+  "test_metrics": null
+}
