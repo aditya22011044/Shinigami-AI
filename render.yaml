@@ -1,0 +1,54 @@
+# Render Blueprint for the AIGuard FastAPI backend (CPU inference).
+# Deploy via Render Dashboard → New → Blueprint, pointing at this repo.
+#
+# NOTE ON MODEL WEIGHTS:
+#   The trained weights (~1.2 GB) are intentionally NOT in Git (see .gitignore).
+#   They must be placed on the persistent disk at /data/checkpoints before the
+#   service is healthy:
+#     /data/checkpoints/efficientnet/efficientnet_b0_best.safetensors
+#     /data/checkpoints/convnext/convnext_tiny_best.safetensors
+#     /data/checkpoints/vit/vit_b_16_best.safetensors
+#     /data/checkpoints/modern_ai/hf_model/{model.safetensors,config.json,preprocessor_config.json}
+#   The matching manifest.json files ship with the repo.
+services:
+  - type: web
+    name: aiguard-api
+    runtime: docker
+    plan: standard            # 2 GB RAM required to load PyTorch + the 4 models
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MODEL_DEVICE
+        value: cpu
+      - key: CHECKPOINT_DIR
+        value: /data/checkpoints
+      - key: STORAGE_DIR
+        value: /data/storage
+      - key: DATABASE_URL
+        value: sqlite:////data/storage/database/aiguard.db
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: MAX_CONCURRENT_ANALYSES
+        value: "1"
+      - key: ENABLE_CASCADE_DETECTION
+        value: "true"
+      - key: GAN_GATE_MODEL
+        value: convnext_tiny
+      - key: MODERN_AI_MODEL
+        value: modern_ai
+      # Set this to the deployed Vercel URL so the browser CORS check passes.
+      - key: FRONTEND_ORIGIN
+        value: https://aiguard.vercel.app
+      # LLM forensic narration (NVIDIA NIM). Set the key in the Render dashboard.
+      - key: LLM_PROVIDER
+        value: nvidia
+      - key: NVIDIA_API_KEY
+        sync: false
+    disk:
+      name: aiguard-data
+      mountPath: /data
+      sizeGB: 5
