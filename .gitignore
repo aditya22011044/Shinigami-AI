@@ -45,6 +45,11 @@ notebooks/artifacts/video/clip_cache/
 # Data
 Data/
 Data_Video/
+Data_Video_1/
+Data_Video.zip
+Data_Video_1.zip
 check/
+*.log
+*.log
 *.log
 Data_Video.zip
