@@ -1,0 +1,31 @@
+# Shinigami — training / notebook environment.
+# Installed by train_shavak.slurm (and usable for local notebook runs).
+#
+# GPU note: on Shavak's Blackwell GPUs (compute capability 12.0), PyTorch must
+# be a CUDA 12.8+ build. `pip install torch` resolves to the default CUDA 13
+# build, which is correct. Do NOT use cu118 / cu121 / cu124 wheels.
+
+# Deep learning
+torch>=2.5.0
+torchvision>=0.20.0
+safetensors>=0.4.5
+
+# Data & vision
+numpy>=2.1.0
+pandas>=2.2.3
+opencv-python-headless>=4.10.0
+pillow>=11.0.0
+
+# Metrics & plotting
+scikit-learn>=1.6.0
+matplotlib>=3.9.0
+seaborn>=0.13.2
+
+# Backend imports used by the notebooks (video checkpoint verification cell)
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.1
+
+# Headless notebook execution (train_shavak.slurm uses `jupyter nbconvert`)
+ipykernel>=6.29.0
+nbconvert>=7.16.0

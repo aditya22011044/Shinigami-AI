@@ -64,15 +64,14 @@ else
     conda activate "${ENV_NAME}"
     pip install --upgrade pip
 
-    # PyTorch for Blackwell (compute capability 12.0) MUST be CUDA 12.8+.
-    # The default wheel is a CUDA 13 build, which is correct. Do NOT use
-    # cu118/cu121/cu124 — they fail with "no kernel image is available".
+    # Install PyTorch first: for Blackwell (compute capability 12.0) it must
+    # be a CUDA 12.8+ build. The PyPI default is a CUDA 13 build, which is
+    # correct. Do NOT use cu118/cu121/cu124 — they fail with
+    # "no kernel image is available".
     pip install torch torchvision
 
-    # Project + notebook dependencies (includes the backend imports the
-    # video notebook's verification cell needs).
-    pip install -r "${PROJECT_DIR}/backend/requirements.txt"
-    pip install ipykernel jupyter nbconvert
+    # Training / notebook dependencies.
+    pip install -r "${PROJECT_DIR}/requirements.txt"
 fi
 
 echo ">>> CUDA sanity check"
