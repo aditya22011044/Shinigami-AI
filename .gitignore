@@ -16,6 +16,9 @@ frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
+# Vercel local project link
+.vercel/
+
 # Local runtime storage & checkpoints
 storage/originals/*
 storage/thumbnails/*
@@ -25,12 +28,22 @@ storage/overlays/*
 storage/forensic_visualizations/*
 storage/reports/*
 storage/database/*
+storage/videos/*
+storage/video_frames/*
+storage/video_heatmaps/*
+storage/video_overlays/*
+storage/video_forensics/*
 !storage/**/.gitkeep
 checkpoints/**/*.pt
 checkpoints/**/*.pth
 checkpoints/**/*.safetensors
+checkpoints/video_debug/
+
+# Notebook caches
+notebooks/artifacts/video/clip_cache/
 
 # Data
 Data/
+Data_Video/
 check/
 *.log

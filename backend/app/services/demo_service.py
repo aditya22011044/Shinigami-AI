@@ -187,7 +187,7 @@ def get_illustrative_demo_investigation() -> FullAnalysisResponse:
             generation_method="deterministic_rule_based",
             provider="demo_fixture",
             model="demo",
-            executive_summary="DEMO DATA: This illustrative investigation demonstrates the AIGuard interface.",
+            executive_summary="DEMO DATA: This illustrative investigation demonstrates the Shinigami interface.",
             evidence_references=["EV-DEMO-001", "EV-DEMO-002"],
             detailed_sections=LLMOutputSchema(
                 executive_summary="DEMO DATA: Illustrative 92% AI-generated example.",

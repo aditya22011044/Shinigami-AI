@@ -1,4 +1,4 @@
-# Render Blueprint for the AIGuard FastAPI backend (CPU inference).
+# Render Blueprint for the Shinigami FastAPI backend (CPU inference).
 # Deploy via Render Dashboard → New → Blueprint, pointing at this repo.
 #
 # NOTE ON MODEL WEIGHTS:
@@ -40,6 +40,22 @@ services:
         value: convnext_tiny
       - key: MODERN_AI_MODEL
         value: modern_ai
+      # --- Video Analysis module ---
+      # Video model weights (if trained) live under CHECKPOINT_DIR/video on the
+      # persistent disk. With no checkpoints present the module degrades
+      # gracefully to "model not configured" instead of failing.
+      - key: VIDEO_ANALYSIS_ENABLED
+        value: "true"
+      - key: VIDEO_DEVICE
+        value: cpu
+      - key: VIDEO_MAX_UPLOAD_MB
+        value: "100"
+      - key: VIDEO_MAX_DURATION_SECONDS
+        value: "120"
+      - key: VIDEO_DEFAULT_MODEL
+        value: efficientnet_bilstm
+      - key: VIDEO_ENABLE_FACE_TRACKING
+        value: "false"
       # Set this to the deployed Vercel URL so the browser CORS check passes.
       - key: FRONTEND_ORIGIN
         value: https://aiguard.vercel.app

@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Copy,
   Download,
+  Film,
   Microscope,
   Play,
   Search,
@@ -30,6 +31,10 @@ import {
   StatusPill,
 } from "@/components/shared/UIPrimitives";
 import { api, resolveApiAssetUrl } from "@/services/api";
+import { videoApi } from "@/services/videoApi";
+import { VideoForensicsPanel } from "@/components/video/VideoForensicsPanel";
+import { VideoMetadataPanel } from "@/components/video/VideoMetadataPanel";
+import type { VideoHistoryItem } from "@/types/video";
 import { useAppStore } from "@/stores/useAppStore";
 import { formatBytes, formatLocalDateTime } from "@/utils/format";
 
@@ -40,6 +45,8 @@ export const ForensicsPage: React.FC = () => {
   const [nsFilter, setNsFilter] = useState("ALL");
   const [runningForensics, setRunningForensics] = useState(false);
   const [forensicData, setForensicData] = useState<Record<string, unknown> | null>(null);
+  const [mediaType, setMediaType] = useState<"image" | "video">("image");
+  const [selectedInvestigationId, setSelectedInvestigationId] = useState("");
 
   const { data: metadata } = useQuery({
     queryKey: ["metadata", activeImage?.image_id],
@@ -51,6 +58,19 @@ export const ForensicsPage: React.FC = () => {
     queryKey: ["history-forensics-picker"],
     queryFn: () => api.getHistory({ page: 1, page_size: 20 }),
     staleTime: 20000,
+  });
+
+  const { data: videoHistory } = useQuery({
+    queryKey: ["video-history-forensics-picker"],
+    queryFn: () => videoApi.getHistory({ page: 1, page_size: 20 }),
+    enabled: mediaType === "video",
+    staleTime: 20000,
+  });
+
+  const { data: selectedVideoInvestigation } = useQuery({
+    queryKey: ["video-investigation-forensics", selectedInvestigationId],
+    queryFn: () => videoApi.getInvestigation(selectedInvestigationId),
+    enabled: mediaType === "video" && Boolean(selectedInvestigationId),
   });
 
   const handleUpload = async (file: File) => {
@@ -174,6 +194,76 @@ export const ForensicsPage: React.FC = () => {
 
   const prov = metadata?.provenance;
 
+  const mediaToggle = (
+    <div className="flex items-center rounded-xl border border-[#283344] overflow-hidden">
+      {(["image", "video"] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          onClick={() => setMediaType(m)}
+          className={
+            mediaType === m
+              ? "px-3 py-2 text-xs font-medium bg-cyan-500/20 text-cyan-200"
+              : "px-3 py-2 text-xs font-medium text-[#A7B3C8] hover:text-white"
+          }
+        >
+          {m === "image" ? "Image" : "Video"}
+        </button>
+      ))}
+    </div>
+  );
+
+  if (mediaType === "video") {
+    const videoItems: VideoHistoryItem[] = videoHistory?.items || [];
+    return (
+      <div className="space-y-5">
+        <PageHeader
+          title="Digital Video Forensics"
+          subtitle="Select an analyzed video to inspect its temporal, optical-flow, frequency and compression forensic signals."
+          actions={
+            <>
+              {mediaToggle}
+              {videoItems.length > 0 && (
+                <select
+                  aria-label="Select analyzed video"
+                  value={selectedInvestigationId}
+                  onChange={(e) => setSelectedInvestigationId(e.target.value)}
+                  className="px-3 py-2 rounded-xl bg-[#111827] border border-[#283344] text-xs text-[#F1F5F9] max-w-[240px]"
+                >
+                  <option value="">Recent videos...</option>
+                  {videoItems.map((v) => (
+                    <option key={v.investigation_id} value={v.investigation_id}>
+                      {v.original_filename} ({v.status})
+                    </option>
+                  ))}
+                </select>
+              )}
+            </>
+          }
+        />
+
+        {!selectedInvestigationId ? (
+          <GlassCard>
+            <EmptyState
+              icon={<Film className="w-7 h-7 text-violet-400" />}
+              title="No video selected for forensic inspection"
+              description="Analyze a video on the Video Analysis page, then return here to inspect its temporal consistency, optical-flow, frequency-domain and compression forensic measurements."
+            />
+          </GlassCard>
+        ) : (
+          <>
+            <VideoMetadataPanel
+              metadata={selectedVideoInvestigation?.metadata}
+              provenance={selectedVideoInvestigation?.provenance}
+              videoInfo={selectedVideoInvestigation?.video_info}
+            />
+            <VideoForensicsPanel forensics={selectedVideoInvestigation?.forensics} />
+          </>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <PageHeader
@@ -181,6 +271,7 @@ export const ForensicsPage: React.FC = () => {
         subtitle="Inspect image metadata, provenance and measurable forensic characteristics."
         actions={
           <>
+            {mediaToggle}
             <input
               ref={fileRef}
               type="file"

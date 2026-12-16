@@ -11,6 +11,9 @@ const DashboardPage = lazy(() =>
 const AnalysisPage = lazy(() =>
   import("@/pages/AnalysisPage").then((m) => ({ default: m.AnalysisPage }))
 );
+const VideoAnalysisPage = lazy(() =>
+  import("@/pages/VideoAnalysisPage").then((m) => ({ default: m.VideoAnalysisPage }))
+);
 const EnhancementPage = lazy(() =>
   import("@/pages/EnhancementPage").then((m) => ({ default: m.EnhancementPage }))
 );
@@ -50,6 +53,7 @@ export function App() {
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/analysis" element={<AnalysisPage />} />
+              <Route path="/video-analysis" element={<VideoAnalysisPage />} />
               <Route path="/enhancement" element={<EnhancementPage />} />
               <Route path="/forensics" element={<ForensicsPage />} />
               <Route path="/history" element={<HistoryPage />} />

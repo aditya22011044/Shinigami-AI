@@ -50,7 +50,7 @@ def download_report_pdf(report_id: str, db: Session = Depends(get_db)):
     return FileResponse(
         path=str(path),
         media_type="application/pdf",
-        filename=f"AIGuard_Report_{rep.analysis_id}.pdf",
+        filename=f"Shinigami_Report_{rep.analysis_id}.pdf",
     )
 
 
@@ -69,7 +69,7 @@ def download_report_json(report_id: str, db: Session = Depends(get_db)):
     return FileResponse(
         path=str(path),
         media_type="application/json",
-        filename=f"AIGuard_Report_{rep.analysis_id}.json",
+        filename=f"Shinigami_Report_{rep.analysis_id}.json",
     )
 
 

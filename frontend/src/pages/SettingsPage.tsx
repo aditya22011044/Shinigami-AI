@@ -10,6 +10,7 @@ import {
   Save,
   Sliders,
   Trash2,
+  Video,
 } from "lucide-react";
 import { toast } from "sonner";
 import { THEMES } from "@/components/layout/ThemeSelector";
@@ -22,6 +23,8 @@ import {
   StatusPill,
 } from "@/components/shared/UIPrimitives";
 import { api } from "@/services/api";
+import { videoApi } from "@/services/videoApi";
+import type { VideoSettings } from "@/types/video";
 import { useAppStore } from "@/stores/useAppStore";
 
 export const SettingsPage: React.FC = () => {
@@ -47,6 +50,18 @@ export const SettingsPage: React.FC = () => {
     queryKey: ["models"],
     queryFn: api.getModels,
   });
+
+  const { data: videoSettingsData } = useQuery({
+    queryKey: ["video-settings"],
+    queryFn: videoApi.getSettings,
+  });
+
+  const { data: videoModels } = useQuery({
+    queryKey: ["video-models"],
+    queryFn: videoApi.getModels,
+  });
+
+  const [videoSettings, setVideoSettings] = useState<VideoSettings | null>(null);
 
   const [authTh, setAuthTh] = useState(0.25);
   const [aiTh, setAiTh] = useState(0.75);
@@ -78,6 +93,25 @@ export const SettingsPage: React.FC = () => {
     setAgentTimeout(settings.agent_timeout_seconds);
     setAgentRetries(settings.agent_max_retries);
   }, [settings]);
+
+  useEffect(() => {
+    if (videoSettingsData) setVideoSettings(videoSettingsData);
+  }, [videoSettingsData]);
+
+  const updateVideoSetting = (patch: Partial<VideoSettings>) => {
+    setVideoSettings((prev) => (prev ? { ...prev, ...patch } : prev));
+  };
+
+  const saveVideoMutation = useMutation({
+    mutationFn: (payload: VideoSettings) => videoApi.updateSettings(payload),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["video-settings"] });
+      queryClient.invalidateQueries({ queryKey: ["video-models"] });
+      setVideoSettings(data);
+      toast.success("Video analysis settings saved.");
+    },
+    onError: () => toast.error("Failed to save video settings."),
+  });
 
   const saveMutation = useMutation({
     mutationFn: (payload: Record<string, unknown>) => api.updateSettings(payload),
@@ -412,6 +446,386 @@ export const SettingsPage: React.FC = () => {
           </div>
         </GlassCard>
       </div>
+
+      {/* Video Analysis */}
+      <GlassCard>
+        <SectionHeader
+          title="Video Analysis"
+          dotColor="#A78BFA"
+          right={
+            <div className="flex items-center gap-2">
+              <Video className="w-4 h-4 text-violet-400" />
+              <GradientButton
+                variant="secondary"
+                loading={saveVideoMutation.isPending}
+                icon={<Save className="w-3.5 h-3.5" />}
+                onClick={() => videoSettings && saveVideoMutation.mutate(videoSettings)}
+              >
+                Save Video Settings
+              </GradientButton>
+            </div>
+          }
+        />
+        {!videoSettings ? (
+          <p className="text-xs text-[#64748B]">Loading video analysis settings…</p>
+        ) : (
+          <div className="space-y-6 text-xs">
+            {/* Video Model Settings */}
+            <div>
+              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2 flex items-center gap-1.5">
+                <Cpu className="w-3.5 h-3.5 text-violet-400" /> Video Model Settings
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label className="text-[#64748B] block mb-1">Default Video Model</label>
+                  <select
+                    value={videoSettings.default_model}
+                    onChange={(e) => updateVideoSetting({ default_model: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                  >
+                    {(videoModels?.models ?? []).map((m) => (
+                      <option key={m.model_id} value={m.model_id}>
+                        {m.display_name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <span className="text-[#64748B] block mb-1">Model Checkpoint Path</span>
+                  <span className="font-mono text-[#A7B3C8] break-all">
+                    checkpoints/video/{videoSettings.default_model}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[#64748B] block mb-1">Device Preference</span>
+                  <span className="font-mono uppercase text-violet-300">
+                    {videoModels?.models?.find((m) => m.model_id === videoSettings.default_model)
+                      ?.device || "auto"}
+                  </span>
+                </div>
+              </div>
+              <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2">
+                {(videoModels?.models ?? []).map((m) => (
+                  <div
+                    key={m.model_id}
+                    className="p-3 rounded-xl bg-[#151D2B] border border-[#283344] flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0">
+                      <div className="text-[#F1F5F9] font-semibold truncate">{m.display_name}</div>
+                      <div className="text-[11px] text-[#64748B] font-mono truncate">
+                        v{m.model_version} · {m.architecture}
+                      </div>
+                    </div>
+                    <StatusPill label={m.status.replace(/_/g, " ")} status={m.status} />
+                  </div>
+                ))}
+              </div>
+              <label className="flex items-center justify-between p-3 mt-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
+                <span className="text-[#F1F5F9]">Enable Video Analysis Module</span>
+                <input
+                  type="checkbox"
+                  checked={videoSettings.enabled}
+                  onChange={(e) => updateVideoSetting({ enabled: e.target.checked })}
+                  className="accent-violet-400"
+                />
+              </label>
+            </div>
+
+            {/* Video Processing Settings */}
+            <div>
+              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2 flex items-center gap-1.5">
+                <Sliders className="w-3.5 h-3.5 text-violet-400" /> Video Processing Settings
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <label>
+                  <span className="text-[#64748B] block mb-1">Max Upload (MB)</span>
+                  <input
+                    type="number"
+                    value={videoSettings.max_upload_mb}
+                    onChange={(e) => updateVideoSetting({ max_upload_mb: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Max Duration (s)</span>
+                  <input
+                    type="number"
+                    value={videoSettings.max_duration_seconds}
+                    onChange={(e) =>
+                      updateVideoSetting({ max_duration_seconds: Number(e.target.value) })
+                    }
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Max Resolution (pixels)</span>
+                  <input
+                    type="number"
+                    value={videoSettings.max_pixels}
+                    onChange={(e) => updateVideoSetting({ max_pixels: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Clip Length (frames)</span>
+                  <input
+                    type="number"
+                    value={videoSettings.clip_length}
+                    onChange={(e) => updateVideoSetting({ clip_length: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Frame Stride</span>
+                  <input
+                    type="number"
+                    value={videoSettings.frame_stride}
+                    onChange={(e) => updateVideoSetting({ frame_stride: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Sampling Strategy</span>
+                  <select
+                    value={videoSettings.sampling_strategy}
+                    onChange={(e) => updateVideoSetting({ sampling_strategy: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                  >
+                    <option value="temporal_clips">Temporal Clips</option>
+                    <option value="uniform">Uniform</option>
+                    <option value="contiguous">Contiguous</option>
+                    <option value="fixed_fps">Fixed FPS</option>
+                  </select>
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Max Sampled Frames</span>
+                  <input
+                    type="number"
+                    value={videoSettings.max_sampled_frames}
+                    onChange={(e) =>
+                      updateVideoSetting({ max_sampled_frames: Number(e.target.value) })
+                    }
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+                <label>
+                  <span className="text-[#64748B] block mb-1">Max Clips per Investigation</span>
+                  <input
+                    type="number"
+                    value={videoSettings.max_clips}
+                    onChange={(e) => updateVideoSetting({ max_clips: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  />
+                </label>
+              </div>
+              <p className="text-[11px] text-[#64748B] mt-2">
+                Clip length, frame stride and sampling strategy define model-required preprocessing;
+                adjust them only to match the exported model manifest.
+              </p>
+            </div>
+
+            {/* Decision Settings */}
+            <div>
+              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Decision Settings</h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-[#A7B3C8]">Minimum Class Score</span>
+                    <span className="font-mono text-violet-300">
+                      {videoSettings.min_class_score.toFixed(2)}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0.34}
+                    max={0.99}
+                    step={0.01}
+                    value={videoSettings.min_class_score}
+                    onChange={(e) => updateVideoSetting({ min_class_score: Number(e.target.value) })}
+                    className="w-full accent-violet-400"
+                  />
+                </div>
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-[#A7B3C8]">Minimum Top-Two Margin</span>
+                    <span className="font-mono text-violet-300">
+                      {videoSettings.min_class_margin.toFixed(2)}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={0.9}
+                    step={0.01}
+                    value={videoSettings.min_class_margin}
+                    onChange={(e) =>
+                      updateVideoSetting({ min_class_margin: Number(e.target.value) })
+                    }
+                    className="w-full accent-violet-400"
+                  />
+                </div>
+                <div>
+                  <div className="flex justify-between mb-1">
+                    <span className="text-[#A7B3C8]">Minimum Valid Coverage</span>
+                    <span className="font-mono text-violet-300">
+                      {videoSettings.min_valid_coverage.toFixed(2)}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={videoSettings.min_valid_coverage}
+                    onChange={(e) =>
+                      updateVideoSetting({ min_valid_coverage: Number(e.target.value) })
+                    }
+                    className="w-full accent-violet-400"
+                  />
+                </div>
+              </div>
+              <p className="text-[11px] text-[#64748B] mt-2">
+                Inconclusive policy: when the top class score or margin falls below these values,
+                the assessment is reported as inconclusive rather than forcing a label.
+              </p>
+            </div>
+
+            {/* Forensics + Explainability */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Forensics Settings</h4>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                    <input
+                      type="checkbox"
+                      checked={videoSettings.enable_optical_flow}
+                      onChange={(e) => updateVideoSetting({ enable_optical_flow: e.target.checked })}
+                      className="accent-violet-400"
+                    />
+                    Optical Flow
+                  </label>
+                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                    <input
+                      type="checkbox"
+                      checked={videoSettings.enable_face_tracking}
+                      onChange={(e) => updateVideoSetting({ enable_face_tracking: e.target.checked })}
+                      className="accent-violet-400"
+                    />
+                    Face Tracking
+                  </label>
+                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                    <input
+                      type="checkbox"
+                      checked={videoSettings.enable_fft}
+                      onChange={(e) => updateVideoSetting({ enable_fft: e.target.checked })}
+                      className="accent-violet-400"
+                    />
+                    FFT Analysis
+                  </label>
+                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                    <input
+                      type="checkbox"
+                      checked={videoSettings.enable_temporal_consistency}
+                      onChange={(e) =>
+                        updateVideoSetting({ enable_temporal_consistency: e.target.checked })
+                      }
+                      className="accent-violet-400"
+                    />
+                    Temporal Consistency
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Explainability Settings</h4>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                    <input
+                      type="checkbox"
+                      checked={videoSettings.enable_gradcam}
+                      onChange={(e) => updateVideoSetting({ enable_gradcam: e.target.checked })}
+                      className="accent-violet-400"
+                    />
+                    Enable Grad-CAM
+                  </label>
+                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                    <input
+                      type="checkbox"
+                      checked={videoSettings.enable_temporal_occlusion}
+                      onChange={(e) =>
+                        updateVideoSetting({ enable_temporal_occlusion: e.target.checked })
+                      }
+                      className="accent-violet-400"
+                    />
+                    Temporal Occlusion
+                  </label>
+                  <label>
+                    <span className="text-[#64748B] block mb-1">Max Explanation Frames</span>
+                    <input
+                      type="number"
+                      value={videoSettings.max_explanation_frames}
+                      onChange={(e) =>
+                        updateVideoSetting({ max_explanation_frames: Number(e.target.value) })
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    />
+                  </label>
+                  <div>
+                    <div className="flex justify-between mb-1">
+                      <span className="text-[#64748B]">Overlay Opacity</span>
+                      <span className="font-mono text-violet-300">
+                        {videoSettings.overlay_opacity.toFixed(2)}
+                      </span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={videoSettings.overlay_opacity}
+                      onChange={(e) => updateVideoSetting({ overlay_opacity: Number(e.target.value) })}
+                      className="w-full accent-violet-400"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Privacy */}
+            <div>
+              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Privacy Settings</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <label className="flex items-center justify-between p-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
+                  <span className="text-[#F1F5F9]">Local-Only Processing</span>
+                  <input
+                    type="checkbox"
+                    checked={videoSettings.local_only}
+                    onChange={(e) => updateVideoSetting({ local_only: e.target.checked })}
+                    className="accent-emerald-400"
+                  />
+                </label>
+                <label className="flex items-center justify-between p-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
+                  <span className="text-[#F1F5F9]">
+                    Allow External Frame Analysis
+                    <span className="block text-[10px] text-[#64748B]">
+                      Disabled by default; required before any frame leaves this device.
+                    </span>
+                  </span>
+                  <input
+                    type="checkbox"
+                    disabled={videoSettings.local_only}
+                    checked={videoSettings.allow_external_frame_analysis && !videoSettings.local_only}
+                    onChange={(e) =>
+                      updateVideoSetting({ allow_external_frame_analysis: e.target.checked })
+                    }
+                    className="accent-rose-400"
+                  />
+                </label>
+              </div>
+            </div>
+          </div>
+        )}
+      </GlassCard>
 
       {/* Privacy & Storage */}
       <GlassCard>

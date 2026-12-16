@@ -8,9 +8,10 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
-# System libraries required by OpenCV (headless), Pillow, ReportLab and c2pa-python.
+# System libraries required by OpenCV (headless), Pillow, ReportLab, c2pa-python
+# and ffmpeg/ffprobe (richer video metadata; OpenCV fallback used when absent).
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libglib2.0-0 libgl1 libsm6 libxext6 libxrender1 libgomp1 curl \
+        libglib2.0-0 libgl1 libsm6 libxext6 libxrender1 libgomp1 curl ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./

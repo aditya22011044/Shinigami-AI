@@ -10,6 +10,7 @@ import {
   Settings,
   Shield,
   SlidersHorizontal,
+  Video,
   X,
 } from "lucide-react";
 import { ModelSelector } from "@/components/layout/ModelSelector";
@@ -20,6 +21,7 @@ import { cn } from "@/utils/format";
 export const NAV_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, color: "#22D3EE" },
   { to: "/analysis", label: "Image Analysis", icon: ScanSearch, color: "#F472B6" },
+  { to: "/video-analysis", label: "Video Analysis", icon: Video, color: "#A78BFA" },
   { to: "/enhancement", label: "Enhancement", icon: SlidersHorizontal, color: "#A3E635" },
   { to: "/forensics", label: "Forensics", icon: Microscope, color: "#FACC15" },
   { to: "/history", label: "History", icon: History, color: "#FB923C" },
@@ -46,7 +48,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
             </div>
             {!collapsed && (
               <div className="leading-tight">
-                <span className="font-bold text-base tracking-tight text-[#F1F5F9]">AIGuard</span>
+                <span className="font-bold text-base tracking-tight text-[#F1F5F9]">Shinigami</span>
                 <span className="block text-[10px] text-[#64748B]">Forensic AI Suite</span>
               </div>
             )}

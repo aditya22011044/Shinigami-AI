@@ -28,7 +28,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    APP_NAME: str = "AIGuard"
+    APP_NAME: str = "Shinigami"
     APP_ENV: str = "development"
     API_HOST: str = "127.0.0.1"
     API_PORT: int = 8000
@@ -77,6 +77,37 @@ class Settings(BaseSettings):
     AGENT_MAX_RETRIES: int = Field(default=1, ge=0, le=3)
     MAX_CONCURRENT_ANALYSES: int = Field(default=2, ge=1, le=8)
     ENABLE_DEMO_MODE: bool = False
+
+    # --- Video Analysis module -------------------------------------------------
+    VIDEO_ANALYSIS_ENABLED: bool = True
+    VIDEO_MAX_UPLOAD_MB: int = Field(default=100, ge=1, le=2000)
+    VIDEO_MAX_DURATION_SECONDS: int = Field(default=120, ge=1, le=3600)
+    VIDEO_MAX_PIXELS: int = Field(default=2_073_600, ge=100_000)
+    VIDEO_DEFAULT_MODEL: str = "efficientnet_bilstm"
+    VIDEO_DEFAULT_FRAME_COUNT: int = Field(default=16, ge=4, le=64)
+    VIDEO_FRAME_STRIDE: int = Field(default=2, ge=1, le=30)
+    VIDEO_MAX_SAMPLED_FRAMES: int = Field(default=256, ge=8, le=2048)
+    VIDEO_MAX_CLIPS: int = Field(default=16, ge=1, le=128)
+    VIDEO_SAMPLING_STRATEGY: str = "temporal_clips"  # temporal_clips | uniform | contiguous | fixed_fps
+    VIDEO_MIN_CLASS_SCORE: float = Field(default=0.75, ge=0.34, le=0.999)
+    VIDEO_MIN_CLASS_MARGIN: float = Field(default=0.15, ge=0.0, le=0.9)
+    VIDEO_MIN_VALID_COVERAGE: float = Field(default=0.6, ge=0.0, le=1.0)
+    VIDEO_MODEL_DIR: str = "checkpoints/video"
+    VIDEO_DEVICE: str = "auto"  # auto | cpu | cuda
+    VIDEO_ENABLE_FACE_TRACKING: bool = False
+    VIDEO_ENABLE_OPTICAL_FLOW: bool = True
+    VIDEO_ENABLE_GRADCAM: bool = True
+    VIDEO_ENABLE_TEMPORAL_OCCLUSION: bool = False
+    VIDEO_ENABLE_TEMPORAL_CONSISTENCY: bool = True
+    VIDEO_ENABLE_FFT: bool = True
+    VIDEO_MAX_EXPLANATION_FRAMES: int = Field(default=8, ge=1, le=64)
+    VIDEO_OVERLAY_OPACITY: float = Field(default=0.6, ge=0.0, le=1.0)
+    VIDEO_ALLOW_EXTERNAL_FRAME_ANALYSIS: bool = False
+    VIDEO_REQUIRE_LOCAL_ONLY: bool = True
+    VIDEO_INFERENCE_BATCH_SIZE: int = Field(default=8, ge=1, le=64)
+    FFMPEG_PATH: str = "ffmpeg"
+    FFPROBE_PATH: str = "ffprobe"
+    VIDEO_FFMPEG_TIMEOUT_SECONDS: int = Field(default=120, ge=5, le=1800)
 
     @property
     def storage_path(self) -> Path:
@@ -133,6 +164,46 @@ class Settings(BaseSettings):
     def reports_dir(self) -> Path:
         return self.storage_path / "reports"
 
+    # --- Video Analysis paths --------------------------------------------------
+    @property
+    def video_model_path(self) -> Path:
+        raw = self.VIDEO_MODEL_DIR
+        if raw.startswith("../"):
+            return _resolve_path(raw, BACKEND_DIR)
+        return _resolve_path(raw, PROJECT_ROOT)
+
+    @property
+    def videos_dir(self) -> Path:
+        return self.storage_path / "videos"
+
+    @property
+    def video_originals_dir(self) -> Path:
+        return self.videos_dir / "originals"
+
+    @property
+    def video_previews_dir(self) -> Path:
+        return self.videos_dir / "previews"
+
+    @property
+    def video_thumbnails_dir(self) -> Path:
+        return self.videos_dir / "thumbnails"
+
+    @property
+    def video_frames_dir(self) -> Path:
+        return self.storage_path / "video_frames"
+
+    @property
+    def video_heatmaps_dir(self) -> Path:
+        return self.storage_path / "video_heatmaps"
+
+    @property
+    def video_overlays_dir(self) -> Path:
+        return self.storage_path / "video_overlays"
+
+    @property
+    def video_forensics_dir(self) -> Path:
+        return self.storage_path / "video_forensics"
+
     def ensure_directories(self) -> None:
         for d in [
             self.storage_path,
@@ -149,6 +220,15 @@ class Settings(BaseSettings):
             self.checkpoint_path / "convnext",
             self.checkpoint_path / "vit",
             self.checkpoint_path / "modern_ai",
+            self.video_model_path,
+            self.videos_dir,
+            self.video_originals_dir,
+            self.video_previews_dir,
+            self.video_thumbnails_dir,
+            self.video_frames_dir,
+            self.video_heatmaps_dir,
+            self.video_overlays_dir,
+            self.video_forensics_dir,
         ]:
             d.mkdir(parents=True, exist_ok=True)
 

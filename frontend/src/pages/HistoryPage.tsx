@@ -10,6 +10,7 @@ import {
   RefreshCw,
   Search,
   Trash2,
+  Video as VideoIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -22,8 +23,10 @@ import {
   StatusPill,
 } from "@/components/shared/UIPrimitives";
 import { api, resolveApiAssetUrl } from "@/services/api";
+import { videoApi } from "@/services/videoApi";
 import { useAppStore } from "@/stores/useAppStore";
 import type { HistoryItem } from "@/types/api";
+import type { VideoHistoryItem } from "@/types/video";
 import { formatDurationMs, formatLocalDateTime, formatPercent, getAssessmentMeta } from "@/utils/format";
 
 export const HistoryPage: React.FC = () => {
@@ -41,6 +44,15 @@ export const HistoryPage: React.FC = () => {
   const [page, setPage] = useState(1);
   const [deleteTarget, setDeleteTarget] = useState<HistoryItem | null>(null);
 
+  const [mediaType, setMediaType] = useState<"images" | "videos">("images");
+  const [videoSearch, setVideoSearch] = useState("");
+  const [videoAssessment, setVideoAssessment] = useState("all");
+  const [videoModelId, setVideoModelId] = useState("all");
+  const [videoStatus, setVideoStatus] = useState("all");
+  const [videoSortBy, setVideoSortBy] = useState("started_at");
+  const [videoPage, setVideoPage] = useState(1);
+  const [videoDeleteTarget, setVideoDeleteTarget] = useState<VideoHistoryItem | null>(null);
+
   const { data, isLoading } = useQuery({
     queryKey: ["history", page, search, classification, modelId, statusFilter, variant, sortBy],
     queryFn: () =>
@@ -55,6 +67,36 @@ export const HistoryPage: React.FC = () => {
         sort_by: sortBy,
         sort_order: "desc",
       }),
+  });
+
+  const { data: videoData, isLoading: videoLoading } = useQuery({
+    queryKey: [
+      "video-history",
+      videoPage,
+      videoSearch,
+      videoAssessment,
+      videoModelId,
+      videoStatus,
+      videoSortBy,
+    ],
+    queryFn: () =>
+      videoApi.getHistory({
+        page: videoPage,
+        page_size: 12,
+        search: videoSearch || undefined,
+        classification: videoAssessment,
+        model_id: videoModelId,
+        status: videoStatus,
+        sort_by: videoSortBy,
+        sort_order: "desc",
+      }),
+    enabled: mediaType === "videos",
+  });
+
+  const { data: videoModels } = useQuery({
+    queryKey: ["video-models"],
+    queryFn: videoApi.getModels,
+    enabled: mediaType === "videos",
   });
 
   const handleReanalyze = async (item: HistoryItem) => {
@@ -86,31 +128,66 @@ export const HistoryPage: React.FC = () => {
     }
   };
 
+  const confirmVideoDelete = async () => {
+    if (!videoDeleteTarget) return;
+    try {
+      await videoApi.deleteHistoryItem(videoDeleteTarget.investigation_id);
+      toast.success("Video investigation and unreferenced artifacts deleted.");
+      queryClient.invalidateQueries({ queryKey: ["video-history"] });
+      queryClient.invalidateQueries({ queryKey: ["video-dashboard"] });
+    } catch {
+      toast.error("Failed to delete video investigation.");
+    } finally {
+      setVideoDeleteTarget(null);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <PageHeader
         title="Investigation History"
-        subtitle="Review, compare and manage previous image investigations."
+        subtitle="Review, compare and manage previous image and video investigations."
         actions={
-          <div className="flex items-center gap-1 rounded-xl bg-[#111827] border border-[#283344] p-1">
-            <button
-              onClick={() => setViewMode("table")}
-              className={`p-1.5 rounded-lg ${viewMode === "table" ? "gradient-bg-theme text-white" : "text-[#A7B3C8]"}`}
-              title="Table view"
-            >
-              <List className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setViewMode("grid")}
-              className={`p-1.5 rounded-lg ${viewMode === "grid" ? "gradient-bg-theme text-white" : "text-[#A7B3C8]"}`}
-              title="Grid view"
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </button>
-          </div>
+          <>
+            <div className="flex items-center rounded-xl bg-[#111827] border border-[#283344] p-1">
+              {(["images", "videos"] as const).map((m) => (
+                <button
+                  key={m}
+                  onClick={() => setMediaType(m)}
+                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    mediaType === m
+                      ? "gradient-bg-theme text-white"
+                      : "text-[#A7B3C8] hover:text-white"
+                  }`}
+                >
+                  {m === "images" ? "Images" : "Videos"}
+                </button>
+              ))}
+            </div>
+            {mediaType === "images" && (
+              <div className="flex items-center gap-1 rounded-xl bg-[#111827] border border-[#283344] p-1">
+                <button
+                  onClick={() => setViewMode("table")}
+                  className={`p-1.5 rounded-lg ${viewMode === "table" ? "gradient-bg-theme text-white" : "text-[#A7B3C8]"}`}
+                  title="Table view"
+                >
+                  <List className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setViewMode("grid")}
+                  className={`p-1.5 rounded-lg ${viewMode === "grid" ? "gradient-bg-theme text-white" : "text-[#A7B3C8]"}`}
+                  title="Grid view"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </>
         }
       />
 
+      {mediaType === "images" ? (
+        <>
       {/* Filter Bar */}
       <GlassCard padding="sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
@@ -371,6 +448,230 @@ export const HistoryPage: React.FC = () => {
           </GradientButton>
         </div>
       )}
+        </>
+      ) : (
+        <>
+          {/* Video Filter Bar */}
+          <GlassCard padding="sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
+              <div className="relative lg:col-span-2">
+                <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
+                <input
+                  type="text"
+                  placeholder="Search filename, ID, model..."
+                  value={videoSearch}
+                  onChange={(e) => {
+                    setVideoSearch(e.target.value);
+                    setVideoPage(1);
+                  }}
+                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                />
+              </div>
+
+              <select
+                value={videoAssessment}
+                onChange={(e) => {
+                  setVideoAssessment(e.target.value);
+                  setVideoPage(1);
+                }}
+                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+              >
+                <option value="all">All Assessments</option>
+                <option value="likely_authentic">Likely Authentic</option>
+                <option value="likely_deepfake">Likely Deepfake</option>
+                <option value="likely_ai_generated">Likely AI-Generated</option>
+                <option value="inconclusive">Inconclusive</option>
+              </select>
+
+              <select
+                value={videoModelId}
+                onChange={(e) => {
+                  setVideoModelId(e.target.value);
+                  setVideoPage(1);
+                }}
+                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+              >
+                <option value="all">All Video Models</option>
+                {(videoModels?.models ?? []).map((m) => (
+                  <option key={m.model_id} value={m.model_id}>
+                    {m.display_name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={videoStatus}
+                onChange={(e) => {
+                  setVideoStatus(e.target.value);
+                  setVideoPage(1);
+                }}
+                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+              >
+                <option value="all">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="running">Running</option>
+                <option value="pending">Pending</option>
+                <option value="partial">Partial</option>
+                <option value="failed">Failed</option>
+              </select>
+
+              <select
+                value={videoSortBy}
+                onChange={(e) => setVideoSortBy(e.target.value)}
+                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+              >
+                <option value="started_at">Newest First</option>
+                <option value="filename">Filename</option>
+              </select>
+            </div>
+          </GlassCard>
+
+          {videoLoading ? (
+            <div className="space-y-3">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <LoadingSkeleton key={i} className="h-16" />
+              ))}
+            </div>
+          ) : !videoData || videoData.items.length === 0 ? (
+            <GlassCard>
+              <EmptyState
+                icon={<VideoIcon className="w-6 h-6 text-violet-400" />}
+                title="No video investigations match your filters"
+                description="Run a video analysis on the Video Analysis page or clear active search filters."
+                action={
+                  <GradientButton onClick={() => navigate("/video-analysis")}>
+                    Start Video Analysis
+                  </GradientButton>
+                }
+              />
+            </GlassCard>
+          ) : (
+            <GlassCard>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#283344] text-[#64748B] uppercase text-[11px]">
+                      <th className="pb-3 pr-3">Video</th>
+                      <th className="pb-3 pr-3">Media Type</th>
+                      <th className="pb-3 pr-3">Predicted Class</th>
+                      <th className="pb-3 pr-3">Assessment</th>
+                      <th className="pb-3 pr-3">Model</th>
+                      <th className="pb-3 pr-3">Date</th>
+                      <th className="pb-3 pr-3">Status</th>
+                      <th className="pb-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#283344]/60">
+                    {videoData.items.map((item) => {
+                      const meta = getAssessmentMeta(item.final_assessment);
+                      return (
+                        <tr key={item.investigation_id} className="hover:bg-[#151D2B]/70">
+                          <td className="py-3 pr-3">
+                            <div className="flex items-center gap-2.5">
+                              {item.thumbnail_filename ? (
+                                <img
+                                  src={resolveApiAssetUrl(
+                                    `/api/video/videos/${item.video_id}/thumbnail`
+                                  )}
+                                  alt={item.original_filename}
+                                  className="w-9 h-9 rounded-lg object-cover border border-[#283344]"
+                                />
+                              ) : (
+                                <div className="w-9 h-9 rounded-lg bg-[#1B2433] flex items-center justify-center text-[#64748B]">
+                                  <VideoIcon className="w-4 h-4" />
+                                </div>
+                              )}
+                              <div>
+                                <div className="font-medium text-[#F1F5F9] max-w-[160px] truncate">
+                                  {item.original_filename}
+                                </div>
+                                <div className="text-[10px] font-mono text-[#64748B]">
+                                  {item.duration != null ? `${item.duration.toFixed(1)}s` : "—"}
+                                  {item.width && item.height
+                                    ? ` · ${item.width}×${item.height}`
+                                    : ""}
+                                </div>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="py-3 pr-3">
+                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                              Video
+                            </span>
+                          </td>
+                          <td className="py-3 pr-3 font-mono text-[#A7B3C8]">
+                            {item.predicted_class
+                              ? item.predicted_class.replace(/_/g, " ")
+                              : "—"}
+                          </td>
+                          <td className="py-3 pr-3">
+                            <StatusPill
+                              label={meta.label}
+                              status={item.final_assessment || "inconclusive"}
+                            />
+                          </td>
+                          <td className="py-3 pr-3 font-mono text-[#A7B3C8]">{item.model_id}</td>
+                          <td className="py-3 pr-3 text-[#A7B3C8]">
+                            {formatLocalDateTime(item.created_at)}
+                          </td>
+                          <td className="py-3 pr-3">
+                            <StatusPill label={item.status} status={item.status} />
+                          </td>
+                          <td className="py-3 text-right">
+                            <div className="inline-flex items-center gap-1.5">
+                              <button
+                                onClick={() =>
+                                  navigate(
+                                    `/video-analysis?investigationId=${item.investigation_id}`
+                                  )
+                                }
+                                className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-violet-300 hover:border-violet-400/50"
+                                title="View investigation"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </button>
+                              <button
+                                onClick={() => setVideoDeleteTarget(item)}
+                                className="p-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/20"
+                                title="Delete investigation"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </GlassCard>
+          )}
+
+          {/* Video Pagination */}
+          {videoData && videoData.total_pages > 1 && (
+            <div className="flex items-center justify-center gap-2 pt-2">
+              <GradientButton
+                variant="secondary"
+                disabled={videoPage <= 1}
+                onClick={() => setVideoPage((p) => p - 1)}
+              >
+                Previous
+              </GradientButton>
+              <span className="text-xs font-mono text-[#A7B3C8]">
+                Page {videoData.page} of {videoData.total_pages}
+              </span>
+              <GradientButton
+                variant="secondary"
+                disabled={videoPage >= videoData.total_pages}
+                onClick={() => setVideoPage((p) => p + 1)}
+              >
+                Next
+              </GradientButton>
+            </div>
+          )}
+        </>
+      )}
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
@@ -380,6 +681,16 @@ export const HistoryPage: React.FC = () => {
         confirmLabel="Delete Investigation"
         onConfirm={confirmDelete}
         onCancel={() => setDeleteTarget(null)}
+      />
+
+      <ConfirmDialog
+        open={Boolean(videoDeleteTarget)}
+        danger
+        title="Delete Video Investigation?"
+        description={`This will permanently delete video investigation ${videoDeleteTarget?.investigation_id} and its generated reports/heatmaps. Original uploaded video files are preserved if still referenced by other investigations.`}
+        confirmLabel="Delete Investigation"
+        onConfirm={confirmVideoDelete}
+        onCancel={() => setVideoDeleteTarget(null)}
       />
     </div>
   );

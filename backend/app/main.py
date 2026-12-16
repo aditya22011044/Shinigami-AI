@@ -18,11 +18,14 @@ from app.api import (
     reports,
     settings as settings_router,
     upload,
+    video,
 )
 from app.config import get_settings
 from app.database.connection import init_db
 from app.models.registry import get_model_registry
+from app.models.video.registry import get_video_model_registry
 from app.services.job_manager import get_job_manager
+from app.services.video_job_manager import get_video_job_manager
 
 
 @asynccontextmanager
@@ -31,17 +34,21 @@ async def lifespan(_app: FastAPI):
     cfg.ensure_directories()
     init_db()
     get_model_registry(cfg)
+    get_video_model_registry(cfg)
     jm = get_job_manager(cfg)
     jm.mark_interrupted_on_startup()
+    vjm = get_video_job_manager(cfg)
+    vjm.mark_interrupted_on_startup()
     yield
     jm.shutdown()
+    vjm.shutdown()
 
 
 def create_app() -> FastAPI:
     cfg = get_settings()
     app = FastAPI(
-        title="AIGuard API",
-        description="Agentic AI-Powered Image Authenticity Detection, Enhancement and Digital Forensics System",
+        title="Shinigami API",
+        description="Agentic AI-Powered Multimodal Image & Video Authenticity Detection, Enhancement and Digital Forensics System",
         version="1.0.0",
         lifespan=lifespan,
     )
@@ -85,6 +92,7 @@ def create_app() -> FastAPI:
         history,
         dashboard,
         settings_router,
+        video,
     ]:
         app.include_router(router_mod.router, prefix="/api")
 

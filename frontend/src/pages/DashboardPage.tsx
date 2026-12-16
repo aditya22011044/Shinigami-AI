@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Upload,
+  Video as VideoIcon,
 } from "lucide-react";
 import {
   Area,
@@ -28,6 +29,8 @@ import {
   YAxis,
 } from "recharts";
 import { api, resolveApiAssetUrl } from "@/services/api";
+import { videoApi } from "@/services/videoApi";
+import type { VideoAssessmentLabel } from "@/types/video";
 import {
   CheckBadge,
   EmptyState,
@@ -44,11 +47,18 @@ import { formatLocalDateTime, formatPercent, getAssessmentMeta } from "@/utils/f
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const [range, setRange] = useState<"7d" | "30d" | "all">("30d");
+  const [mediaFilter, setMediaFilter] = useState<"all" | "images" | "videos">("all");
 
   const { data: dashboard, isLoading, isError, refetch } = useQuery({
     queryKey: ["dashboard", range],
     queryFn: () => api.getDashboard(range),
     refetchInterval: 15000,
+  });
+
+  const { data: videoDashboard, isLoading: videoLoading } = useQuery({
+    queryKey: ["video-dashboard"],
+    queryFn: () => videoApi.getDashboard(),
+    refetchInterval: 20000,
   });
 
   const { data: health } = useQuery({
@@ -65,13 +75,54 @@ export const DashboardPage: React.FC = () => {
       ].filter((d) => d.value > 0)
     : [];
 
+  const videoDistributionData = videoDashboard
+    ? [
+        { name: "Likely Authentic", value: videoDashboard.likely_authentic, color: "#34D399" },
+        { name: "Likely Deepfake", value: videoDashboard.likely_deepfake, color: "#F472B6" },
+        { name: "Likely AI-Generated", value: videoDashboard.likely_ai_generated, color: "#A78BFA" },
+        { name: "Inconclusive", value: videoDashboard.inconclusive, color: "#FACC15" },
+      ].filter((d) => d.value > 0)
+    : [];
+
+  const totalImages = dashboard?.total_completed ?? 0;
+  const totalVideos = videoDashboard?.total_videos_analyzed ?? 0;
+
+  const videoAssessmentLabel = (assessment?: string | null): VideoAssessmentLabel => {
+    if (
+      assessment === "likely_authentic" ||
+      assessment === "likely_deepfake" ||
+      assessment === "likely_ai_generated" ||
+      assessment === "likely_facially_manipulated" ||
+      assessment === "inconclusive"
+    ) {
+      return assessment;
+    }
+    if (assessment === "inconclusive_review_recommended") return "inconclusive";
+    return "inconclusive";
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader
         title="Overview"
-        subtitle="Monitor image authenticity investigations and forensic analysis activity."
+        subtitle="Monitor image and video authenticity investigations and forensic analysis activity."
         actions={
           <>
+            <div className="flex items-center rounded-xl bg-[#111827] border border-[#283344] p-1">
+              {(["all", "images", "videos"] as const).map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setMediaFilter(f)}
+                  className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    mediaFilter === f
+                      ? "gradient-bg-theme text-white"
+                      : "text-[#A7B3C8] hover:text-white"
+                  }`}
+                >
+                  {f === "all" ? "All Media" : f === "images" ? "Images" : "Videos"}
+                </button>
+              ))}
+            </div>
             <div className="flex items-center rounded-xl bg-[#111827] border border-[#283344] p-1">
               {(["7d", "30d", "all"] as const).map((r) => (
                 <button
@@ -95,6 +146,13 @@ export const DashboardPage: React.FC = () => {
               Upload Image
             </GradientButton>
             <GradientButton
+              variant="secondary"
+              icon={<VideoIcon className="w-4 h-4" />}
+              onClick={() => navigate("/video-analysis")}
+            >
+              Quick Analyze Video
+            </GradientButton>
+            <GradientButton
               icon={<ScanSearch className="w-4 h-4" />}
               onClick={() => navigate("/analysis")}
             >
@@ -106,13 +164,14 @@ export const DashboardPage: React.FC = () => {
 
       {isError && (
         <ErrorState
-          title="Unable to reach AIGuard Backend"
+          title="Unable to reach Shinigami Backend"
           message="Verify the FastAPI server is running on http://127.0.0.1:8000."
           onRetry={() => refetch()}
         />
       )}
 
-      {/* KPI Cards */}
+      {/* KPI Cards — Images */}
+      {mediaFilter !== "videos" && (
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {isLoading ? (
           Array.from({ length: 4 }).map((_, i) => <LoadingSkeleton key={i} className="h-28" />)
@@ -191,8 +250,106 @@ export const DashboardPage: React.FC = () => {
           </>
         )}
       </div>
+      )}
+
+      {/* KPI Cards — Video */}
+      {mediaFilter !== "images" && (
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        {videoLoading ? (
+          Array.from({ length: 5 }).map((_, i) => <LoadingSkeleton key={i} className="h-28" />)
+        ) : (
+          <>
+            <GlassCard>
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-xs font-medium text-[#A7B3C8]">Total Videos Analyzed</span>
+                  <div className="text-3xl font-bold font-mono mt-2 text-[#F1F5F9]">
+                    {totalVideos}
+                  </div>
+                  <span className="text-[11px] text-violet-300 mt-1 inline-block font-mono">
+                    {videoDashboard?.videos_analyzed ?? 0} in active window
+                  </span>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-[#A78BFA]">
+                  <VideoIcon className="w-5 h-5" />
+                </div>
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-xs font-medium text-[#A7B3C8]">Likely Authentic Videos</span>
+                  <div className="text-3xl font-bold font-mono mt-2 text-[#F1F5F9]">
+                    {videoDashboard?.likely_authentic ?? 0}
+                  </div>
+                  <span className="text-[11px] text-emerald-300 mt-1 inline-block font-mono">
+                    Videos
+                  </span>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-[#34D399]">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-xs font-medium text-[#A7B3C8]">Likely Deepfake Videos</span>
+                  <div className="text-3xl font-bold font-mono mt-2 text-[#F1F5F9]">
+                    {videoDashboard?.likely_deepfake ?? 0}
+                  </div>
+                  <span className="text-[11px] text-pink-300 mt-1 inline-block font-mono">
+                    Videos
+                  </span>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-[#F472B6]">
+                  <ScanSearch className="w-5 h-5" />
+                </div>
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-xs font-medium text-[#A7B3C8]">Likely AI-Generated Videos</span>
+                  <div className="text-3xl font-bold font-mono mt-2 text-[#F1F5F9]">
+                    {videoDashboard?.likely_ai_generated ?? 0}
+                  </div>
+                  <span className="text-[11px] text-violet-300 mt-1 inline-block font-mono">
+                    Videos
+                  </span>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-[#A78BFA]">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-xs font-medium text-[#A7B3C8]">Inconclusive Videos</span>
+                  <div className="text-3xl font-bold font-mono mt-2 text-[#F1F5F9]">
+                    {videoDashboard?.inconclusive ?? 0}
+                  </div>
+                  <span className="text-[11px] text-amber-300 mt-1 inline-block font-mono">
+                    Videos
+                  </span>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-[#FACC15]">
+                  <AlertCircle className="w-5 h-5" />
+                </div>
+              </div>
+            </GlassCard>
+          </>
+        )}
+      </div>
+      )}
 
       {/* Charts + System Status */}
+      {mediaFilter !== "videos" && (
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <GlassCard className="lg:col-span-4 flex flex-col">
           <SectionHeader title="Analysis Distribution" dotColor="#F472B6" />
@@ -340,10 +497,176 @@ export const DashboardPage: React.FC = () => {
           </div>
         </GlassCard>
       </div>
+      )}
+
+      {/* Video Analytics */}
+      {mediaFilter !== "images" && (
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <GlassCard className="lg:col-span-3 flex flex-col">
+          <SectionHeader title="Media Type Distribution" dotColor="#A78BFA" />
+          {totalImages === 0 && totalVideos === 0 ? (
+            <EmptyState
+              icon={<Activity className="w-5 h-5" />}
+              title="No media analyzed"
+              description="Analyze an image or video to populate media type distribution."
+              className="flex-1"
+            />
+          ) : (
+            <div className="flex-1 flex flex-col items-center justify-center">
+              <div className="relative w-full h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={[
+                        { name: "Images", value: totalImages, color: "#22D3EE" },
+                        { name: "Videos", value: totalVideos, color: "#A78BFA" },
+                      ].filter((d) => d.value > 0)}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={58}
+                      outerRadius={82}
+                      paddingAngle={3}
+                    >
+                      {[
+                        { name: "Images", value: totalImages, color: "#22D3EE" },
+                        { name: "Videos", value: totalVideos, color: "#A78BFA" },
+                      ]
+                        .filter((d) => d.value > 0)
+                        .map((entry, idx) => (
+                          <Cell key={idx} fill={entry.color} stroke="none" />
+                        ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#111827",
+                        borderColor: "#283344",
+                        borderRadius: "12px",
+                        fontSize: "12px",
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-2xl font-bold font-mono text-[#F1F5F9]">
+                    {totalImages + totalVideos}
+                  </span>
+                  <span className="text-[11px] text-[#64748B]">Total Media</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap justify-center gap-4 text-xs mt-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "#22D3EE" }} />
+                  <span className="text-[#A7B3C8]">Images:</span>
+                  <span className="font-mono text-[#F1F5F9]">{totalImages}</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: "#A78BFA" }} />
+                  <span className="text-[#A7B3C8]">Videos:</span>
+                  <span className="font-mono text-[#F1F5F9]">{totalVideos}</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </GlassCard>
+
+        <GlassCard className="lg:col-span-5 flex flex-col">
+          <SectionHeader title="Video Classification Distribution" dotColor="#A78BFA" />
+          {totalVideos === 0 ? (
+            <EmptyState
+              icon={<VideoIcon className="w-5 h-5" />}
+              title="No completed video analyses"
+              description="Run a video investigation to populate the classification distribution."
+              className="flex-1"
+            />
+          ) : (
+            <div className="flex-1 flex flex-col items-center justify-center">
+              <div className="relative w-full h-56">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={videoDistributionData}
+                      dataKey="value"
+                      nameKey="name"
+                      innerRadius={58}
+                      outerRadius={82}
+                      paddingAngle={3}
+                    >
+                      {videoDistributionData.map((entry, idx) => (
+                        <Cell key={idx} fill={entry.color} stroke="none" />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "#111827",
+                        borderColor: "#283344",
+                        borderRadius: "12px",
+                        fontSize: "12px",
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span className="text-2xl font-bold font-mono text-[#F1F5F9]">{totalVideos}</span>
+                  <span className="text-[11px] text-[#64748B]">Videos</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap justify-center gap-4 text-xs mt-2">
+                {videoDistributionData.map((d) => (
+                  <div key={d.name} className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: d.color }} />
+                    <span className="text-[#A7B3C8]">{d.name}:</span>
+                    <span className="font-mono text-[#F1F5F9]">{d.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </GlassCard>
+
+        <GlassCard className="lg:col-span-4 flex flex-col">
+          <SectionHeader title="Video Model Status" dotColor="#A78BFA" />
+          {!videoDashboard || videoDashboard.model_status.length === 0 ? (
+            <EmptyState
+              icon={<Cpu className="w-5 h-5" />}
+              title="No video models registered"
+              description="Configure a video checkpoint to enable deepfake detection."
+              className="flex-1"
+            />
+          ) : (
+            <div className="space-y-3 text-xs flex-1">
+              {videoDashboard.model_status.map((m) => (
+                <div
+                  key={m.model_id}
+                  className="flex items-center justify-between py-1.5 border-b border-[#283344]/60"
+                >
+                  <div className="min-w-0 pr-2">
+                    <div className="font-mono text-[#F1F5F9] truncate">{m.display_name}</div>
+                    <div className="text-[10px] text-[#64748B] font-mono uppercase">
+                      {m.architecture}
+                    </div>
+                  </div>
+                  <StatusPill
+                    label={m.status === "ready" ? "Ready" : m.status.replace(/_/g, " ")}
+                    status={m.status === "ready" ? "completed" : "inconclusive"}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </GlassCard>
+      </div>
+      )}
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {[
+          {
+            title: "Analyze a Video",
+            desc: "Detect deepfakes & AI-generated video with temporal analysis",
+            icon: VideoIcon,
+            color: "#A78BFA",
+            to: "/video-analysis",
+          },
           {
             title: "Analyze an Image",
             desc: "Run multi-agent detection, Grad-CAM & assessment",
@@ -396,10 +719,11 @@ export const DashboardPage: React.FC = () => {
         })}
       </div>
 
-      {/* Recent Investigations Table */}
+      {/* Recent Investigations Table — Images */}
+      {mediaFilter !== "videos" && (
       <GlassCard>
         <SectionHeader
-          title="Recent Investigations"
+          title="Recent Image Investigations"
           dotColor="#8B5CF6"
           right={
             <button
@@ -488,6 +812,121 @@ export const DashboardPage: React.FC = () => {
           </div>
         )}
       </GlassCard>
+      )}
+
+      {/* Recent Investigations Table — Videos */}
+      {mediaFilter !== "images" && (
+      <GlassCard>
+        <SectionHeader
+          title="Recent Video Investigations"
+          dotColor="#A78BFA"
+          right={
+            <button
+              onClick={() => navigate("/history")}
+              className="text-xs text-cyan-400 hover:text-cyan-300"
+            >
+              View All History →
+            </button>
+          }
+        />
+
+        {!videoDashboard || videoDashboard.recent_investigations.length === 0 ? (
+          <EmptyState
+            icon={<VideoIcon className="w-6 h-6" />}
+            title="No video investigations recorded yet"
+            description="Upload a video on the Video Analysis page to execute your first deepfake investigation."
+            action={
+              <GradientButton
+                onClick={() => navigate("/video-analysis")}
+                icon={<Upload className="w-4 h-4" />}
+              >
+                Upload First Video
+              </GradientButton>
+            }
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#283344] text-[#64748B] uppercase tracking-wider text-[11px]">
+                  <th className="pb-3 pr-4">Video</th>
+                  <th className="pb-3 pr-4">Media Type</th>
+                  <th className="pb-3 pr-4">Assessment</th>
+                  <th className="pb-3 pr-4">Predicted Class</th>
+                  <th className="pb-3 pr-4">Model</th>
+                  <th className="pb-3 pr-4">Date</th>
+                  <th className="pb-3 pr-4">Status</th>
+                  <th className="pb-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#283344]/60">
+                {videoDashboard.recent_investigations.map((row) => {
+                  const meta = getAssessmentMeta(videoAssessmentLabel(row.final_assessment));
+                  return (
+                    <tr
+                      key={row.investigation_id}
+                      onClick={() =>
+                        navigate(`/video-analysis?investigationId=${row.investigation_id}`)
+                      }
+                      className="hover:bg-[#151D2B] cursor-pointer transition-colors"
+                    >
+                      <td className="py-3 pr-4">
+                        <div className="flex items-center gap-3">
+                          {row.thumbnail_filename ? (
+                            <img
+                              src={resolveApiAssetUrl(`/api/video/videos/${row.video_id}/thumbnail`)}
+                              alt={row.original_filename}
+                              className="w-9 h-9 rounded-lg object-cover border border-[#283344]"
+                            />
+                          ) : (
+                            <div className="w-9 h-9 rounded-lg bg-[#1B2433] flex items-center justify-center text-[#64748B]">
+                              <VideoIcon className="w-4 h-4" />
+                            </div>
+                          )}
+                          <div>
+                            <div className="font-medium text-[#F1F5F9] max-w-[180px] truncate">
+                              {row.original_filename}
+                            </div>
+                            <div className="text-[10px] font-mono text-[#64748B]">
+                              {row.duration != null ? `${row.duration.toFixed(1)}s` : "—"}
+                              {row.width && row.height ? ` · ${row.width}×${row.height}` : ""}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-3 pr-4">
+                        <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                          Video
+                        </span>
+                      </td>
+                      <td className="py-3 pr-4">
+                        <StatusPill
+                          label={meta.label}
+                          status={videoAssessmentLabel(row.final_assessment)}
+                        />
+                      </td>
+                      <td className="py-3 pr-4 font-mono text-[#A7B3C8]">
+                        {row.predicted_class ? row.predicted_class.replace(/_/g, " ") : "—"}
+                      </td>
+                      <td className="py-3 pr-4 font-mono text-[#A7B3C8]">{row.model_id}</td>
+                      <td className="py-3 pr-4 text-[#A7B3C8]">
+                        {formatLocalDateTime(row.created_at)}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <StatusPill label={row.status} status={row.status} />
+                      </td>
+                      <td className="py-3 text-right">
+                        <span className="text-violet-400 font-medium">View Report →</span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </GlassCard>
+      )}
     </div>
   );
 };

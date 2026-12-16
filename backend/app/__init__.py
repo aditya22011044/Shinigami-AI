@@ -1,1 +1,1 @@
-"""AIGuard Backend Application Package."""
+"""Shinigami Backend Application Package."""

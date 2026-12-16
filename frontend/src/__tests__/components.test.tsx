@@ -13,7 +13,7 @@ import { EnhancementPage } from "@/pages/EnhancementPage";
 import { HistoryPage } from "@/pages/HistoryPage";
 import { useAppStore } from "@/stores/useAppStore";
 
-describe("AIGuard Frontend Components", () => {
+describe("Shinigami Frontend Components", () => {
   it("renders probability ring with actual result and unavailable state", () => {
     const { rerender } = render(
       <DetectionResultCard detection={null} hasImage={false} isRunning={false} />

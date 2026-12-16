@@ -206,3 +206,165 @@ class SettingRecord(Base):
     key: Mapped[str] = mapped_column(String(128), primary_key=True)
     value: Mapped[str] = mapped_column(Text, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, onupdate=utc_now, nullable=False)
+
+
+# ============================================================================
+# Video Analysis module (additive tables; existing image tables are untouched)
+# ============================================================================
+
+
+class VideoAssetRecord(Base):
+    __tablename__ = "video_assets"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    original_filename: Mapped[str] = mapped_column(String(255), nullable=False)
+    storage_filename: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
+    preview_filename: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    thumbnail_filename: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    mime_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    file_format: Mapped[str] = mapped_column(String(32), nullable=False)
+    file_size: Mapped[int] = mapped_column(Integer, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    duration: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    fps: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    width: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    height: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    frame_count: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    codec: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    metadata_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    validation_status: Mapped[str] = mapped_column(String(32), nullable=False, default="valid")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, index=True)
+
+    investigations: Mapped[list["VideoInvestigationRecord"]] = relationship(
+        back_populates="video", cascade="all, delete-orphan"
+    )
+
+
+class VideoInvestigationRecord(Base):
+    __tablename__ = "video_investigations"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    video_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("video_assets.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    model_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    model_version: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    media_type: Mapped[str] = mapped_column(String(16), nullable=False, default="video")
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="pending", index=True)
+    predicted_class: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    class_probabilities_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    final_assessment: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    calibration_status: Mapped[str] = mapped_column(String(64), nullable=False, default="not_fitted")
+    requires_review: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    processing_configuration_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    result_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    events_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    error_summary: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False, index=True)
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    duration_ms: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+
+    video: Mapped["VideoAssetRecord"] = relationship(back_populates="investigations")
+    clips: Mapped[list["VideoClipPredictionRecord"]] = relationship(
+        back_populates="investigation", cascade="all, delete-orphan"
+    )
+    frames: Mapped[list["VideoFrameRecord"]] = relationship(
+        back_populates="investigation", cascade="all, delete-orphan"
+    )
+    forensic_results: Mapped[list["VideoForensicResultRecord"]] = relationship(
+        back_populates="investigation", cascade="all, delete-orphan"
+    )
+    artifacts: Mapped[list["VideoArtifactRecord"]] = relationship(
+        back_populates="investigation", cascade="all, delete-orphan"
+    )
+    reports: Mapped[list["VideoReportRecord"]] = relationship(
+        back_populates="investigation", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        Index("ix_video_investigations_status_started", "status", "started_at"),
+    )
+
+
+class VideoClipPredictionRecord(Base):
+    __tablename__ = "video_clip_predictions"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    investigation_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("video_investigations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    clip_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_timestamp: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    end_timestamp: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    probabilities_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    predicted_class: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    valid_frame_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    frame_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+    investigation: Mapped["VideoInvestigationRecord"] = relationship(back_populates="clips")
+
+
+class VideoFrameRecord(Base):
+    __tablename__ = "video_frames"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    investigation_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("video_investigations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    clip_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    frame_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    timestamp: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    artifact_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    face_detection_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    explainability_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+    investigation: Mapped["VideoInvestigationRecord"] = relationship(back_populates="frames")
+
+
+class VideoForensicResultRecord(Base):
+    __tablename__ = "video_forensic_results"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    investigation_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("video_investigations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    analysis_type: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    measurements_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    evidence_json: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+    investigation: Mapped["VideoInvestigationRecord"] = relationship(back_populates="forensic_results")
+
+
+class VideoArtifactRecord(Base):
+    __tablename__ = "video_artifacts"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    investigation_id: Mapped[Optional[str]] = mapped_column(
+        String(64), ForeignKey("video_investigations.id", ondelete="CASCADE"), nullable=True, index=True
+    )
+    video_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    artifact_type: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    storage_path: Mapped[str] = mapped_column(String(512), nullable=False)
+    mime_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+    investigation: Mapped[Optional["VideoInvestigationRecord"]] = relationship(back_populates="artifacts")
+
+
+class VideoReportRecord(Base):
+    __tablename__ = "video_reports"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    investigation_id: Mapped[str] = mapped_column(
+        String(64), ForeignKey("video_investigations.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    structured_report_json: Mapped[str] = mapped_column(Text, nullable=False, default="{}")
+    pdf_artifact_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    json_artifact_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+    investigation: Mapped["VideoInvestigationRecord"] = relationship(back_populates="reports")

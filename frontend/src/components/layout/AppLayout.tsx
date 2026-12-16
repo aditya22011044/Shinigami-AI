@@ -21,7 +21,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
         <header className="lg:hidden flex items-center justify-between px-4 h-14 border-b border-[#283344] bg-[#0D111C]/90 backdrop-blur sticky top-0 z-30">
           <div className="flex items-center gap-2">
             <Shield className="w-5 h-5 text-[#22D3EE]" />
-            <span className="font-bold text-sm">AIGuard</span>
+            <span className="font-bold text-sm">Shinigami</span>
           </div>
           <button
             onClick={() => setMobileOpen(true)}

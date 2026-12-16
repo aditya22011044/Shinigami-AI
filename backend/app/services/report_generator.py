@@ -64,7 +64,7 @@ def _draw_header_footer(canvas, doc, report_id: str, analysis_id: str) -> None:
     canvas.line(1.8 * cm, h - 1.4 * cm, w - 1.8 * cm, h - 1.4 * cm)
     canvas.setFont("Helvetica-Bold", 8.5)
     canvas.setFillColor(colors.HexColor("#0F172A"))
-    canvas.drawString(1.8 * cm, h - 1.2 * cm, "AIGuard — Image Forensic Investigation Report")
+    canvas.drawString(1.8 * cm, h - 1.2 * cm, "Shinigami — Image Forensic Investigation Report")
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(colors.HexColor("#475569"))
     canvas.drawRightString(w - 1.8 * cm, h - 1.2 * cm, f"Report {report_id} | {analysis_id}")
@@ -93,7 +93,7 @@ def generate_investigation_reports(
         "generated_at": now.isoformat(),
         "is_demo": analysis_response.is_demo,
         "disclaimer": (
-            "AIGuard provides AI-assisted forensic indicators. Outputs do not constitute "
+            "Shinigami provides AI-assisted forensic indicators. Outputs do not constitute "
             "definitive proof of real-world authenticity or provenance."
         ),
     }
@@ -215,7 +215,7 @@ def _build_pdf(
         )
         story.append(Spacer(1, 6))
 
-    story.append(Paragraph("AIGuard — Image Forensic Investigation Report", title_style))
+    story.append(Paragraph("Shinigami — Image Forensic Investigation Report", title_style))
     story.append(
         Paragraph(
             f"Report ID: <b>{report_id}</b> | Investigation ID: <b>{res.analysis_id}</b> | "
