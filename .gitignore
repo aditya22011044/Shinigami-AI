@@ -38,6 +38,7 @@ checkpoints/**/*.pt
 checkpoints/**/*.pth
 checkpoints/**/*.safetensors
 checkpoints/video_debug/
+checkpoints_1/
 
 # Notebook caches
 notebooks/artifacts/video/clip_cache/

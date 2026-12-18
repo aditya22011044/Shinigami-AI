@@ -61,6 +61,13 @@ export const SettingsPage: React.FC = () => {
     queryFn: videoApi.getModels,
   });
 
+  // Only configured (ready) models are surfaced. modern_ai (SwinV2) is used
+  // internally as the cascade fallback, so it is never shown as a selectable model.
+  const readyImageModels = (models || []).filter(
+    (m) => m.status === "ready" && m.model_id !== "modern_ai"
+  );
+  const readyVideoModels = (videoModels?.models ?? []).filter((m) => m.checkpoint_available);
+
   const [videoSettings, setVideoSettings] = useState<VideoSettings | null>(null);
 
   const [authTh, setAuthTh] = useState(0.25);
@@ -276,7 +283,7 @@ export const SettingsPage: React.FC = () => {
           }
         />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {(models || []).map((m) => {
+          {readyImageModels.map((m) => {
             const isDefault = settings?.default_model === m.model_id;
             return (
               <div
@@ -483,7 +490,7 @@ export const SettingsPage: React.FC = () => {
                     onChange={(e) => updateVideoSetting({ default_model: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
                   >
-                    {(videoModels?.models ?? []).map((m) => (
+                    {readyVideoModels.map((m) => (
                       <option key={m.model_id} value={m.model_id}>
                         {m.display_name}
                       </option>
@@ -505,7 +512,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
               </div>
               <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2">
-                {(videoModels?.models ?? []).map((m) => (
+                {readyVideoModels.map((m) => (
                   <div
                     key={m.model_id}
                     className="p-3 rounded-xl bg-[#151D2B] border border-[#283344] flex items-center justify-between gap-2"

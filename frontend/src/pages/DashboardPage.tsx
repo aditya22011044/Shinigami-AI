@@ -625,7 +625,7 @@ export const DashboardPage: React.FC = () => {
 
         <GlassCard className="lg:col-span-4 flex flex-col">
           <SectionHeader title="Video Model Status" dotColor="#A78BFA" />
-          {!videoDashboard || videoDashboard.model_status.length === 0 ? (
+          {!videoDashboard || videoDashboard.model_status.filter((m) => m.checkpoint_available).length === 0 ? (
             <EmptyState
               icon={<Cpu className="w-5 h-5" />}
               title="No video models registered"
@@ -634,7 +634,9 @@ export const DashboardPage: React.FC = () => {
             />
           ) : (
             <div className="space-y-3 text-xs flex-1">
-              {videoDashboard.model_status.map((m) => (
+              {videoDashboard.model_status
+                .filter((m) => m.checkpoint_available)
+                .map((m) => (
                 <div
                   key={m.model_id}
                   className="flex items-center justify-between py-1.5 border-b border-[#283344]/60"

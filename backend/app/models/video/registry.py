@@ -6,8 +6,6 @@ from app.config import Settings, get_settings
 from app.models.registry import resolve_torch_device
 from app.models.video.base import BaseVideoDetector
 from app.models.video.efficientnet_bilstm import EfficientNetBiLSTMDetector
-from app.models.video.efficientnet_pooling import EfficientNetTemporalPoolingDetector
-from app.models.video.videomae import VideoMAEDetector
 from app.schemas.video import VideoModelInfoResponse
 
 
@@ -29,13 +27,9 @@ class VideoModelRegistry:
         root = self.settings.video_model_path
         self.device = resolve_torch_device(self.settings.VIDEO_DEVICE)
         self._detectors = {
-            "efficientnet_temporal_pooling": EfficientNetTemporalPoolingDetector(
-                root / "efficientnet_temporal_pooling", self.device
-            ),
             "efficientnet_bilstm": EfficientNetBiLSTMDetector(
                 root / "efficientnet_bilstm", self.device
             ),
-            "videomae": VideoMAEDetector(root / "videomae", self.device),
         }
 
     def get(self, model_id: str) -> Optional[BaseVideoDetector]:

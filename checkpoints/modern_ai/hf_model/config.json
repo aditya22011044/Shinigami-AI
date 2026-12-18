@@ -61,7 +61,7 @@
     "stage3",
     "stage4"
   ],
-  "transformers_version": "5.27.0",
+  "transformers_version": "5.8.0",
   "use_absolute_embeddings": false,
   "window_size": 16
 }

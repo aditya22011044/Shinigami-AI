@@ -16,6 +16,9 @@ pandas>=2.2.3
 opencv-python-headless>=4.10.0
 pillow>=11.0.0
 
+# Dataset download (the video notebook fetches FaceForensics++ C23 from Kaggle)
+kagglehub[pandas-datasets]>=0.3.4
+
 # Metrics & plotting
 scikit-learn>=1.6.0
 matplotlib>=3.9.0

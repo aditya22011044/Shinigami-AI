@@ -42,7 +42,7 @@ for p in ('torch','torchvision'):
     print(f'{p}=={version(p)}')
 print('pillow>=11,<13')
 PY
-"$PY" -m pip install --user --no-cache-dir -c "$C" -r "$ROOT/backend/requirements.txt" 'pillow>=11,<13' ipykernel nbconvert timm tqdm
+"$PY" -m pip install --user --no-cache-dir -c "$C" -r "$ROOT/backend/requirements.txt" 'pillow>=11,<13' ipykernel nbconvert timm tqdm 'kagglehub[pandas-datasets]'
 "$PY" -m ipykernel install --user --name shinigami --display-name 'Python (Shinigami GPU)'
 "$PY" - <<'PY'
 import torch, torchvision, PIL, nbconvert, sys

@@ -492,11 +492,13 @@ export const HistoryPage: React.FC = () => {
                 className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
               >
                 <option value="all">All Video Models</option>
-                {(videoModels?.models ?? []).map((m) => (
-                  <option key={m.model_id} value={m.model_id}>
-                    {m.display_name}
-                  </option>
-                ))}
+                {(videoModels?.models ?? [])
+                  .filter((m) => m.checkpoint_available)
+                  .map((m) => (
+                    <option key={m.model_id} value={m.model_id}>
+                      {m.display_name}
+                    </option>
+                  ))}
               </select>
 
               <select

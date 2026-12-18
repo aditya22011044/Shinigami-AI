@@ -93,7 +93,7 @@ def test_registry_degrades_gracefully_when_no_checkpoints(video_client):
     res = video_client.get("/api/video/models")
     assert res.status_code == 200
     body = res.json()
-    assert len(body["models"]) == 3
+    assert len(body["models"]) == 1
     assert all(m["status"] == "model_not_configured" for m in body["models"])
     assert body["registry_status"] == "no_checkpoints_configured"
 

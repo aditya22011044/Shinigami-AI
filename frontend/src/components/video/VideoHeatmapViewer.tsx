@@ -27,7 +27,7 @@ export const VideoHeatmapViewer: React.FC<VideoHeatmapViewerProps> = ({ frame, e
       ) : !hasXai ? (
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] text-amber-200">
           Grad-CAM is not available for this frame. This can happen when the model does not support
-          explainability (e.g. the Modern-AI / VideoMAE detectors) or explainability is disabled.
+          explainability (e.g. the Modern-AI detector) or explainability is disabled.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

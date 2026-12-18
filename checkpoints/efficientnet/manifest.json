@@ -23,8 +23,8 @@
     0.225
   ],
   "checkpoint_filename": "efficientnet_b0_best.safetensors",
-  "sha256": "7109bebc3041ca04168159c9e669496ffe9134e1d7e183dcc90cdc16906240c6",
-  "calibration_temperature": null,
+  "sha256": "6503154127c6b69bd4eabb6befcd5a63896fcf5e95198b4ec7a1515a0b41ef9a",
+  "calibration_temperature": 1.1573,
   "decision_thresholds": {
     "authentic": 0.25,
     "ai_generated": 0.75
@@ -35,15 +35,22 @@
     "val_samples": 3000
   },
   "validation_metrics": {
-    "accuracy": 0.9693,
-    "precision": 0.9725,
-    "recall": 0.966,
-    "f1_score": 0.9692,
+    "accuracy": 0.973,
+    "precision": 0.9683,
+    "recall": 0.978,
+    "f1_score": 0.9731,
     "roc_auc": 0.9963,
     "pr_auc": 0.9965,
-    "val_latency_ms_per_image": 8.714,
-    "training_duration_s": 763.64,
+    "val_latency_ms_per_image": 3.921,
+    "training_duration_s": 2320.44,
     "param_count": 4010110
   },
-  "test_metrics": null
+  "test_metrics": {
+    "temperature": 1.1573,
+    "accuracy": 0.9733,
+    "roc_auc": 0.9961,
+    "pr_auc": 0.9966,
+    "brier_score": 0.0203,
+    "ece": 0.0074
+  }
 }

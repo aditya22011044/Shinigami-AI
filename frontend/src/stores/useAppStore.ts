@@ -34,6 +34,9 @@ interface AppState {
   selectedModelId: string;
   setSelectedModelId: (modelId: string) => void;
 
+  selectedVideoModelId: string;
+  setSelectedVideoModelId: (modelId: string) => void;
+
   activeImage: ImageUploadResponse | null;
   setActiveImage: (img: ImageUploadResponse | null) => void;
 
@@ -76,6 +79,9 @@ export const useAppStore = create<AppState>()(
 
       selectedModelId: "efficientnet_b0",
       setSelectedModelId: (selectedModelId) => set({ selectedModelId }),
+
+      selectedVideoModelId: "efficientnet_bilstm",
+      setSelectedVideoModelId: (selectedVideoModelId) => set({ selectedVideoModelId }),
 
       activeImage: null,
       setActiveImage: (activeImage) =>
@@ -147,6 +153,7 @@ export const useAppStore = create<AppState>()(
         reducedMotion: state.reducedMotion,
         defaultComparisonMode: state.defaultComparisonMode,
         selectedModelId: state.selectedModelId,
+        selectedVideoModelId: state.selectedVideoModelId,
       }),
     }
   )

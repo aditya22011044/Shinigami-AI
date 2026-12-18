@@ -1,0 +1,103 @@
+{
+  "model_id": "efficientnet_bilstm",
+  "display_name": "EfficientNet-B0 + BiLSTM",
+  "architecture": "efficientnet_bilstm",
+  "model_version": "1.0.0",
+  "media_type": "video",
+  "num_classes": 3,
+  "class_to_index": {
+    "authentic": 0,
+    "deepfake": 1,
+    "ai_generated": 2
+  },
+  "input_size": [
+    224,
+    224
+  ],
+  "sequence_length": 16,
+  "frame_stride": 2,
+  "sampling_strategy": "temporal_clips",
+  "normalization_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalization_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "feature_dimension": 1280,
+  "projection_dimension": 256,
+  "lstm_hidden_size": 256,
+  "lstm_layers": 2,
+  "bidirectional": true,
+  "dropout": 0.3,
+  "aggregation": "mean_logits",
+  "calibration_temperature": 1.0000000000000004,
+  "decision_thresholds": {
+    "min_class_score": 0.75,
+    "min_class_margin": 0.15
+  },
+  "dataset_info": {
+    "source": "FaceForensics++ C23 (+ SynthForensics optional)",
+    "root": "/tmp/student03/shinigami/kagglehub/datasets/xdxd003/ff-c23/versions/1/FaceForensics++_C23",
+    "run_mode": "full",
+    "samples_per_folder": null,
+    "epochs": 30,
+    "train_videos": 4916,
+    "val_videos": 1058,
+    "test_videos": 1026
+  },
+  "validation_metrics": {
+    "accuracy": 0.8610586011342155,
+    "macro_precision": 0.43052930056710775,
+    "macro_recall": 0.5,
+    "macro_f1": 0.462671406805485,
+    "samples": 1058,
+    "confusion_matrix": [
+      [
+        0,
+        147
+      ],
+      [
+        0,
+        911
+      ]
+    ],
+    "labels": [
+      0,
+      1
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.8372319688109162,
+    "macro_precision": 0.4186159844054581,
+    "macro_recall": 0.5,
+    "macro_f1": 0.45570291777188326,
+    "samples": 1026,
+    "confusion_matrix": [
+      [
+        0,
+        167
+      ],
+      [
+        0,
+        859
+      ]
+    ],
+    "labels": [
+      0,
+      1
+    ]
+  },
+  "limitations": [
+    "Trained on FaceForensics++ C23 (H.264, c=23); heavy re-compression and unseen generators are out of domain.",
+    "Classifier outputs are model probability estimates, not proof of authenticity."
+  ],
+  "explainability_supported": true,
+  "explainability_method": "Grad-CAM",
+  "explainability_target_name": "features[-1]",
+  "checkpoint_filename": "efficientnet_bilstm_best.safetensors",
+  "sha256": "fadbca56f36872714d83345e8a69f5b34b66189cb7f0107d49f89e162b631f3d"
+}

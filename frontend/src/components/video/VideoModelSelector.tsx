@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertTriangle, Brain, Scan, Sparkles, Waves } from "lucide-react";
+import { Brain } from "lucide-react";
 import { GlassCard, SectionHeader, StatusPill } from "@/components/shared/UIPrimitives";
 import type { VideoModelInfo } from "@/types/video";
 import { cn } from "@/utils/format";
@@ -16,10 +16,7 @@ interface VideoModelSelectorProps {
 }
 
 const ARCH_ICONS: Record<string, React.ElementType> = {
-  efficientnet_temporal_pooling: Waves,
   efficientnet_bilstm: Brain,
-  videomae: Sparkles,
-  faceforensics_subtype: Scan,
 };
 
 export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
@@ -32,18 +29,19 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
   onToggle,
   disabled,
 }) => {
+  // Only trained (ready) checkpoints are shown; unconfigured architectures are hidden.
+  const readyModels = models.filter((m) => m.checkpoint_available);
   return (
     <GlassCard className="h-full flex flex-col">
       <SectionHeader title="Video Model" dotColor="#8B5CF6" />
 
       <div className="space-y-2.5">
-        {models.length === 0 && (
-          <p className="text-xs text-[#64748B]">No video models registered.</p>
+        {readyModels.length === 0 && (
+          <p className="text-xs text-[#64748B]">No video model configured.</p>
         )}
-        {models.map((m) => {
-          const Icon = ARCH_ICONS[m.architecture] || Waves;
+        {readyModels.map((m) => {
+          const Icon = ARCH_ICONS[m.architecture] || Brain;
           const selected = m.model_id === selectedModelId;
-          const unavailable = !m.checkpoint_available;
           return (
             <button
               key={m.model_id}
@@ -75,10 +73,7 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
                     {m.architecture} · v{m.model_version}
                   </p>
                 </div>
-                <StatusPill
-                  label={unavailable ? "not configured" : m.status.replace(/_/g, " ")}
-                  status={unavailable ? "model_not_configured" : m.status}
-                />
+                <StatusPill label={m.status.replace(/_/g, " ")} status={m.status} />
               </div>
               {selected && (
                 <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#A7B3C8]">
@@ -100,17 +95,6 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
           );
         })}
       </div>
-
-      {models.length > 0 &&
-        !models.find((m) => m.model_id === selectedModelId)?.checkpoint_available && (
-          <div className="mt-3 rounded-xl border border-amber-500/35 bg-amber-500/10 p-2.5 flex items-start gap-2 text-[11px] text-amber-200">
-            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-            <span>
-              No trained checkpoint for this model. The investigation still runs metadata, forensic
-              and workflow stages, but the classification stays <strong>inconclusive</strong>.
-            </span>
-          </div>
-        )}
 
       <div className="mt-4 pt-4 border-t border-[#283344]/70 space-y-2">
         <p className="text-[10px] uppercase tracking-wider text-[#64748B] font-semibold mb-1">

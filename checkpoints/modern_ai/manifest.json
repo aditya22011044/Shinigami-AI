@@ -36,15 +36,10 @@
     "purpose": "Second-stage generalist detector for modern diffusion/generative models, used after the GAN-specialist gate reports authentic."
   },
   "validation_metrics": {
-    "check_set": {
-      "ai_test.jpeg": 0.98,
-      "ai_test3.jpeg": 1.0,
-      "ai_test_2.png": 0.997,
-      "Passport_photo.jpg": 0.001
-    },
+    "check_set": {},
     "stylegan3_domain": {
-      "fake_recall": 0.72,
-      "real_false_positive_rate": 0.37
+      "fake_recall": 0.7,
+      "real_false_positive_rate": 0.375
     }
   },
   "test_metrics": null,

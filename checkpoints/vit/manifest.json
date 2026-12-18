@@ -23,8 +23,8 @@
     0.225
   ],
   "checkpoint_filename": "vit_b_16_best.safetensors",
-  "sha256": "cd4074834d7201bcbd215b90c615c98ff425d15db89fa1d6a23e24c25dff20d4",
-  "calibration_temperature": null,
+  "sha256": "8ab69f9ef7b918cc14af27e76162ccbacff33be9b72d614d83a6b1a021244f1c",
+  "calibration_temperature": 1.2041,
   "decision_thresholds": {
     "authentic": 0.25,
     "ai_generated": 0.75
@@ -35,15 +35,22 @@
     "val_samples": 3000
   },
   "validation_metrics": {
-    "accuracy": 0.886,
-    "precision": 0.9106,
-    "recall": 0.856,
-    "f1_score": 0.8825,
-    "roc_auc": 0.9618,
-    "pr_auc": 0.9636,
-    "val_latency_ms_per_image": 28.673,
-    "training_duration_s": 4509.81,
+    "accuracy": 0.9623,
+    "precision": 0.9512,
+    "recall": 0.9747,
+    "f1_score": 0.9628,
+    "roc_auc": 0.994,
+    "pr_auc": 0.9942,
+    "val_latency_ms_per_image": 5.546,
+    "training_duration_s": 2087.27,
     "param_count": 85800194
   },
-  "test_metrics": null
+  "test_metrics": {
+    "temperature": 1.2041,
+    "accuracy": 0.959,
+    "roc_auc": 0.9932,
+    "pr_auc": 0.9936,
+    "brier_score": 0.032,
+    "ece": 0.0265
+  }
 }

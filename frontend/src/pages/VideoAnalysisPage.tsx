@@ -18,6 +18,7 @@ import { VideoUploader } from "@/components/video/VideoUploader";
 import { GlassCard, GradientButton, PageHeader, SectionHeader, StatusPill } from "@/components/shared/UIPrimitives";
 import { API_BASE_URL } from "@/services/api";
 import { videoApi } from "@/services/videoApi";
+import { useAppStore } from "@/stores/useAppStore";
 import type {
   VideoAgentExecution,
   VideoFullInvestigationResponse,
@@ -64,8 +65,9 @@ export const VideoAnalysisPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const urlInvestigationId = searchParams.get("investigationId");
 
+  const { selectedVideoModelId, setSelectedVideoModelId } = useAppStore();
   const [video, setVideo] = useState<VideoUploadResponse | null>(null);
-  const [selectedModelId, setSelectedModelId] = useState<string>("");
+  const [selectedModelId, setSelectedModelId] = useState<string>(selectedVideoModelId);
   const [enableExplainability, setEnableExplainability] = useState(true);
   const [enableForensics, setEnableForensics] = useState(true);
   const [enableLlm, setEnableLlm] = useState(true);
@@ -88,6 +90,13 @@ export const VideoAnalysisPage: React.FC = () => {
     queryFn: videoApi.getSettings,
     staleTime: 30000,
   });
+
+  // Keep the local selection in sync with the sidebar model selector.
+  useEffect(() => {
+    if (selectedVideoModelId && selectedVideoModelId !== selectedModelId) {
+      setSelectedModelId(selectedVideoModelId);
+    }
+  }, [selectedVideoModelId, selectedModelId]);
 
   // Default model selection
   useEffect(() => {
@@ -173,6 +182,7 @@ export const VideoAnalysisPage: React.FC = () => {
     setLiveAgents(INITIAL_VIDEO_AGENTS);
     setSelectedFrameIndex(null);
     try {
+      setSelectedVideoModelId(selectedModelId);
       const resp = await videoApi.startAnalysis({
         video_id: video.video_id,
         model_id: selectedModelId || undefined,
