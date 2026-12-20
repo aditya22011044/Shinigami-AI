@@ -250,6 +250,7 @@ export const VideoAnalysisPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        eyebrow="Temporal Deepfake Suite"
         title="Video Analysis"
         subtitle="Temporal deepfake & AI-video detection with an agentic forensic workflow. Originals are never modified."
         actions={
@@ -402,7 +403,7 @@ export const VideoAnalysisPage: React.FC = () => {
       {!display && !video && (
         <GlassCard>
           <SectionHeader title="Getting Started" dotColor="#8B5CF6" />
-          <div className="flex items-start gap-3 text-sm text-[#A7B3C8]">
+          <div className="flex items-start gap-3 text-sm text-[#A1A6B3]">
             <ShieldQuestion className="w-5 h-5 text-violet-300 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
               Upload a short video (≤ 2 minutes recommended), choose a temporal model, and start the

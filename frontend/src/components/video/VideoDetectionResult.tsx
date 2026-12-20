@@ -12,7 +12,7 @@ interface VideoDetectionResultProps {
 }
 
 const CLASS_META: Record<string, { label: string; color: string }> = {
-  authentic: { label: "Authentic", color: "linear-gradient(90deg, #34D399, #22D3EE)" },
+  authentic: { label: "Authentic", color: "linear-gradient(90deg, #34D399, #F5B81C)" },
   deepfake: { label: "Deepfake", color: "linear-gradient(90deg, #F472B6, #FB7185)" },
   ai_generated: { label: "AI-Generated", color: "linear-gradient(90deg, #A78BFA, #F0ABFC)" },
 };
@@ -89,7 +89,7 @@ export const VideoDetectionResult: React.FC<VideoDetectionResultProps> = ({
             return (
               <div key={cls}>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="flex items-center gap-1.5 text-[#A7B3C8]">
+                  <span className="flex items-center gap-1.5 text-[#A1A6B3]">
                     {cls === "authentic" ? (
                       <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     ) : (
@@ -105,13 +105,13 @@ export const VideoDetectionResult: React.FC<VideoDetectionResultProps> = ({
                   <span
                     className={cn(
                       "font-mono",
-                      isTop ? "text-[#F1F5F9] font-semibold" : "text-[#A7B3C8]"
+                      isTop ? "text-[#F4F4F6] font-semibold" : "text-[#A1A6B3]"
                     )}
                   >
                     {completed ? formatPercent(value) : "—"}
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#1B2433] overflow-hidden">
+                <div className="h-2.5 rounded-full bg-[#1E2028] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{
@@ -138,7 +138,7 @@ export const VideoDetectionResult: React.FC<VideoDetectionResultProps> = ({
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#64748B] font-mono">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-[#686D7A] font-mono">
           <span className="inline-flex items-center gap-1.5">
             <Film className="w-3.5 h-3.5" />
             {detection?.model_name || selectedModelName || "—"}
@@ -154,11 +154,11 @@ export const VideoDetectionResult: React.FC<VideoDetectionResultProps> = ({
         </div>
 
         {detection?.limitations && detection.limitations.length > 0 && (
-          <div className="rounded-xl bg-[#0D1320] border border-[#283344] p-3">
-            <span className="text-[10px] uppercase tracking-wider text-[#64748B] block mb-1">
+          <div className="rounded-xl bg-[#0D0E12] border border-[#23252F] p-3">
+            <span className="text-[10px] uppercase tracking-wider text-[#686D7A] block mb-1">
               Limitations
             </span>
-            <ul className="list-disc list-inside space-y-0.5 text-[11px] text-[#A7B3C8]">
+            <ul className="list-disc list-inside space-y-0.5 text-[11px] text-[#A1A6B3]">
               {detection.limitations.map((l, i) => (
                 <li key={i}>{l}</li>
               ))}
@@ -171,8 +171,8 @@ export const VideoDetectionResult: React.FC<VideoDetectionResultProps> = ({
 };
 
 const Metric: React.FC<{ label: string; value: React.ReactNode }> = ({ label, value }) => (
-  <div className="rounded-xl bg-[#151D2B] border border-[#283344] p-2.5">
-    <span className="text-[11px] text-[#64748B] block">{label}</span>
-    <span className="font-mono text-[11px] text-[#F1F5F9] block truncate">{value}</span>
+  <div className="rounded-xl bg-[#17181E] border border-[#23252F] p-2.5">
+    <span className="text-[11px] text-[#686D7A] block">{label}</span>
+    <span className="font-mono text-[11px] text-[#F4F4F6] block truncate">{value}</span>
   </div>
 );

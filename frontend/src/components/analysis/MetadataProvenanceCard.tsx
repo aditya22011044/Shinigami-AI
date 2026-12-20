@@ -75,7 +75,7 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
               type="button"
               onClick={() => setModalMode("metadata")}
               disabled={!meta}
-              className="px-2.5 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#F1F5F9] hover:border-lime-400/50 disabled:opacity-40"
+              className="px-2.5 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#F4F4F6] hover:border-lime-400/50 disabled:opacity-40"
             >
               View All Metadata
             </button>
@@ -83,7 +83,7 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
               type="button"
               onClick={() => setModalMode("provenance")}
               disabled={!prov}
-              className="px-2.5 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#F1F5F9] hover:border-lime-400/50 disabled:opacity-40"
+              className="px-2.5 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#F4F4F6] hover:border-lime-400/50 disabled:opacity-40"
             >
               Provenance Details
             </button>
@@ -96,15 +96,15 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
           {leftRows.map((row) => (
             <div
               key={row.label}
-              className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#151D2B] border border-[#283344]"
+              className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#17181E] border border-[#23252F]"
             >
-              <span className="text-xs text-[#A7B3C8]">{row.label}</span>
+              <span className="text-xs text-[#A1A6B3]">{row.label}</span>
               <div className="flex items-center gap-1.5">
                 {row.isGps && (
                   <button
                     type="button"
                     onClick={() => setRevealGps((v) => !v)}
-                    className="text-[#64748B] hover:text-white"
+                    className="text-[#686D7A] hover:text-white"
                     title={revealGps ? "Mask GPS" : "Reveal GPS"}
                   >
                     {revealGps ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -120,9 +120,9 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
           {rightRows.map((row) => (
             <div
               key={row.label}
-              className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#151D2B] border border-[#283344]"
+              className="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-[#17181E] border border-[#23252F]"
             >
-              <span className="text-xs text-[#A7B3C8]">{row.label}</span>
+              <span className="text-xs text-[#A1A6B3]">{row.label}</span>
               <StatusPill label={row.pill.label} status={row.pill.status} className="max-w-[180px] truncate" />
             </div>
           ))}
@@ -130,18 +130,18 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
       </div>
 
       {meta?.notice && (
-        <p className="mt-4 text-xs text-[#A7B3C8] bg-[#0D1320] border border-[#283344] rounded-xl px-3.5 py-2.5">
+        <p className="mt-4 text-xs text-[#A1A6B3] bg-[#0D0E12] border border-[#23252F] rounded-xl px-3.5 py-2.5">
           {meta.notice}
         </p>
       )}
       {!meta && (
-        <p className="mt-4 text-xs text-[#64748B] bg-[#0D1320] border border-[#283344] rounded-xl px-3.5 py-2.5">
+        <p className="mt-4 text-xs text-[#686D7A] bg-[#0D0E12] border border-[#23252F] rounded-xl px-3.5 py-2.5">
           Upload an image to inspect embedded EXIF, IPTC, XMP headers and C2PA digital provenance.
         </p>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-[#283344]/60">
-        <span className="text-[11px] text-[#64748B]">
+      <div className="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-[#23252F]/60">
+        <span className="text-[11px] text-[#686D7A]">
           {pills?.source?.status !== "verified"
             ? "Original source could not be independently verified."
             : "C2PA cryptographic signer verified."}
@@ -151,14 +151,14 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
             type="button"
             onClick={downloadMetadataJson}
             disabled={!meta}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#F1F5F9] hover:border-lime-400/50 disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#F4F4F6] hover:border-lime-400/50 disabled:opacity-40"
           >
             <Download className="w-3.5 h-3.5" /> Metadata JSON
           </button>
           <button
             type="button"
             onClick={() => navigate("/forensics")}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#F1F5F9] hover:border-yellow-400/50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#F4F4F6] hover:border-yellow-400/50"
           >
             <Microscope className="w-3.5 h-3.5 text-yellow-400" /> Open Forensics Page
           </button>
@@ -169,25 +169,25 @@ export const MetadataProvenanceCard: React.FC<MetadataProvenanceCardProps> = ({
       {modalMode !== "none" && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="aiguard-card max-w-2xl w-full max-h-[80vh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#283344]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#23252F]">
               <div className="flex items-center gap-2">
                 {modalMode === "metadata" ? (
                   <FileCode className="w-4 h-4 text-lime-400" />
                 ) : (
-                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                  <ShieldCheck className="w-4 h-4 text-amber-400" />
                 )}
-                <h3 className="text-sm font-semibold text-[#F1F5F9]">
+                <h3 className="text-sm font-semibold text-[#F4F4F6]">
                   {modalMode === "metadata" ? "All Extracted Metadata (Untrusted Claims)" : "C2PA Content Credentials"}
                 </h3>
               </div>
               <button
                 onClick={() => setModalMode("none")}
-                className="p-1 rounded-lg text-[#64748B] hover:text-white"
+                className="p-1 rounded-lg text-[#686D7A] hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-5 overflow-y-auto text-xs font-mono text-[#A7B3C8]">
+            <div className="p-5 overflow-y-auto text-xs font-mono text-[#A1A6B3]">
               <pre className="whitespace-pre-wrap break-all">
                 {JSON.stringify(modalMode === "metadata" ? meta : prov, null, 2)}
               </pre>

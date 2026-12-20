@@ -121,9 +121,9 @@ export const VideoFinalAssessment: React.FC<VideoFinalAssessmentProps> = ({
       ) : null}
 
       {explanation && (
-        <div className="mt-5 pt-4 border-t border-[#283344]/70">
+        <div className="mt-5 pt-4 border-t border-[#23252F]/70">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#A7B3C8]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#A1A6B3]">
               Narrative
             </h3>
             <StatusPill
@@ -143,11 +143,11 @@ export const VideoFinalAssessment: React.FC<VideoFinalAssessmentProps> = ({
           {sectionEntries.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {sectionEntries.map(([key, value]) => (
-                <div key={key} className="rounded-xl bg-[#0D1320] border border-[#283344] p-3">
-                  <span className="text-[10px] uppercase tracking-wider text-[#64748B] block mb-1">
+                <div key={key} className="rounded-xl bg-[#0D0E12] border border-[#23252F] p-3">
+                  <span className="text-[10px] uppercase tracking-wider text-[#686D7A] block mb-1">
                     {key.replace(/_/g, " ")}
                   </span>
-                  <p className="text-[11px] text-[#A7B3C8] leading-relaxed whitespace-pre-line">
+                  <p className="text-[11px] text-[#A1A6B3] leading-relaxed whitespace-pre-line">
                     {value}
                   </p>
                 </div>
@@ -156,10 +156,10 @@ export const VideoFinalAssessment: React.FC<VideoFinalAssessmentProps> = ({
           )}
           {explanation.recommended_next_steps && explanation.recommended_next_steps.length > 0 && (
             <div className="mt-3">
-              <span className="text-[10px] uppercase tracking-wider text-[#64748B] block mb-1">
+              <span className="text-[10px] uppercase tracking-wider text-[#686D7A] block mb-1">
                 Recommended Next Steps
               </span>
-              <ul className="list-disc list-inside text-[11px] text-[#A7B3C8] space-y-0.5">
+              <ul className="list-disc list-inside text-[11px] text-[#A1A6B3] space-y-0.5">
                 {explanation.recommended_next_steps.map((s, i) => (
                   <li key={i}>{s}</li>
                 ))}
@@ -169,7 +169,7 @@ export const VideoFinalAssessment: React.FC<VideoFinalAssessmentProps> = ({
         </div>
       )}
 
-      <div className="mt-5 pt-4 border-t border-[#283344]/70 flex flex-wrap items-center gap-2.5">
+      <div className="mt-5 pt-4 border-t border-[#23252F]/70 flex flex-wrap items-center gap-2.5">
         {report?.pdf_available && report.pdf_url ? (
           <a href={resolveApiAssetUrl(report.pdf_url)} target="_blank" rel="noreferrer">
             <GradientButton variant="secondary" icon={<Download className="w-4 h-4" />}>
@@ -195,7 +195,7 @@ export const VideoFinalAssessment: React.FC<VideoFinalAssessmentProps> = ({
           </GradientButton>
         )}
         {!report && !onRegenerateReport && (
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#64748B]">
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#686D7A]">
             <FileText className="w-3.5 h-3.5" /> No report generated yet.
           </span>
         )}
@@ -210,7 +210,7 @@ const EvidenceList: React.FC<{
   tone: "support" | "conflict";
 }> = ({ title, items, tone }) => (
   <div>
-    <h3 className="text-[10px] uppercase tracking-wider text-[#64748B] font-semibold mb-2">
+    <h3 className="text-[10px] uppercase tracking-wider text-[#686D7A] font-semibold mb-2">
       {title} ({items.length})
     </h3>
     {items.length === 0 ? (
@@ -228,12 +228,12 @@ const EvidenceList: React.FC<{
             )}
           >
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="font-mono text-[10px] text-[#64748B]">{ev.evidence_id}</span>
+              <span className="font-mono text-[10px] text-[#686D7A]">{ev.evidence_id}</span>
               <span className="text-[10px] text-[#94A3B8]">{ev.evidence_type.replace(/_/g, " ")}</span>
             </div>
             <p className="text-[#E2E8F0] leading-snug">{ev.observation}</p>
             {ev.measured_value && (
-              <p className="font-mono text-[10px] text-[#A7B3C8] mt-1">= {ev.measured_value}</p>
+              <p className="font-mono text-[10px] text-[#A1A6B3] mt-1">= {ev.measured_value}</p>
             )}
           </div>
         ))}

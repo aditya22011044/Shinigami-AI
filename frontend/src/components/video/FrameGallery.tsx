@@ -45,7 +45,7 @@ export const FrameGallery: React.FC<FrameGalleryProps> = ({
                   "group relative rounded-lg overflow-hidden border transition-all",
                   selected
                     ? "border-violet-400/80 ring-2 ring-violet-400/40"
-                    : "border-[#283344] hover:border-violet-400/50"
+                    : "border-[#23252F] hover:border-violet-400/50"
                 )}
               >
                 {url ? (
@@ -56,7 +56,7 @@ export const FrameGallery: React.FC<FrameGalleryProps> = ({
                     loading="lazy"
                   />
                 ) : (
-                  <div className="w-full h-20 bg-[#151D2B] flex items-center justify-center">
+                  <div className="w-full h-20 bg-[#17181E] flex items-center justify-center">
                     <ImageOff className="w-4 h-4 text-[#475569]" />
                   </div>
                 )}

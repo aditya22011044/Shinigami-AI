@@ -1,6 +1,6 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Brain, Cpu, Image as ImageIcon } from "lucide-react";
+import { Cpu } from "lucide-react";
 import { api } from "@/services/api";
 import { videoApi } from "@/services/videoApi";
 import { useAppStore } from "@/stores/useAppStore";
@@ -48,27 +48,37 @@ export const ModelSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
   if (collapsed) {
     return (
       <div
-        className="p-2 rounded-xl bg-[#111827] border border-[#283344] flex flex-col items-center gap-1.5"
+        className="p-2 rounded-xl bg-[#121317]/90 border border-[#23252F] flex flex-col items-center gap-1.5"
         title={`Image: ${activeImage?.display_name || "—"} · Video: ${activeVideo?.display_name || "—"}`}
       >
-        <Cpu className="w-4 h-4 text-cyan-400" />
+        <Cpu className="w-4 h-4 text-amber-400" />
         <span className="flex items-center gap-1">
-          <span className={cn("w-2 h-2 rounded-full", readyImages.length ? "bg-emerald-400" : "bg-rose-400")} />
-          <span className={cn("w-2 h-2 rounded-full", readyVideos.length ? "bg-emerald-400" : "bg-rose-400")} />
+          <span
+            className={cn(
+              "w-2 h-2 rounded-full",
+              readyImages.length ? "bg-emerald-400" : "bg-rose-400"
+            )}
+          />
+          <span
+            className={cn(
+              "w-2 h-2 rounded-full",
+              readyVideos.length ? "bg-emerald-400" : "bg-rose-400"
+            )}
+          />
         </span>
       </div>
     );
   }
 
   return (
-    <div className="p-3 rounded-2xl bg-[#111827] border border-[#283344] space-y-2.5">
+    <div className="p-3 rounded-2xl bg-[#121317]/90 border border-[#23252F] space-y-2.5 backdrop-blur-sm">
       {/* Image models */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-            <ImageIcon className="w-3 h-3" /> Image Model
+          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#686D7A]">
+            Image Model
           </span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1B2433] text-[#A7B3C8] uppercase">
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1B1D24] text-[#A1A6B3] uppercase">
             {activeImage?.device || "cpu"}
           </span>
         </div>
@@ -81,10 +91,10 @@ export const ModelSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
                 onClick={() => setSelectedModelId(m.model_id)}
                 title={m.display_name}
                 className={cn(
-                  "px-1.5 py-1.5 rounded-lg text-[10px] font-medium transition-all truncate border",
+                  "px-1.5 py-1.5 rounded-lg text-[10px] transition-all truncate border",
                   isSelected
-                    ? "gradient-bg-theme text-white border-transparent shadow-sm"
-                    : "bg-[#1B2433] text-[#F1F5F9] border-[#283344] hover:border-[#3E4F69]"
+                    ? "gradient-bg-theme font-semibold border-transparent shadow-sm"
+                    : "bg-[#191B22] font-medium text-[#D1D5DB] border-[#262934] hover:border-[#3A3E4F]"
                 )}
               >
                 {IMAGE_SHORT_NAMES[m.model_id] || m.model_id}
@@ -93,17 +103,17 @@ export const ModelSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
           })}
         </div>
         {activeImage && (
-          <div className="text-[10px] text-[#A7B3C8] truncate">{activeImage.display_name}</div>
+          <div className="text-[11px] text-[#8E93A1] truncate">{activeImage.display_name}</div>
         )}
       </div>
 
       {/* Video models */}
-      <div className="space-y-1.5 pt-2.5 border-t border-[#283344]/70">
+      <div className="space-y-1.5 pt-2.5 border-t border-[#23252F]">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-            <Brain className="w-3 h-3" /> Video Model
+          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#686D7A]">
+            Video Model
           </span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1B2433] text-[#A7B3C8] uppercase">
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#1B1D24] text-[#A1A6B3] uppercase">
             {activeVideo?.device || "cpu"}
           </span>
         </div>
@@ -115,10 +125,10 @@ export const ModelSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
               onClick={() => setSelectedVideoModelId(m.model_id)}
               title={m.display_name}
               className={cn(
-                "w-full text-left px-2 py-1.5 rounded-lg text-[11px] font-medium transition-all truncate border",
+                "w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] transition-all truncate border",
                 isSelected
-                  ? "gradient-bg-theme text-white border-transparent shadow-sm"
-                  : "bg-[#1B2433] text-[#F1F5F9] border-[#283344] hover:border-[#3E4F69]"
+                  ? "gradient-bg-theme font-semibold border-transparent shadow-sm"
+                  : "bg-[#191B22] font-medium text-[#D1D5DB] border-[#262934] hover:border-[#3A3E4F]"
               )}
             >
               {m.display_name}

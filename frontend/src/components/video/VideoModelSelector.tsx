@@ -37,7 +37,7 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
 
       <div className="space-y-2.5">
         {readyModels.length === 0 && (
-          <p className="text-xs text-[#64748B]">No video model configured.</p>
+          <p className="text-xs text-[#686D7A]">No video model configured.</p>
         )}
         {readyModels.map((m) => {
           const Icon = ARCH_ICONS[m.architecture] || Brain;
@@ -52,7 +52,7 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
                 "w-full text-left rounded-xl border p-3 transition-all duration-150",
                 selected
                   ? "border-violet-400/60 bg-violet-500/10 shadow-[0_0_18px_rgba(139,92,246,0.15)]"
-                  : "border-[#283344] bg-[#151D2B] hover:border-violet-400/40",
+                  : "border-[#23252F] bg-[#17181E] hover:border-violet-400/40",
                 disabled && "opacity-60 cursor-not-allowed"
               )}
             >
@@ -62,31 +62,31 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
                     "w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border",
                     selected
                       ? "bg-violet-500/20 border-violet-400/50"
-                      : "bg-[#1B2433] border-[#283344]"
+                      : "bg-[#1E2028] border-[#23252F]"
                   )}
                 >
-                  <Icon className={cn("w-4 h-4", selected ? "text-violet-300" : "text-[#A7B3C8]")} />
+                  <Icon className={cn("w-4 h-4", selected ? "text-violet-300" : "text-[#A1A6B3]")} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-[#F1F5F9] truncate">{m.display_name}</p>
-                  <p className="text-[10px] text-[#64748B] font-mono truncate">
+                  <p className="text-sm font-medium text-[#F4F4F6] truncate">{m.display_name}</p>
+                  <p className="text-[10px] text-[#686D7A] font-mono truncate">
                     {m.architecture} · v{m.model_version}
                   </p>
                 </div>
                 <StatusPill label={m.status.replace(/_/g, " ")} status={m.status} />
               </div>
               {selected && (
-                <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#A7B3C8]">
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D1320] border border-[#283344]">
+                <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-mono text-[#A1A6B3]">
+                  <span className="px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#23252F]">
                     {m.required_frame_count} frames
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D1320] border border-[#283344]">
+                  <span className="px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#23252F]">
                     stride {m.frame_stride}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D1320] border border-[#283344]">
+                  <span className="px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#23252F]">
                     {m.aggregation}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded bg-[#0D1320] border border-[#283344]">
+                  <span className="px-1.5 py-0.5 rounded bg-[#0D0E12] border border-[#23252F]">
                     {m.device}
                   </span>
                 </div>
@@ -96,8 +96,8 @@ export const VideoModelSelector: React.FC<VideoModelSelectorProps> = ({
         })}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-[#283344]/70 space-y-2">
-        <p className="text-[10px] uppercase tracking-wider text-[#64748B] font-semibold mb-1">
+      <div className="mt-4 pt-4 border-t border-[#23252F]/70 space-y-2">
+        <p className="text-[10px] uppercase tracking-wider text-[#686D7A] font-semibold mb-1">
           Investigation Options
         </p>
         <OptionToggle
@@ -131,7 +131,7 @@ const OptionToggle: React.FC<{
 }> = ({ label, checked, disabled, onChange }) => (
   <label
     className={cn(
-      "flex items-center justify-between gap-3 text-xs text-[#A7B3C8] cursor-pointer",
+      "flex items-center justify-between gap-3 text-xs text-[#A1A6B3] cursor-pointer",
       disabled && "opacity-60 cursor-not-allowed"
     )}
   >
@@ -144,7 +144,7 @@ const OptionToggle: React.FC<{
       onClick={() => onChange(!checked)}
       className={cn(
         "relative w-9 h-5 rounded-full transition-colors shrink-0",
-        checked ? "bg-violet-500/70" : "bg-[#1B2433] border border-[#283344]"
+        checked ? "bg-violet-500/70" : "bg-[#1E2028] border border-[#23252F]"
       )}
     >
       <span

@@ -68,9 +68,9 @@ export function App() {
         position="bottom-right"
         toastOptions={{
           style: {
-            background: "#111827",
-            border: "1px solid #283344",
-            color: "#F1F5F9",
+            background: "#121317",
+            border: "1px solid #23252F",
+            color: "#F4F4F6",
           },
         }}
       />

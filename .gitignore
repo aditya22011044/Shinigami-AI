@@ -43,6 +43,9 @@ checkpoints_1/
 # Notebook caches
 notebooks/artifacts/video/clip_cache/
 
+# Design reference PDFs (local only)
+*.pdf
+
 # Data
 Data/
 Data_Video/

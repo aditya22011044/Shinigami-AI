@@ -36,7 +36,7 @@ interface SectionHeaderProps {
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
-  dotColor = "#22D3EE",
+  dotColor = "#F5B81C",
   right,
   subtitle,
   className,
@@ -46,14 +46,14 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <div className="flex items-center gap-2.5">
         <span
           className="inline-block w-2.5 h-2.5 rounded-full shrink-0"
-          style={{ backgroundColor: dotColor, boxShadow: `0 0 8px ${dotColor}` }}
+          style={{ backgroundColor: dotColor, boxShadow: `0 0 10px ${dotColor}` }}
           aria-hidden="true"
         />
-        <h2 className="text-xs font-semibold uppercase tracking-[0.08em] text-[#A7B3C8]">
+        <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#A1A6B3]">
           {title}
         </h2>
       </div>
-      {subtitle && <p className="text-xs text-[#64748B] mt-1">{subtitle}</p>}
+      {subtitle && <p className="text-xs text-[#686D7A] mt-1">{subtitle}</p>}
     </div>
     {right && <div className="flex items-center gap-2">{right}</div>}
   </div>
@@ -79,9 +79,9 @@ export const GradientButton: React.FC<GradientButtonProps> = ({
   const isDisabled = disabled || loading;
   const variantStyles = {
     primary:
-      "gradient-bg-theme text-white shadow-[0_0_20px_var(--theme-glow)] hover:brightness-110",
+      "gradient-bg-theme font-semibold shadow-[0_0_22px_var(--theme-glow)] hover:brightness-110",
     secondary:
-      "bg-[#1B2433] border border-[#283344] text-[#F1F5F9] hover:border-[#3E4F69] hover:bg-[#222D40]",
+      "bg-[#17181E] border border-[#2A2D38] text-[#F4F4F6] hover:border-[#3F4354] hover:bg-[#1E2028]",
     danger:
       "bg-rose-500/15 border border-rose-500/40 text-rose-300 hover:bg-rose-500/25",
   };
@@ -91,7 +91,7 @@ export const GradientButton: React.FC<GradientButtonProps> = ({
       disabled={isDisabled}
       title={isDisabled && tooltip ? tooltip : props.title}
       className={cn(
-        "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-cyan-400/50",
+        "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-amber-400/50",
         variantStyles[variant],
         isDisabled && "opacity-50 cursor-not-allowed pointer-events-auto",
         className
@@ -112,14 +112,14 @@ interface StatusPillProps {
 
 export const StatusPill: React.FC<StatusPillProps> = ({ label, status, className }) => {
   const s = status.toLowerCase();
-  let style = "bg-slate-500/15 text-slate-300 border-slate-500/30";
-  if (["verified", "ready", "completed", "valid_trusted", "authentic"].includes(s)) {
+  let style = "bg-zinc-500/15 text-zinc-300 border-zinc-500/30";
+  if (["verified", "ready", "completed", "valid_trusted", "authentic", "likely_authentic"].includes(s)) {
     style = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
   } else if (["available", "running", "info"].includes(s)) {
-    style = "bg-cyan-500/15 text-cyan-300 border-cyan-500/35";
+    style = "bg-amber-500/15 text-amber-300 border-amber-500/35";
   } else if (["unverified", "valid_unestablished_trust", "partial", "inconclusive", "requires_review", "fallback", "skipped"].includes(s)) {
     style = "bg-amber-500/15 text-amber-300 border-amber-500/35";
-  } else if (["invalid", "failed", "error", "invalid_checkpoint", "invalid_credentials", "likely_ai_generated"].includes(s)) {
+  } else if (["invalid", "failed", "error", "invalid_checkpoint", "invalid_credentials", "likely_ai_generated", "likely_deepfake"].includes(s)) {
     style = "bg-rose-500/15 text-rose-300 border-rose-500/35";
   }
 
@@ -145,15 +145,15 @@ export const EmptyState: React.FC<{
 }> = ({ icon, title, description, action, className }) => (
   <div
     className={cn(
-      "flex flex-col items-center justify-center text-center py-10 px-6 rounded-2xl border border-dashed border-[#283344] bg-[#0D1320]/60",
+      "flex flex-col items-center justify-center text-center py-10 px-6 rounded-2xl border border-dashed border-[#262934] bg-[#0D0E12]/70",
       className
     )}
   >
-    <div className="w-12 h-12 rounded-2xl bg-[#1B2433] border border-[#283344] flex items-center justify-center text-[#A7B3C8] mb-3">
+    <div className="w-12 h-12 rounded-2xl bg-[#17181E] border border-[#262934] flex items-center justify-center text-[#A1A6B3] mb-3">
       {icon}
     </div>
-    <h3 className="text-sm font-semibold text-[#F1F5F9]">{title}</h3>
-    <p className="text-xs text-[#A7B3C8] max-w-md mt-1.5 leading-relaxed">{description}</p>
+    <h3 className="text-sm font-semibold text-[#F4F4F6]">{title}</h3>
+    <p className="text-xs text-[#A1A6B3] max-w-md mt-1.5 leading-relaxed">{description}</p>
     {action && <div className="mt-4">{action}</div>}
   </div>
 );
@@ -178,7 +178,7 @@ export const ErrorState: React.FC<{
 );
 
 export const LoadingSkeleton: React.FC<{ className?: string }> = ({ className }) => (
-  <div className={cn("animate-pulse rounded-xl bg-[#1B2433]/80", className)} />
+  <div className={cn("animate-pulse rounded-xl bg-[#17181E]/90", className)} />
 );
 
 export const ConfirmDialog: React.FC<{
@@ -193,7 +193,7 @@ export const ConfirmDialog: React.FC<{
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
       role="dialog"
       aria-modal="true"
     >
@@ -203,19 +203,19 @@ export const ConfirmDialog: React.FC<{
             {danger ? (
               <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
             ) : (
-              <Info className="w-5 h-5 text-cyan-400 shrink-0" />
+              <Info className="w-5 h-5 text-amber-400 shrink-0" />
             )}
-            <h3 className="text-base font-semibold text-[#F1F5F9]">{title}</h3>
+            <h3 className="text-base font-semibold text-[#F4F4F6]">{title}</h3>
           </div>
           <button
             onClick={onCancel}
-            className="text-[#64748B] hover:text-[#F1F5F9] p-1 rounded-lg"
+            className="text-[#686D7A] hover:text-[#F4F4F6] p-1 rounded-lg"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <p className="text-sm text-[#A7B3C8] mt-3 leading-relaxed">{description}</p>
+        <p className="text-sm text-[#A1A6B3] mt-3 leading-relaxed">{description}</p>
         <div className="flex justify-end gap-2.5 mt-6">
           <GradientButton variant="secondary" onClick={onCancel}>
             Cancel
@@ -233,25 +233,42 @@ export const PageHeader: React.FC<{
   title: string;
   subtitle: string;
   actions?: React.ReactNode;
-}> = ({ title, subtitle, actions }) => (
+  eyebrow?: string;
+}> = ({ title, subtitle, actions, eyebrow }) => (
   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
     <div>
-      <h1 className="text-[28px] sm:text-[32px] font-bold tracking-tight gradient-text-theme leading-tight">
+      {eyebrow && (
+        <div className="flex items-center gap-2 mb-1.5">
+          <span className="h-[1.5px] w-5 bg-amber-400/80 rounded-full" />
+          <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-amber-400/90">
+            {eyebrow}
+          </span>
+        </div>
+      )}
+      <h1 className="font-display text-[28px] sm:text-[34px] font-bold tracking-wide gradient-text-theme leading-tight uppercase">
         {title}
       </h1>
-      <p className="text-sm text-[#A7B3C8] mt-1">{subtitle}</p>
+      <p className="text-sm text-[#A1A6B3] mt-1">{subtitle}</p>
     </div>
     {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
   </div>
 );
 
 export const CheckBadge: React.FC<{ ok: boolean; text: string }> = ({ ok, text }) => (
-  <span className="inline-flex items-center gap-1.5 text-xs">
+  <span className="inline-flex items-center gap-1.5 text-xs font-medium">
+    <span
+      className={cn(
+        "w-2 h-2 rounded-full shrink-0",
+        ok
+          ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]"
+          : "bg-amber-400 shadow-[0_0_8px_rgba(250,204,21,0.7)]"
+      )}
+    />
     {ok ? (
-      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 hidden" />
     ) : (
-      <AlertCircle className="w-3.5 h-3.5 text-amber-400" />
+      <AlertCircle className="w-3.5 h-3.5 text-amber-400 hidden" />
     )}
-    <span className={ok ? "text-emerald-300" : "text-amber-300"}>{text}</span>
+    <span className={ok ? "text-emerald-400" : "text-amber-300"}>{text}</span>
   </span>
 );

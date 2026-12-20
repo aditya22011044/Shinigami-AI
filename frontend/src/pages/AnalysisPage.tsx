@@ -238,6 +238,7 @@ export const AnalysisPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        eyebrow="Neural & Provenance Lab"
         title="Image Analysis"
         subtitle="Upload an original image. It is never modified or overwritten."
         actions={

@@ -28,15 +28,15 @@ export const FrameDetailViewer: React.FC<FrameDetailViewerProps> = ({ frame, onC
       >
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <h3 className="text-base font-semibold text-[#F1F5F9]">
+            <h3 className="text-base font-semibold text-[#F4F4F6]">
               Frame #{frame.frame_index}
               {frame.timestamp != null && (
-                <span className="text-[#A7B3C8] font-mono text-sm ml-2">
+                <span className="text-[#A1A6B3] font-mono text-sm ml-2">
                   @ {frame.timestamp.toFixed(2)}s
                 </span>
               )}
             </h3>
-            <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-[#A7B3C8]">
+            <div className="flex flex-wrap items-center gap-3 mt-2 text-[11px] text-[#A1A6B3]">
               <span className="inline-flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" />
                 clip {frame.clip_index ?? "—"}
@@ -55,7 +55,7 @@ export const FrameDetailViewer: React.FC<FrameDetailViewerProps> = ({ frame, onC
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#64748B] hover:text-white hover:bg-[#222D40] shrink-0"
+            className="p-1.5 rounded-lg text-[#686D7A] hover:text-white hover:bg-[#252834] shrink-0"
             aria-label="Close frame detail"
           >
             <X className="w-4 h-4" />
@@ -63,7 +63,7 @@ export const FrameDetailViewer: React.FC<FrameDetailViewerProps> = ({ frame, onC
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="rounded-xl border border-[#283344] overflow-hidden bg-black">
+          <div className="rounded-xl border border-[#23252F] overflow-hidden bg-black">
             {frameUrl ? (
               <img src={frameUrl} alt="Selected frame" className="w-full object-contain max-h-64" />
             ) : (

@@ -16,7 +16,8 @@
     "noUnusedParameters": false,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@images/*": ["../images/*"]
     },
     "types": ["vitest/globals"]
   },

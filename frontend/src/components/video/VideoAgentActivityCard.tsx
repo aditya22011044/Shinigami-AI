@@ -15,7 +15,7 @@ import { formatDurationMs } from "@/utils/format";
 
 const AGENT_META: Array<{ id: string; name: string; color: string; desc: string }> = [
   { id: "validation_agent", name: "Input Validation Agent", color: "#8B5CF6", desc: "File integrity & SHA-256 binding" },
-  { id: "detection_agent", name: "Video Detection Agent", color: "#22D3EE", desc: "Temporal clip classification" },
+  { id: "detection_agent", name: "Video Detection Agent", color: "#F5B81C", desc: "Temporal clip classification" },
   { id: "metadata_agent", name: "Metadata Agent", color: "#A3E635", desc: "Container metadata & provenance" },
   { id: "explainability_agent", name: "Explainability Agent", color: "#FB923C", desc: "Per-frame Grad-CAM & temporal occlusion" },
   { id: "forensic_agent", name: "Forensic Agent", color: "#FACC15", desc: "Temporal, optical flow & FFT measurements" },
@@ -61,7 +61,7 @@ export const VideoAgentActivityCard: React.FC<VideoAgentActivityCardProps> = ({
         dotColor="#8B5CF6"
         right={
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-[#A7B3C8]">{terminalCount}/8 tasks</span>
+            <span className="text-[11px] font-mono text-[#A1A6B3]">{terminalCount}/8 tasks</span>
             {isRunning && (
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">
                 {sseConnected ? "SSE Live" : "Polling"}
@@ -70,7 +70,7 @@ export const VideoAgentActivityCard: React.FC<VideoAgentActivityCardProps> = ({
             <button
               type="button"
               onClick={() => setShowGraph((v) => !v)}
-              className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-[#A7B3C8] hover:text-white"
+              className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#A1A6B3] hover:text-white"
               title="Toggle LangGraph workflow dependencies"
             >
               <GitBranch className="w-3.5 h-3.5" />
@@ -80,8 +80,8 @@ export const VideoAgentActivityCard: React.FC<VideoAgentActivityCardProps> = ({
       />
 
       {showGraph && (
-        <div className="mb-3 rounded-xl bg-[#0D1320] border border-[#283344] p-3 text-[11px] font-mono text-[#A7B3C8] space-y-1">
-          <div className="text-[#F1F5F9] font-sans font-semibold mb-1">LangGraph Dependency Flow</div>
+        <div className="mb-3 rounded-xl bg-[#0D0E12] border border-[#23252F] p-3 text-[11px] font-mono text-[#A1A6B3] space-y-1">
+          <div className="text-[#F4F4F6] font-sans font-semibold mb-1">LangGraph Dependency Flow</div>
           <div>Validate Input → [Detection ‖ Metadata]</div>
           <div>Detection (if ready) → Explainability (else Skipped)</div>
           <div>Explainability → Forensic → Evidence Aggregation</div>
@@ -102,26 +102,26 @@ export const VideoAgentActivityCard: React.FC<VideoAgentActivityCardProps> = ({
           }
 
           return (
-            <div key={meta.id} className="rounded-xl bg-[#151D2B] border border-[#283344] overflow-hidden">
+            <div key={meta.id} className="rounded-xl bg-[#17181E] border border-[#23252F] overflow-hidden">
               <button
                 type="button"
                 onClick={() => setExpandedAgent(isExp ? null : meta.id)}
-                className="w-full px-3 py-2.5 flex items-center gap-2.5 text-left hover:bg-[#1B2433]/60 transition-colors"
+                className="w-full px-3 py-2.5 flex items-center gap-2.5 text-left hover:bg-[#1E2028]/60 transition-colors"
               >
                 <span
                   className={`w-2 h-2 rounded-full shrink-0 ${status === "running" ? "animate-pulse" : ""}`}
                   style={{ backgroundColor: meta.color, boxShadow: `0 0 8px ${meta.color}` }}
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold text-[#F1F5F9] truncate">{meta.name}</div>
-                  <div className="text-[11px] text-[#64748B] truncate">
+                  <div className="text-xs font-semibold text-[#F4F4F6] truncate">{meta.name}</div>
+                  <div className="text-[11px] text-[#686D7A] truncate">
                     {item?.output_summary || item?.task || meta.desc}
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
                   {elapsedMs !== null && (
-                    <span className="text-[11px] font-mono text-[#A7B3C8]">
+                    <span className="text-[11px] font-mono text-[#A1A6B3]">
                       {formatDurationMs(elapsedMs)}
                     </span>
                   )}
@@ -129,48 +129,48 @@ export const VideoAgentActivityCard: React.FC<VideoAgentActivityCardProps> = ({
                   {status === "completed" && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
                   {status === "skipped" && <MinusCircle className="w-3.5 h-3.5 text-amber-400" />}
                   {status === "failed" && <AlertCircle className="w-3.5 h-3.5 text-rose-400" />}
-                  {status === "pending" && <Clock className="w-3.5 h-3.5 text-[#64748B]" />}
+                  {status === "pending" && <Clock className="w-3.5 h-3.5 text-[#686D7A]" />}
                   {isExp ? (
-                    <ChevronUp className="w-3.5 h-3.5 text-[#64748B]" />
+                    <ChevronUp className="w-3.5 h-3.5 text-[#686D7A]" />
                   ) : (
-                    <ChevronDown className="w-3.5 h-3.5 text-[#64748B]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-[#686D7A]" />
                   )}
                 </div>
               </button>
 
               {isExp && (
-                <div className="px-3 pb-3 pt-1.5 border-t border-[#283344]/70 bg-[#0D1320] text-[11px] space-y-1.5 text-[#A7B3C8]">
+                <div className="px-3 pb-3 pt-1.5 border-t border-[#23252F]/70 bg-[#0D0E12] text-[11px] space-y-1.5 text-[#A1A6B3]">
                   <div>
-                    <span className="text-[#64748B]">Status: </span>
-                    <span className="font-mono text-[#F1F5F9] uppercase">{status}</span>
+                    <span className="text-[#686D7A]">Status: </span>
+                    <span className="font-mono text-[#F4F4F6] uppercase">{status}</span>
                   </div>
                   {item?.responsibilities && item.responsibilities.length > 0 && (
                     <div>
-                      <span className="text-[#64748B]">Responsibilities: </span>
+                      <span className="text-[#686D7A]">Responsibilities: </span>
                       <span>{item.responsibilities.join("; ")}</span>
                     </div>
                   )}
                   {item?.tools_executed && item.tools_executed.length > 0 && (
                     <div>
-                      <span className="text-[#64748B]">Tools: </span>
+                      <span className="text-[#686D7A]">Tools: </span>
                       <span className="font-mono">{item.tools_executed.join(", ")}</span>
                     </div>
                   )}
                   {item?.input_summary && (
                     <div>
-                      <span className="text-[#64748B]">Input: </span>
+                      <span className="text-[#686D7A]">Input: </span>
                       <span className="font-mono">{item.input_summary}</span>
                     </div>
                   )}
                   {item?.output_summary && (
                     <div>
-                      <span className="text-[#64748B]">Output: </span>
+                      <span className="text-[#686D7A]">Output: </span>
                       <span>{item.output_summary}</span>
                     </div>
                   )}
                   {item?.evidence_ids && item.evidence_ids.length > 0 && (
                     <div>
-                      <span className="text-[#64748B]">Evidence IDs: </span>
+                      <span className="text-[#686D7A]">Evidence IDs: </span>
                       <span className="font-mono text-violet-300">{item.evidence_ids.join(", ")}</span>
                     </div>
                   )}

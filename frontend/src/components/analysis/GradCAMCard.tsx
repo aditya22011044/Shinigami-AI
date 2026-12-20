@@ -82,7 +82,7 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
                     setTargetClass(next);
                     onRegenerate({ colormap: heatmapColormap, targetClass: next });
                   }}
-                  className="bg-[#151D2B] border border-[#283344] rounded-xl px-2.5 py-1.5 text-xs text-[#F1F5F9] disabled:opacity-40"
+                  className="bg-[#17181E] border border-[#23252F] rounded-xl px-2.5 py-1.5 text-xs text-[#F4F4F6] disabled:opacity-40"
                 >
                   <option value="ai_generated">Target: AI-Generated</option>
                   <option value="authentic">Target: Authentic</option>
@@ -96,7 +96,7 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
                     setHeatmapColormap(next);
                     onRegenerate({ colormap: next, targetClass });
                   }}
-                  className="bg-[#151D2B] border border-[#283344] rounded-xl px-2.5 py-1.5 text-xs text-[#F1F5F9] disabled:opacity-40"
+                  className="bg-[#17181E] border border-[#23252F] rounded-xl px-2.5 py-1.5 text-xs text-[#F4F4F6] disabled:opacity-40"
                 >
                   <option value="inferno">Inferno</option>
                   <option value="viridis">Viridis</option>
@@ -106,32 +106,32 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
               </>
             )}
 
-            <div className="flex items-center gap-1 bg-[#151D2B] border border-[#283344] rounded-xl px-2 py-1">
+            <div className="flex items-center gap-1 bg-[#17181E] border border-[#23252F] rounded-xl px-2 py-1">
               <button
                 type="button"
                 disabled={!isCompleted}
                 onClick={() => setSyncZoom((z) => Math.max(1, +(z - 0.25).toFixed(2)))}
-                className="p-1 text-[#A7B3C8] hover:text-white disabled:opacity-40"
+                className="p-1 text-[#A1A6B3] hover:text-white disabled:opacity-40"
                 title="Synchronized zoom out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono text-[#F1F5F9] w-10 text-center">
+              <span className="text-[11px] font-mono text-[#F4F4F6] w-10 text-center">
                 {Math.round(syncZoom * 100)}%
               </span>
               <button
                 type="button"
                 disabled={!isCompleted}
                 onClick={() => setSyncZoom((z) => Math.min(3, +(z + 0.25).toFixed(2)))}
-                className="p-1 text-[#A7B3C8] hover:text-white disabled:opacity-40"
+                className="p-1 text-[#A1A6B3] hover:text-white disabled:opacity-40"
                 title="Synchronized zoom in"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="flex items-center gap-2 bg-[#151D2B] border border-[#283344] rounded-xl px-3 py-1.5">
-              <span className="text-xs text-[#A7B3C8]">Overlay Opacity</span>
+            <div className="flex items-center gap-2 bg-[#17181E] border border-[#23252F] rounded-xl px-3 py-1.5">
+              <span className="text-xs text-[#A1A6B3]">Overlay Opacity</span>
               <input
                 type="range"
                 min={0}
@@ -142,7 +142,7 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
                 aria-label="Grad-CAM overlay opacity"
                 className="w-24 accent-orange-400 cursor-pointer"
               />
-              <span className="text-xs font-mono text-[#F1F5F9] w-9 text-right">
+              <span className="text-xs font-mono text-[#F4F4F6] w-9 text-right">
                 {overlayOpacity}%
               </span>
               <button
@@ -150,7 +150,7 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
                 onClick={() => setOverlayOpacity(60)}
                 disabled={!isCompleted}
                 title="Reset opacity to 60%"
-                className="text-[#64748B] hover:text-white disabled:opacity-40"
+                className="text-[#686D7A] hover:text-white disabled:opacity-40"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -165,8 +165,8 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium ${
                 isCompleted
-                  ? "bg-[#1B2433] border-[#283344] text-[#F1F5F9] hover:border-orange-400/50"
-                  : "bg-[#151D2B] border-[#283344] text-[#64748B] opacity-50 cursor-not-allowed"
+                  ? "bg-[#1E2028] border-[#23252F] text-[#F4F4F6] hover:border-orange-400/50"
+                  : "bg-[#17181E] border-[#23252F] text-[#686D7A] opacity-50 cursor-not-allowed"
               }`}
             >
               <Download className="w-3.5 h-3.5" /> Heatmap
@@ -177,8 +177,8 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
               disabled={!isCompleted}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium ${
                 isCompleted
-                  ? "bg-[#1B2433] border-[#283344] text-[#F1F5F9] hover:border-orange-400/50"
-                  : "bg-[#151D2B] border-[#283344] text-[#64748B] opacity-50 cursor-not-allowed"
+                  ? "bg-[#1E2028] border-[#23252F] text-[#F4F4F6] hover:border-orange-400/50"
+                  : "bg-[#17181E] border-[#23252F] text-[#686D7A] opacity-50 cursor-not-allowed"
               }`}
             >
               <Download className="w-3.5 h-3.5" /> Overlay
@@ -204,18 +204,18 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Panel 1: Original */}
-            <div className="rounded-2xl bg-[#0D1320] border border-[#283344] p-3 flex flex-col">
+            <div className="rounded-2xl bg-[#0D0E12] border border-[#23252F] p-3 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-[#A7B3C8]">Original</span>
+                <span className="text-xs font-medium text-[#A1A6B3]">Original</span>
                 <button
                   onClick={() => setLightbox({ open: true, src: originalUrl || "", title: "Original Image" })}
-                  className="text-[#64748B] hover:text-white"
+                  className="text-[#686D7A] hover:text-white"
                   title="Enlarge original"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="h-60 rounded-xl bg-[#090D16] flex items-center justify-center overflow-hidden">
+              <div className="h-60 rounded-xl bg-[#08080A] flex items-center justify-center overflow-hidden">
                 {originalUrl && (
                   <img
                     src={originalUrl}
@@ -228,18 +228,18 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
             </div>
 
             {/* Panel 2: Heatmap */}
-            <div className="rounded-2xl bg-[#0D1320] border border-[#283344] p-3 flex flex-col">
+            <div className="rounded-2xl bg-[#0D0E12] border border-[#23252F] p-3 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-[#A7B3C8]">Grad-CAM Heatmap</span>
+                <span className="text-xs font-medium text-[#A1A6B3]">Grad-CAM Heatmap</span>
                 <button
                   onClick={() => setLightbox({ open: true, src: heatmapUrl, title: "Grad-CAM Heatmap" })}
-                  className="text-[#64748B] hover:text-white"
+                  className="text-[#686D7A] hover:text-white"
                   title="Enlarge heatmap"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="h-60 rounded-xl bg-[#090D16] flex items-center justify-center overflow-hidden">
+              <div className="h-60 rounded-xl bg-[#08080A] flex items-center justify-center overflow-hidden">
                 <img
                   src={heatmapUrl}
                   alt="Grad-CAM activation heatmap"
@@ -247,7 +247,7 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
                   className="max-h-full max-w-full object-contain transition-transform duration-150"
                 />
               </div>
-              <div className="flex items-center justify-between text-[10px] text-[#A7B3C8] mt-2 px-1">
+              <div className="flex items-center justify-between text-[10px] text-[#A1A6B3] mt-2 px-1">
                 <span>Low influence</span>
                 <div
                   className="h-1.5 flex-1 mx-2 rounded-full"
@@ -258,23 +258,23 @@ export const GradCAMCard: React.FC<GradCAMCardProps> = ({
             </div>
 
             {/* Panel 3: Live Opacity Overlay */}
-            <div className="rounded-2xl bg-[#0D1320] border border-[#283344] p-3 flex flex-col">
+            <div className="rounded-2xl bg-[#0D0E12] border border-[#23252F] p-3 flex flex-col">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-[#A7B3C8]">
+                <span className="text-xs font-medium text-[#A1A6B3]">
                   Overlay ({overlayOpacity}%)
                 </span>
                 <div className="flex items-center gap-2">
                   <StatusPill label={explainability.target_layer || "Grad-CAM"} status="info" />
                   <button
                     onClick={() => setLightbox({ open: true, src: overlayUrl || heatmapUrl, title: "Grad-CAM Overlay" })}
-                    className="text-[#64748B] hover:text-white"
+                    className="text-[#686D7A] hover:text-white"
                     title="Enlarge overlay"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
-              <div className="relative h-60 rounded-xl bg-[#090D16] flex items-center justify-center overflow-hidden">
+              <div className="relative h-60 rounded-xl bg-[#08080A] flex items-center justify-center overflow-hidden">
                 {originalUrl && (
                   <img
                     src={originalUrl}

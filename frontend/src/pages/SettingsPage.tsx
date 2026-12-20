@@ -189,6 +189,7 @@ export const SettingsPage: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
+        eyebrow="System Configuration"
         title="Settings"
         subtitle="Configure appearance, model defaults, decision thresholds, LLM integration, and local storage."
         actions={
@@ -211,7 +212,7 @@ export const SettingsPage: React.FC = () => {
         />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
           <div>
-            <span className="text-[#A7B3C8] block mb-2">Color Theme</span>
+            <span className="text-[#A1A6B3] block mb-2">Color Theme</span>
             <div className="grid grid-cols-2 gap-2">
               {THEMES.map((t) => (
                 <button
@@ -219,8 +220,8 @@ export const SettingsPage: React.FC = () => {
                   onClick={() => setTheme(t.id)}
                   className={`px-3 py-2 rounded-xl border text-left flex items-center gap-2 ${
                     theme === t.id
-                      ? "border-cyan-400 bg-[#1B2433] text-white"
-                      : "border-[#283344] bg-[#151D2B] text-[#A7B3C8]"
+                      ? "border-amber-400 bg-[#1E2028] text-white"
+                      : "border-[#23252F] bg-[#17181E] text-[#A1A6B3]"
                   }`}
                 >
                   <span className="w-3.5 h-3.5 rounded-full shrink-0" style={{ background: t.gradient }} />
@@ -231,13 +232,13 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <span className="text-[#A7B3C8] block mb-2">Default Comparison Mode</span>
+            <span className="text-[#A1A6B3] block mb-2">Default Comparison Mode</span>
             <select
               value={defaultComparisonMode}
               onChange={(e) =>
                 setDefaultComparisonMode(e.target.value as "side_by_side" | "slider" | "enhanced_only")
               }
-              className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+              className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
             >
               <option value="slider">Before / After Slider</option>
               <option value="side_by_side">Side by Side</option>
@@ -245,23 +246,23 @@ export const SettingsPage: React.FC = () => {
             </select>
           </div>
 
-          <label className="flex items-center justify-between p-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
-            <span className="text-[#F1F5F9]">Collapsed Sidebar by Default</span>
+          <label className="flex items-center justify-between p-3 rounded-xl bg-[#17181E] border border-[#23252F] cursor-pointer">
+            <span className="text-[#F4F4F6]">Collapsed Sidebar by Default</span>
             <input
               type="checkbox"
               checked={sidebarCollapsed}
               onChange={(e) => setSidebarCollapsed(e.target.checked)}
-              className="accent-cyan-400"
+              className="accent-amber-400"
             />
           </label>
 
-          <label className="flex items-center justify-between p-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
-            <span className="text-[#F1F5F9]">Reduced Motion</span>
+          <label className="flex items-center justify-between p-3 rounded-xl bg-[#17181E] border border-[#23252F] cursor-pointer">
+            <span className="text-[#F4F4F6]">Reduced Motion</span>
             <input
               type="checkbox"
               checked={reducedMotion}
               onChange={(e) => setReducedMotion(e.target.checked)}
-              className="accent-cyan-400"
+              className="accent-amber-400"
             />
           </label>
         </div>
@@ -271,7 +272,7 @@ export const SettingsPage: React.FC = () => {
       <GlassCard>
         <SectionHeader
           title="Detection Models"
-          dotColor="#22D3EE"
+          dotColor="#F5B81C"
           right={
             <GradientButton
               variant="secondary"
@@ -288,17 +289,17 @@ export const SettingsPage: React.FC = () => {
             return (
               <div
                 key={m.model_id}
-                className="p-4 rounded-2xl bg-[#151D2B] border border-[#283344] flex flex-col justify-between gap-3"
+                className="p-4 rounded-2xl bg-[#17181E] border border-[#23252F] flex flex-col justify-between gap-3"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-semibold text-sm text-[#F1F5F9] flex items-center gap-1.5">
-                      <Cpu className="w-4 h-4 text-cyan-400" /> {m.display_name}
+                    <span className="font-semibold text-sm text-[#F4F4F6] flex items-center gap-1.5">
+                      <Cpu className="w-4 h-4 text-amber-400" /> {m.display_name}
                     </span>
                     <StatusPill label={m.status.replace(/_/g, " ")} status={m.status} />
                   </div>
-                  <div className="mt-2 space-y-1 text-xs text-[#A7B3C8]">
-                    <div>Architecture: <span className="font-mono text-[#F1F5F9]">{m.architecture}</span></div>
+                  <div className="mt-2 space-y-1 text-xs text-[#A1A6B3]">
+                    <div>Architecture: <span className="font-mono text-[#F4F4F6]">{m.architecture}</span></div>
                     <div>Version: <span className="font-mono">{m.model_version}</span></div>
                     <div>Input: <span className="font-mono">{m.input_size.join("×")}</span></div>
                     <div>Explainability: <span className="font-mono">{m.explainability_method || "None"}</span></div>
@@ -331,7 +332,7 @@ export const SettingsPage: React.FC = () => {
             right={<Sliders className="w-4 h-4 text-pink-400" />}
           />
           <div className="space-y-4 text-xs">
-            <p className="text-[#A7B3C8]">
+            <p className="text-[#A1A6B3]">
               Threshold updates apply to future investigations only. Historical reports retain their original settings.
             </p>
             <div>
@@ -365,15 +366,15 @@ export const SettingsPage: React.FC = () => {
               />
             </div>
             <div className="flex items-center justify-between pt-2">
-              <span className="text-[#64748B]">
-                Calibration: <span className="font-mono text-[#F1F5F9]">{settings?.calibration_status || "uncalibrated"}</span>
+              <span className="text-[#686D7A]">
+                Calibration: <span className="font-mono text-[#F4F4F6]">{settings?.calibration_status || "uncalibrated"}</span>
               </span>
               <button
                 onClick={() => {
                   setAuthTh(0.25);
                   setAiTh(0.75);
                 }}
-                className="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300"
+                className="inline-flex items-center gap-1 text-amber-400 hover:text-amber-300"
               >
                 <RotateCcw className="w-3 h-3" /> Reset Defaults
               </button>
@@ -390,11 +391,11 @@ export const SettingsPage: React.FC = () => {
           <div className="space-y-3 text-xs">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-[#64748B] block mb-1">LLM Provider</label>
+                <label className="text-[#686D7A] block mb-1">LLM Provider</label>
                 <select
                   value={llmProvider}
                   onChange={(e) => setLlmProvider(e.target.value as typeof llmProvider)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
                 >
                   <option value="disabled">Disabled (Rule-Based Fallback)</option>
                   <option value="openai">OpenAI-Compatible</option>
@@ -404,46 +405,46 @@ export const SettingsPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="text-[#64748B] block mb-1">Model Identifier</label>
+                <label className="text-[#686D7A] block mb-1">Model Identifier</label>
                 <input
                   type="text"
                   value={llmModel}
                   onChange={(e) => setLlmModel(e.target.value)}
                   placeholder="e.g. gpt-4o-mini or llama3.2"
-                  className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
-              <label className="flex items-center gap-2 text-[#A7B3C8]">
-                <input type="checkbox" checked={enableLlm} onChange={(e) => setEnableLlm(e.target.checked)} className="accent-cyan-400" />
+              <label className="flex items-center gap-2 text-[#A1A6B3]">
+                <input type="checkbox" checked={enableLlm} onChange={(e) => setEnableLlm(e.target.checked)} className="accent-amber-400" />
                 Enable LLM Explanation
               </label>
-              <label className="flex items-center gap-2 text-[#A7B3C8]">
-                <input type="checkbox" checked={enableGradcam} onChange={(e) => setEnableGradcam(e.target.checked)} className="accent-cyan-400" />
+              <label className="flex items-center gap-2 text-[#A1A6B3]">
+                <input type="checkbox" checked={enableGradcam} onChange={(e) => setEnableGradcam(e.target.checked)} className="accent-amber-400" />
                 Enable Grad-CAM
               </label>
-              <label className="flex items-center gap-2 text-[#A7B3C8]">
-                <input type="checkbox" checked={enableC2pa} onChange={(e) => setEnableC2pa(e.target.checked)} className="accent-cyan-400" />
+              <label className="flex items-center gap-2 text-[#A1A6B3]">
+                <input type="checkbox" checked={enableC2pa} onChange={(e) => setEnableC2pa(e.target.checked)} className="accent-amber-400" />
                 Enable C2PA Verification
               </label>
-              <label className="flex items-center gap-2 text-[#A7B3C8]">
-                <input type="checkbox" checked={enableForensicVis} onChange={(e) => setEnableForensicVis(e.target.checked)} className="accent-cyan-400" />
+              <label className="flex items-center gap-2 text-[#A1A6B3]">
+                <input type="checkbox" checked={enableForensicVis} onChange={(e) => setEnableForensicVis(e.target.checked)} className="accent-amber-400" />
                 Forensic Visualizations
               </label>
-              <label className="flex items-center gap-2 text-[#A7B3C8]">
+              <label className="flex items-center gap-2 text-[#A1A6B3]">
                 <input type="checkbox" checked={enableDemo} onChange={(e) => setEnableDemo(e.target.checked)} className="accent-amber-400" />
                 Enable Demo Fixture Mode
               </label>
-              <label className="flex items-center gap-2 text-[#A7B3C8]">
+              <label className="flex items-center gap-2 text-[#A1A6B3]">
                 <input type="checkbox" checked={enableExtShare} onChange={(e) => setEnableExtShare(e.target.checked)} className="accent-rose-400" />
                 External Image Sharing
               </label>
             </div>
 
             <div className="flex items-center justify-between pt-2">
-              <span className="text-[11px] text-[#64748B]">
+              <span className="text-[11px] text-[#686D7A]">
                 API keys are read solely from backend environment variables.
               </span>
               <GradientButton variant="secondary" onClick={handleTestLlm}>
@@ -474,21 +475,21 @@ export const SettingsPage: React.FC = () => {
           }
         />
         {!videoSettings ? (
-          <p className="text-xs text-[#64748B]">Loading video analysis settings…</p>
+          <p className="text-xs text-[#686D7A]">Loading video analysis settings…</p>
         ) : (
           <div className="space-y-6 text-xs">
             {/* Video Model Settings */}
             <div>
-              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-[#F4F4F6] mb-2 flex items-center gap-1.5">
                 <Cpu className="w-3.5 h-3.5 text-violet-400" /> Video Model Settings
               </h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-[#64748B] block mb-1">Default Video Model</label>
+                  <label className="text-[#686D7A] block mb-1">Default Video Model</label>
                   <select
                     value={videoSettings.default_model}
                     onChange={(e) => updateVideoSetting({ default_model: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
                   >
                     {readyVideoModels.map((m) => (
                       <option key={m.model_id} value={m.model_id}>
@@ -498,13 +499,13 @@ export const SettingsPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <span className="text-[#64748B] block mb-1">Model Checkpoint Path</span>
-                  <span className="font-mono text-[#A7B3C8] break-all">
+                  <span className="text-[#686D7A] block mb-1">Model Checkpoint Path</span>
+                  <span className="font-mono text-[#A1A6B3] break-all">
                     checkpoints/video/{videoSettings.default_model}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#64748B] block mb-1">Device Preference</span>
+                  <span className="text-[#686D7A] block mb-1">Device Preference</span>
                   <span className="font-mono uppercase text-violet-300">
                     {videoModels?.models?.find((m) => m.model_id === videoSettings.default_model)
                       ?.device || "auto"}
@@ -515,11 +516,11 @@ export const SettingsPage: React.FC = () => {
                 {readyVideoModels.map((m) => (
                   <div
                     key={m.model_id}
-                    className="p-3 rounded-xl bg-[#151D2B] border border-[#283344] flex items-center justify-between gap-2"
+                    className="p-3 rounded-xl bg-[#17181E] border border-[#23252F] flex items-center justify-between gap-2"
                   >
                     <div className="min-w-0">
-                      <div className="text-[#F1F5F9] font-semibold truncate">{m.display_name}</div>
-                      <div className="text-[11px] text-[#64748B] font-mono truncate">
+                      <div className="text-[#F4F4F6] font-semibold truncate">{m.display_name}</div>
+                      <div className="text-[11px] text-[#686D7A] font-mono truncate">
                         v{m.model_version} · {m.architecture}
                       </div>
                     </div>
@@ -527,8 +528,8 @@ export const SettingsPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <label className="flex items-center justify-between p-3 mt-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
-                <span className="text-[#F1F5F9]">Enable Video Analysis Module</span>
+              <label className="flex items-center justify-between p-3 mt-3 rounded-xl bg-[#17181E] border border-[#23252F] cursor-pointer">
+                <span className="text-[#F4F4F6]">Enable Video Analysis Module</span>
                 <input
                   type="checkbox"
                   checked={videoSettings.enabled}
@@ -540,63 +541,63 @@ export const SettingsPage: React.FC = () => {
 
             {/* Video Processing Settings */}
             <div>
-              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-semibold text-[#F4F4F6] mb-2 flex items-center gap-1.5">
                 <Sliders className="w-3.5 h-3.5 text-violet-400" /> Video Processing Settings
               </h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 <label>
-                  <span className="text-[#64748B] block mb-1">Max Upload (MB)</span>
+                  <span className="text-[#686D7A] block mb-1">Max Upload (MB)</span>
                   <input
                     type="number"
                     value={videoSettings.max_upload_mb}
                     onChange={(e) => updateVideoSetting({ max_upload_mb: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Max Duration (s)</span>
+                  <span className="text-[#686D7A] block mb-1">Max Duration (s)</span>
                   <input
                     type="number"
                     value={videoSettings.max_duration_seconds}
                     onChange={(e) =>
                       updateVideoSetting({ max_duration_seconds: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Max Resolution (pixels)</span>
+                  <span className="text-[#686D7A] block mb-1">Max Resolution (pixels)</span>
                   <input
                     type="number"
                     value={videoSettings.max_pixels}
                     onChange={(e) => updateVideoSetting({ max_pixels: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Clip Length (frames)</span>
+                  <span className="text-[#686D7A] block mb-1">Clip Length (frames)</span>
                   <input
                     type="number"
                     value={videoSettings.clip_length}
                     onChange={(e) => updateVideoSetting({ clip_length: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Frame Stride</span>
+                  <span className="text-[#686D7A] block mb-1">Frame Stride</span>
                   <input
                     type="number"
                     value={videoSettings.frame_stride}
                     onChange={(e) => updateVideoSetting({ frame_stride: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Sampling Strategy</span>
+                  <span className="text-[#686D7A] block mb-1">Sampling Strategy</span>
                   <select
                     value={videoSettings.sampling_strategy}
                     onChange={(e) => updateVideoSetting({ sampling_strategy: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
                   >
                     <option value="temporal_clips">Temporal Clips</option>
                     <option value="uniform">Uniform</option>
@@ -605,27 +606,27 @@ export const SettingsPage: React.FC = () => {
                   </select>
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Max Sampled Frames</span>
+                  <span className="text-[#686D7A] block mb-1">Max Sampled Frames</span>
                   <input
                     type="number"
                     value={videoSettings.max_sampled_frames}
                     onChange={(e) =>
                       updateVideoSetting({ max_sampled_frames: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
                 <label>
-                  <span className="text-[#64748B] block mb-1">Max Clips per Investigation</span>
+                  <span className="text-[#686D7A] block mb-1">Max Clips per Investigation</span>
                   <input
                     type="number"
                     value={videoSettings.max_clips}
                     onChange={(e) => updateVideoSetting({ max_clips: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                   />
                 </label>
               </div>
-              <p className="text-[11px] text-[#64748B] mt-2">
+              <p className="text-[11px] text-[#686D7A] mt-2">
                 Clip length, frame stride and sampling strategy define model-required preprocessing;
                 adjust them only to match the exported model manifest.
               </p>
@@ -633,11 +634,11 @@ export const SettingsPage: React.FC = () => {
 
             {/* Decision Settings */}
             <div>
-              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Decision Settings</h4>
+              <h4 className="text-xs font-semibold text-[#F4F4F6] mb-2">Decision Settings</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-[#A7B3C8]">Minimum Class Score</span>
+                    <span className="text-[#A1A6B3]">Minimum Class Score</span>
                     <span className="font-mono text-violet-300">
                       {videoSettings.min_class_score.toFixed(2)}
                     </span>
@@ -654,7 +655,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-[#A7B3C8]">Minimum Top-Two Margin</span>
+                    <span className="text-[#A1A6B3]">Minimum Top-Two Margin</span>
                     <span className="font-mono text-violet-300">
                       {videoSettings.min_class_margin.toFixed(2)}
                     </span>
@@ -673,7 +674,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="flex justify-between mb-1">
-                    <span className="text-[#A7B3C8]">Minimum Valid Coverage</span>
+                    <span className="text-[#A1A6B3]">Minimum Valid Coverage</span>
                     <span className="font-mono text-violet-300">
                       {videoSettings.min_valid_coverage.toFixed(2)}
                     </span>
@@ -691,7 +692,7 @@ export const SettingsPage: React.FC = () => {
                   />
                 </div>
               </div>
-              <p className="text-[11px] text-[#64748B] mt-2">
+              <p className="text-[11px] text-[#686D7A] mt-2">
                 Inconclusive policy: when the top class score or margin falls below these values,
                 the assessment is reported as inconclusive rather than forcing a label.
               </p>
@@ -700,9 +701,9 @@ export const SettingsPage: React.FC = () => {
             {/* Forensics + Explainability */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Forensics Settings</h4>
+                <h4 className="text-xs font-semibold text-[#F4F4F6] mb-2">Forensics Settings</h4>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={videoSettings.enable_optical_flow}
@@ -711,7 +712,7 @@ export const SettingsPage: React.FC = () => {
                     />
                     Optical Flow
                   </label>
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={videoSettings.enable_face_tracking}
@@ -720,7 +721,7 @@ export const SettingsPage: React.FC = () => {
                     />
                     Face Tracking
                   </label>
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={videoSettings.enable_fft}
@@ -729,7 +730,7 @@ export const SettingsPage: React.FC = () => {
                     />
                     FFT Analysis
                   </label>
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={videoSettings.enable_temporal_consistency}
@@ -744,9 +745,9 @@ export const SettingsPage: React.FC = () => {
               </div>
 
               <div>
-                <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Explainability Settings</h4>
+                <h4 className="text-xs font-semibold text-[#F4F4F6] mb-2">Explainability Settings</h4>
                 <div className="grid grid-cols-2 gap-2">
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={videoSettings.enable_gradcam}
@@ -755,7 +756,7 @@ export const SettingsPage: React.FC = () => {
                     />
                     Enable Grad-CAM
                   </label>
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={videoSettings.enable_temporal_occlusion}
@@ -767,19 +768,19 @@ export const SettingsPage: React.FC = () => {
                     Temporal Occlusion
                   </label>
                   <label>
-                    <span className="text-[#64748B] block mb-1">Max Explanation Frames</span>
+                    <span className="text-[#686D7A] block mb-1">Max Explanation Frames</span>
                     <input
                       type="number"
                       value={videoSettings.max_explanation_frames}
                       onChange={(e) =>
                         updateVideoSetting({ max_explanation_frames: Number(e.target.value) })
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] font-mono text-[#F1F5F9]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] font-mono text-[#F4F4F6]"
                     />
                   </label>
                   <div>
                     <div className="flex justify-between mb-1">
-                      <span className="text-[#64748B]">Overlay Opacity</span>
+                      <span className="text-[#686D7A]">Overlay Opacity</span>
                       <span className="font-mono text-violet-300">
                         {videoSettings.overlay_opacity.toFixed(2)}
                       </span>
@@ -800,10 +801,10 @@ export const SettingsPage: React.FC = () => {
 
             {/* Privacy */}
             <div>
-              <h4 className="text-xs font-semibold text-[#F1F5F9] mb-2">Privacy Settings</h4>
+              <h4 className="text-xs font-semibold text-[#F4F4F6] mb-2">Privacy Settings</h4>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                <label className="flex items-center justify-between p-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
-                  <span className="text-[#F1F5F9]">Local-Only Processing</span>
+                <label className="flex items-center justify-between p-3 rounded-xl bg-[#17181E] border border-[#23252F] cursor-pointer">
+                  <span className="text-[#F4F4F6]">Local-Only Processing</span>
                   <input
                     type="checkbox"
                     checked={videoSettings.local_only}
@@ -811,10 +812,10 @@ export const SettingsPage: React.FC = () => {
                     className="accent-emerald-400"
                   />
                 </label>
-                <label className="flex items-center justify-between p-3 rounded-xl bg-[#151D2B] border border-[#283344] cursor-pointer">
-                  <span className="text-[#F1F5F9]">
+                <label className="flex items-center justify-between p-3 rounded-xl bg-[#17181E] border border-[#23252F] cursor-pointer">
+                  <span className="text-[#F4F4F6]">
                     Allow External Frame Analysis
-                    <span className="block text-[10px] text-[#64748B]">
+                    <span className="block text-[10px] text-[#686D7A]">
                       Disabled by default; required before any frame leaves this device.
                     </span>
                   </span>
@@ -843,21 +844,21 @@ export const SettingsPage: React.FC = () => {
         />
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="grid grid-cols-3 gap-4 text-xs">
-            <div className="p-3 rounded-xl bg-[#151D2B] border border-[#283344]">
-              <span className="text-[#64748B] block">Stored Images</span>
-              <span className="text-lg font-bold font-mono text-[#F1F5F9]">
+            <div className="p-3 rounded-xl bg-[#17181E] border border-[#23252F]">
+              <span className="text-[#686D7A] block">Stored Images</span>
+              <span className="text-lg font-bold font-mono text-[#F4F4F6]">
                 {settings?.storage_summary?.stored_images ?? 0}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-[#151D2B] border border-[#283344]">
-              <span className="text-[#64748B] block">Investigations</span>
-              <span className="text-lg font-bold font-mono text-[#F1F5F9]">
+            <div className="p-3 rounded-xl bg-[#17181E] border border-[#23252F]">
+              <span className="text-[#686D7A] block">Investigations</span>
+              <span className="text-lg font-bold font-mono text-[#F4F4F6]">
                 {settings?.storage_summary?.stored_investigations ?? 0}
               </span>
             </div>
-            <div className="p-3 rounded-xl bg-[#151D2B] border border-[#283344]">
-              <span className="text-[#64748B] block">Disk Usage</span>
-              <span className="text-lg font-bold font-mono text-[#F1F5F9]">
+            <div className="p-3 rounded-xl bg-[#17181E] border border-[#23252F]">
+              <span className="text-[#686D7A] block">Disk Usage</span>
+              <span className="text-lg font-bold font-mono text-[#F4F4F6]">
                 {settings?.storage_summary?.storage_mb ?? 0} MB
               </span>
             </div>

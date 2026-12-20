@@ -46,7 +46,7 @@ export const VideoForensicsPanel: React.FC<VideoForensicsPanelProps> = ({ forens
         })}
       </div>
       {forensics.limitations && forensics.limitations.length > 0 && (
-        <ul className="mt-3 list-disc list-inside text-[11px] text-[#64748B] space-y-0.5">
+        <ul className="mt-3 list-disc list-inside text-[11px] text-[#686D7A] space-y-0.5">
           {forensics.limitations.map((l, i) => (
             <li key={i}>{l}</li>
           ))}
@@ -66,16 +66,16 @@ const ForensicSectionCard: React.FC<{ label: string; section: VideoForensicSecti
     section.status === "completed" ? "measured" : section.status.replace(/_/g, " ");
 
   return (
-    <div className="rounded-xl border border-[#283344] bg-[#151D2B]">
+    <div className="rounded-xl border border-[#23252F] bg-[#17181E]">
       <button
         type="button"
         onClick={() => setOpen((s) => !s)}
         className="w-full flex items-center justify-between gap-3 px-3 py-2.5 text-left"
       >
         <div className="min-w-0">
-          <p className="text-sm font-medium text-[#F1F5F9]">{label}</p>
+          <p className="text-sm font-medium text-[#F4F4F6]">{label}</p>
           {section.summary && (
-            <p className="text-[11px] text-[#A7B3C8] truncate mt-0.5">{section.summary}</p>
+            <p className="text-[11px] text-[#A1A6B3] truncate mt-0.5">{section.summary}</p>
           )}
         </div>
         <div className="flex items-center gap-2 shrink-0">
@@ -84,21 +84,21 @@ const ForensicSectionCard: React.FC<{ label: string; section: VideoForensicSecti
             status={section.status === "completed" ? "available" : section.status}
           />
           {open ? (
-            <ChevronUp className="w-4 h-4 text-[#64748B]" />
+            <ChevronUp className="w-4 h-4 text-[#686D7A]" />
           ) : (
-            <ChevronDown className="w-4 h-4 text-[#64748B]" />
+            <ChevronDown className="w-4 h-4 text-[#686D7A]" />
           )}
         </div>
       </button>
 
       {open && (
-        <div className="px-3 pb-3 space-y-2 border-t border-[#283344]/60 pt-2.5">
+        <div className="px-3 pb-3 space-y-2 border-t border-[#23252F]/60 pt-2.5">
           {measurements.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
               {measurements.map(([k, v]) => (
                 <div key={k} className="flex items-center justify-between gap-2">
-                  <span className="text-[#64748B]">{k.replace(/_/g, " ")}</span>
-                  <span className="font-mono text-[#F1F5F9] text-right">
+                  <span className="text-[#686D7A]">{k.replace(/_/g, " ")}</span>
+                  <span className="font-mono text-[#F4F4F6] text-right">
                     {formatMeasurement(v)}
                   </span>
                 </div>
@@ -106,7 +106,7 @@ const ForensicSectionCard: React.FC<{ label: string; section: VideoForensicSecti
             </div>
           )}
           {section.heuristic_notes && section.heuristic_notes.length > 0 && (
-            <ul className="list-disc list-inside text-[11px] text-[#A7B3C8] space-y-0.5">
+            <ul className="list-disc list-inside text-[11px] text-[#A1A6B3] space-y-0.5">
               {section.heuristic_notes.map((n, i) => (
                 <li key={i}>{n}</li>
               ))}
@@ -115,7 +115,7 @@ const ForensicSectionCard: React.FC<{ label: string; section: VideoForensicSecti
           {section.limitations && section.limitations.length > 0 && (
             <ul
               className={cn(
-                "list-disc list-inside text-[10px] text-[#64748B] space-y-0.5 pt-1 border-t border-[#283344]/50"
+                "list-disc list-inside text-[10px] text-[#686D7A] space-y-0.5 pt-1 border-t border-[#23252F]/50"
               )}
             >
               {section.limitations.map((l, i) => (

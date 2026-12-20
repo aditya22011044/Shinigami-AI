@@ -69,24 +69,24 @@ export const TemporalTimeline: React.FC<TemporalTimelineProps> = ({ timeline, is
                   <stop offset="95%" stopColor={COLORS.ai_generated} stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#28334466" />
-              <XAxis dataKey="time" tick={{ fill: "#64748B", fontSize: 10 }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#23252F66" />
+              <XAxis dataKey="time" tick={{ fill: "#686D7A", fontSize: 10 }} />
               <YAxis
                 domain={[0, 1]}
                 tickFormatter={(v) => `${Math.round(v * 100)}%`}
-                tick={{ fill: "#64748B", fontSize: 10 }}
+                tick={{ fill: "#686D7A", fontSize: 10 }}
                 width={44}
               />
               <Tooltip
                 contentStyle={{
-                  background: "#111827",
-                  border: "1px solid #283344",
+                  background: "#121317",
+                  border: "1px solid #23252F",
                   borderRadius: 12,
                   fontSize: 11,
                 }}
                 formatter={(value: number, name: string) => [`${(value * 100).toFixed(1)}%`, name]}
               />
-              <Legend wrapperStyle={{ fontSize: 11, color: "#A7B3C8" }} />
+              <Legend wrapperStyle={{ fontSize: 11, color: "#A1A6B3" }} />
               <Area
                 type="monotone"
                 dataKey="authentic"
@@ -111,7 +111,7 @@ export const TemporalTimeline: React.FC<TemporalTimelineProps> = ({ timeline, is
             </AreaChart>
           </ResponsiveContainer>
           {timeline?.notes && timeline.notes.length > 0 && (
-            <ul className="mt-2 list-disc list-inside text-[11px] text-[#64748B] space-y-0.5">
+            <ul className="mt-2 list-disc list-inside text-[11px] text-[#686D7A] space-y-0.5">
               {timeline.notes.map((n, i) => (
                 <li key={i}>{n}</li>
               ))}

@@ -65,7 +65,7 @@ export const OriginalImageCard: React.FC = () => {
     <GlassCard className="h-full flex flex-col">
       <SectionHeader
         title="1 · Original Image"
-        dotColor="#22D3EE"
+        dotColor="#F5B81C"
         right={
           activeImage && (
             <StatusPill
@@ -98,15 +98,15 @@ export const OriginalImageCard: React.FC = () => {
           onDrop={onDrop}
           className={`flex-1 min-h-[280px] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-6 text-center transition-colors ${
             dragging
-              ? "border-cyan-400 bg-cyan-500/10"
-              : "border-[#283344] bg-[#0D1320]/70 hover:border-[#3E4F69]"
+              ? "border-amber-400 bg-amber-500/10"
+              : "border-[#23252F] bg-[#0D0E12]/70 hover:border-[#353847]"
           }`}
         >
-          <div className="w-14 h-14 rounded-2xl bg-[#1B2433] border border-[#283344] flex items-center justify-center mb-3 text-cyan-400">
+          <div className="w-14 h-14 rounded-2xl bg-[#1E2028] border border-[#23252F] flex items-center justify-center mb-3 text-amber-400">
             <UploadCloud className="w-7 h-7" />
           </div>
-          <p className="text-sm font-medium text-[#F1F5F9]">Drag and drop your image here</p>
-          <p className="text-xs text-[#64748B] mt-1">or browse files from your computer</p>
+          <p className="text-sm font-medium text-[#F4F4F6]">Drag and drop your image here</p>
+          <p className="text-xs text-[#686D7A] mt-1">or browse files from your computer</p>
 
           <div className="mt-4">
             <GradientButton
@@ -118,7 +118,7 @@ export const OriginalImageCard: React.FC = () => {
             </GradientButton>
           </div>
 
-          <p className="text-[11px] text-[#64748B] mt-4">
+          <p className="text-[11px] text-[#686D7A] mt-4">
             Supported: JPG, JPEG, PNG, WEBP · Max 20 MB · Max 40 MP
           </p>
         </div>
@@ -126,7 +126,7 @@ export const OriginalImageCard: React.FC = () => {
         <div className="flex-1 flex flex-col justify-between gap-4">
           <div
             onClick={() => setLightboxOpen(true)}
-            className="relative group rounded-2xl overflow-hidden bg-[#090D16] border border-[#283344] h-56 flex items-center justify-center cursor-zoom-in"
+            className="relative group rounded-2xl overflow-hidden bg-[#08080A] border border-[#23252F] h-56 flex items-center justify-center cursor-zoom-in"
           >
             <img
               src={previewUrl}
@@ -148,35 +148,35 @@ export const OriginalImageCard: React.FC = () => {
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between gap-2 py-1 border-b border-[#283344]/60">
-              <span className="text-[#64748B]">File</span>
-              <span className="font-mono text-[#F1F5F9] truncate max-w-[210px]" title={activeImage.filename}>
+            <div className="flex justify-between gap-2 py-1 border-b border-[#23252F]/60">
+              <span className="text-[#686D7A]">File</span>
+              <span className="font-mono text-[#F4F4F6] truncate max-w-[210px]" title={activeImage.filename}>
                 {activeImage.filename}
               </span>
             </div>
-            <div className="flex justify-between gap-2 py-1 border-b border-[#283344]/60">
-              <span className="text-[#64748B]">Format · Size</span>
-              <span className="font-mono text-[#F1F5F9]">
+            <div className="flex justify-between gap-2 py-1 border-b border-[#23252F]/60">
+              <span className="text-[#686D7A]">Format · Size</span>
+              <span className="font-mono text-[#F4F4F6]">
                 {activeImage.format} · {formatBytes(activeImage.size_bytes)}
               </span>
             </div>
-            <div className="flex justify-between gap-2 py-1 border-b border-[#283344]/60">
-              <span className="text-[#64748B]">Dimensions</span>
-              <span className="font-mono text-[#F1F5F9]">
+            <div className="flex justify-between gap-2 py-1 border-b border-[#23252F]/60">
+              <span className="text-[#686D7A]">Dimensions</span>
+              <span className="font-mono text-[#F4F4F6]">
                 {activeImage.width} × {activeImage.height} ({activeImage.aspect_ratio})
               </span>
             </div>
             {detailsOpen && (
               <div className="space-y-2 pt-1 text-[11px]">
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#64748B]">SHA-256</span>
-                  <span className="font-mono text-[#A7B3C8] truncate max-w-[190px]" title={activeImage.sha256}>
+                  <span className="text-[#686D7A]">SHA-256</span>
+                  <span className="font-mono text-[#A1A6B3] truncate max-w-[190px]" title={activeImage.sha256}>
                     {activeImage.sha256}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2">
-                  <span className="text-[#64748B]">Uploaded</span>
-                  <span className="font-mono text-[#A7B3C8]">
+                  <span className="text-[#686D7A]">Uploaded</span>
+                  <span className="font-mono text-[#A1A6B3]">
                     {formatLocalDateTime(activeImage.created_at)}
                   </span>
                 </div>
@@ -188,21 +188,21 @@ export const OriginalImageCard: React.FC = () => {
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#F1F5F9] hover:border-cyan-400/50"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#F4F4F6] hover:border-amber-400/50"
             >
               <RefreshCw className="w-3.5 h-3.5" /> Replace
             </button>
             <a
               href={previewUrl}
               download={activeImage.filename}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#F1F5F9] hover:border-cyan-400/50"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#F4F4F6] hover:border-amber-400/50"
             >
               <Download className="w-3.5 h-3.5" /> Original
             </a>
             <button
               type="button"
               onClick={() => setDetailsOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#A7B3C8] hover:text-white"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#A1A6B3] hover:text-white"
             >
               <Info className="w-3.5 h-3.5" /> {detailsOpen ? "Less" : "Details"}
             </button>

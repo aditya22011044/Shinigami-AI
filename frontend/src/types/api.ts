@@ -1,4 +1,9 @@
-export type ThemeId = "cyber-cyan" | "solar-orange" | "emerald-matrix" | "violet-spectrum";
+export type ThemeId =
+  | "shinigami-gold"
+  | "cyber-cyan"
+  | "solar-orange"
+  | "emerald-matrix"
+  | "violet-spectrum";
 
 export type ModelStatus =
   | "ready"

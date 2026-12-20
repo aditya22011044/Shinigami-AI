@@ -123,7 +123,7 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
                   </linearGradient>
                   <linearGradient id="grad-authentic" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#34D399" />
-                    <stop offset="100%" stopColor="#22D3EE" />
+                    <stop offset="100%" stopColor="#10B981" />
                   </linearGradient>
                   <linearGradient id="grad-inconclusive" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stopColor="#FACC15" />
@@ -135,7 +135,7 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
                   cy="80"
                   r={radius}
                   fill="none"
-                  stroke="#1B2433"
+                  stroke="#1E2028"
                   strokeWidth="12"
                 />
                 {isCompleted && (
@@ -163,10 +163,10 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
                 )}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-[38px] font-bold tracking-tight leading-none font-mono text-[#F1F5F9]">
+                <span className="text-[38px] font-bold tracking-tight leading-none font-mono text-[#F4F4F6]">
                   {isCompleted ? `${pct.toFixed(1)}%` : "—"}
                 </span>
-                <span className="text-xs text-[#A7B3C8] mt-1.5">
+                <span className="text-xs text-[#A1A6B3] mt-1.5">
                   {isCompleted ? "AI probability" : "Not analyzed"}
                 </span>
               </div>
@@ -194,20 +194,20 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
             <div className="space-y-3">
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="flex items-center gap-1.5 text-[#A7B3C8]">
+                  <span className="flex items-center gap-1.5 text-[#A1A6B3]">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     Real / Authentic Probability
                   </span>
-                  <span className="font-mono text-[#F1F5F9]">
+                  <span className="font-mono text-[#F4F4F6]">
                     {isCompleted ? formatPercent(authProb) : "—"}
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#1B2433] overflow-hidden">
+                <div className="h-2.5 rounded-full bg-[#1E2028] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{
                       width: isCompleted ? `${(authProb || 0) * 100}%` : "0%",
-                      background: "linear-gradient(90deg, #34D399, #22D3EE)",
+                      background: "linear-gradient(90deg, #10B981, #34D399)",
                     }}
                   />
                 </div>
@@ -215,15 +215,15 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
 
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="flex items-center gap-1.5 text-[#A7B3C8]">
+                  <span className="flex items-center gap-1.5 text-[#A1A6B3]">
                     <ShieldAlert className="w-3.5 h-3.5 text-pink-400" />
                     AI-Generated Probability
                   </span>
-                  <span className="font-mono text-[#F1F5F9]">
+                  <span className="font-mono text-[#F4F4F6]">
                     {isCompleted ? formatPercent(aiProb) : "—"}
                   </span>
                 </div>
-                <div className="h-2.5 rounded-full bg-[#1B2433] overflow-hidden">
+                <div className="h-2.5 rounded-full bg-[#1E2028] overflow-hidden">
                   <div
                     className="h-full rounded-full transition-all duration-500"
                     style={{
@@ -237,35 +237,35 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
 
             {/* Key Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs pt-1">
-              <div className="rounded-xl bg-[#151D2B] border border-[#283344] p-2.5">
-                <span className="text-[11px] text-[#64748B] block">Model</span>
-                <span className="font-medium text-[#F1F5F9] truncate block">
+              <div className="rounded-xl bg-[#17181E] border border-[#23252F] p-2.5">
+                <span className="text-[11px] text-[#686D7A] block">Model</span>
+                <span className="font-medium text-[#F4F4F6] truncate block">
                   {detection?.model_name || selectedModelName || "EfficientNet-B0"}
                 </span>
               </div>
-              <div className="rounded-xl bg-[#151D2B] border border-[#283344] p-2.5">
-                <span className="text-[11px] text-[#64748B] block">Calibration</span>
-                <span className="font-mono text-[11px] text-[#F1F5F9] truncate block">
+              <div className="rounded-xl bg-[#17181E] border border-[#23252F] p-2.5">
+                <span className="text-[11px] text-[#686D7A] block">Calibration</span>
+                <span className="font-mono text-[11px] text-[#F4F4F6] truncate block">
                   {detection?.calibration_status || "uncalibrated"}
                 </span>
               </div>
-              <div className="rounded-xl bg-[#151D2B] border border-[#283344] p-2.5">
-                <span className="text-[11px] text-[#64748B] block">Latency · Device</span>
-                <span className="font-mono text-[11px] text-[#F1F5F9] block">
+              <div className="rounded-xl bg-[#17181E] border border-[#23252F] p-2.5">
+                <span className="text-[11px] text-[#686D7A] block">Latency · Device</span>
+                <span className="font-mono text-[11px] text-[#F4F4F6] block">
                   {formatDurationMs(detection?.inference_duration_ms)} · {detection?.device || "cpu"}
                 </span>
               </div>
             </div>
 
             <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-[#64748B] font-mono">
+              <span className="text-[11px] text-[#686D7A] font-mono">
                 Thresholds: Authentic ≤ {((detection?.thresholds?.authentic ?? 0.25) * 100).toFixed(0)}% · AI ≥{" "}
                 {((detection?.thresholds?.ai_generated ?? 0.75) * 100).toFixed(0)}%
               </span>
               <button
                 type="button"
                 onClick={() => setShowDetails((s) => !s)}
-                className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:text-cyan-300"
+                className="inline-flex items-center gap-1 text-xs text-amber-400 hover:text-amber-300"
               >
                 <Cpu className="w-3.5 h-3.5" />
                 Model Details
@@ -274,9 +274,9 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
             </div>
 
             {detection?.detection_mode === "cascade" && (
-              <div className="rounded-xl bg-[#0D1320] border border-[#283344] p-3 space-y-2">
-                <div className="flex items-center gap-2 text-[11px] text-[#64748B]">
-                  <GitBranch className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="rounded-xl bg-[#0D0E12] border border-[#23252F] p-3 space-y-2">
+                <div className="flex items-center gap-2 text-[11px] text-[#686D7A]">
+                  <GitBranch className="w-3.5 h-3.5 text-amber-400" />
                   <span className="font-semibold uppercase tracking-wider">Cascade Routing</span>
                 </div>
                 {family && (
@@ -290,14 +290,14 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
                   </span>
                 )}
                 {detection.generator_attribution && (
-                  <p className="text-[11px] text-[#A7B3C8] leading-snug">{detection.generator_attribution}</p>
+                  <p className="text-[11px] text-[#A1A6B3] leading-snug">{detection.generator_attribution}</p>
                 )}
                 {detection.cascade_stages && detection.cascade_stages.length > 0 && (
-                  <div className="space-y-1 pt-1 border-t border-[#283344]/60">
+                  <div className="space-y-1 pt-1 border-t border-[#23252F]/60">
                     {detection.cascade_stages.map((s, i) => (
                       <div
                         key={i}
-                        className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#A7B3C8]"
+                        className="flex items-center justify-between gap-2 text-[10px] font-mono text-[#A1A6B3]"
                       >
                         <span className="truncate">
                           {s.stage === "gan_gate" ? "1 · GAN gate" : "2 · Modern-AI"} · {s.model_name}
@@ -315,23 +315,23 @@ export const DetectionResultCard: React.FC<DetectionResultCardProps> = ({
             )}
 
             {showDetails && (
-              <div className="rounded-xl bg-[#0D1320] border border-[#283344] p-3 text-xs space-y-1.5 text-[#A7B3C8]">
+              <div className="rounded-xl bg-[#0D0E12] border border-[#23252F] p-3 text-xs space-y-1.5 text-[#A1A6B3]">
                 <div>
-                  <span className="text-[#64748B]">Architecture: </span>
-                  <span className="font-mono text-[#F1F5F9]">{detection?.architecture || "—"}</span>
+                  <span className="text-[#686D7A]">Architecture: </span>
+                  <span className="font-mono text-[#F4F4F6]">{detection?.architecture || "—"}</span>
                   {" · "}
-                  <span className="text-[#64748B]">Version: </span>
-                  <span className="font-mono text-[#F1F5F9]">{detection?.model_version || "—"}</span>
+                  <span className="text-[#686D7A]">Version: </span>
+                  <span className="font-mono text-[#F4F4F6]">{detection?.model_version || "—"}</span>
                 </div>
                 <div>
-                  <span className="text-[#64748B]">Input dimensions: </span>
-                  <span className="font-mono text-[#F1F5F9]">
+                  <span className="text-[#686D7A]">Input dimensions: </span>
+                  <span className="font-mono text-[#F4F4F6]">
                     {detection?.input_dimensions ? `${detection.input_dimensions[0]}×${detection.input_dimensions[1]}` : "224×224"}
                   </span>
                 </div>
                 {detection?.limitations && detection.limitations.length > 0 && (
-                  <div className="pt-1 border-t border-[#283344]/60">
-                    <span className="text-[#64748B] block mb-0.5">Limitations:</span>
+                  <div className="pt-1 border-t border-[#23252F]/60">
+                    <span className="text-[#686D7A] block mb-0.5">Limitations:</span>
                     <ul className="list-disc list-inside space-y-0.5 text-[11px]">
                       {detection.limitations.map((l, i) => (
                         <li key={i}>{l}</li>

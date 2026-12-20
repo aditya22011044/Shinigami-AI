@@ -145,11 +145,12 @@ export const HistoryPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        eyebrow="Case Archive"
         title="Investigation History"
         subtitle="Review, compare and manage previous image and video investigations."
         actions={
           <>
-            <div className="flex items-center rounded-xl bg-[#111827] border border-[#283344] p-1">
+            <div className="flex items-center rounded-xl bg-[#121317] border border-[#23252F] p-1">
               {(["images", "videos"] as const).map((m) => (
                 <button
                   key={m}
@@ -157,7 +158,7 @@ export const HistoryPage: React.FC = () => {
                   className={`px-3 py-1 rounded-lg text-xs font-medium transition-colors ${
                     mediaType === m
                       ? "gradient-bg-theme text-white"
-                      : "text-[#A7B3C8] hover:text-white"
+                      : "text-[#A1A6B3] hover:text-white"
                   }`}
                 >
                   {m === "images" ? "Images" : "Videos"}
@@ -165,17 +166,17 @@ export const HistoryPage: React.FC = () => {
               ))}
             </div>
             {mediaType === "images" && (
-              <div className="flex items-center gap-1 rounded-xl bg-[#111827] border border-[#283344] p-1">
+              <div className="flex items-center gap-1 rounded-xl bg-[#121317] border border-[#23252F] p-1">
                 <button
                   onClick={() => setViewMode("table")}
-                  className={`p-1.5 rounded-lg ${viewMode === "table" ? "gradient-bg-theme text-white" : "text-[#A7B3C8]"}`}
+                  className={`p-1.5 rounded-lg ${viewMode === "table" ? "gradient-bg-theme text-white" : "text-[#A1A6B3]"}`}
                   title="Table view"
                 >
                   <List className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => setViewMode("grid")}
-                  className={`p-1.5 rounded-lg ${viewMode === "grid" ? "gradient-bg-theme text-white" : "text-[#A7B3C8]"}`}
+                  className={`p-1.5 rounded-lg ${viewMode === "grid" ? "gradient-bg-theme text-white" : "text-[#A1A6B3]"}`}
                   title="Grid view"
                 >
                   <LayoutGrid className="w-4 h-4" />
@@ -192,7 +193,7 @@ export const HistoryPage: React.FC = () => {
       <GlassCard padding="sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
           <div className="relative lg:col-span-2">
-            <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
+            <Search className="w-3.5 h-3.5 text-[#686D7A] absolute left-3 top-2.5" />
             <input
               type="text"
               placeholder="Search filename, ID, model..."
@@ -201,7 +202,7 @@ export const HistoryPage: React.FC = () => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+              className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
             />
           </div>
 
@@ -211,7 +212,7 @@ export const HistoryPage: React.FC = () => {
               setClassification(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+            className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
           >
             <option value="all">All Assessments</option>
             <option value="likely_authentic">Likely Authentic</option>
@@ -225,7 +226,7 @@ export const HistoryPage: React.FC = () => {
               setModelId(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+            className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
           >
             <option value="all">All Models</option>
             <option value="efficientnet_b0">EfficientNet-B0</option>
@@ -239,7 +240,7 @@ export const HistoryPage: React.FC = () => {
               setVariant(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+            className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
           >
             <option value="all">All Variants</option>
             <option value="original">Original</option>
@@ -249,7 +250,7 @@ export const HistoryPage: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+            className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
           >
             <option value="started_at">Newest First</option>
             <option value="ai_probability">Highest AI Prob</option>
@@ -283,7 +284,7 @@ export const HistoryPage: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#283344] text-[#64748B] uppercase text-[11px]">
+                <tr className="border-b border-[#23252F] text-[#686D7A] uppercase text-[11px]">
                   <th className="pb-3 pr-3">Image</th>
                   <th className="pb-3 pr-3">Variant</th>
                   <th className="pb-3 pr-3">Assessment</th>
@@ -295,39 +296,39 @@ export const HistoryPage: React.FC = () => {
                   <th className="pb-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#283344]/60">
+              <tbody className="divide-y divide-[#23252F]/60">
                 {data.items.map((item) => {
                   const meta = getAssessmentMeta(item.final_assessment);
                   return (
-                    <tr key={item.analysis_id} className="hover:bg-[#151D2B]/70">
+                    <tr key={item.analysis_id} className="hover:bg-[#17181E]/70">
                       <td className="py-3 pr-3">
                         <div className="flex items-center gap-2.5">
                           {item.thumbnail_url ? (
                             <img
                               src={resolveApiAssetUrl(item.thumbnail_url)}
                               alt={item.filename}
-                              className="w-9 h-9 rounded-lg object-cover border border-[#283344]"
+                              className="w-9 h-9 rounded-lg object-cover border border-[#23252F]"
                             />
                           ) : (
-                            <div className="w-9 h-9 rounded-lg bg-[#1B2433]" />
+                            <div className="w-9 h-9 rounded-lg bg-[#1E2028]" />
                           )}
-                          <span className="font-medium text-[#F1F5F9] max-w-[160px] truncate">
+                          <span className="font-medium text-[#F4F4F6] max-w-[160px] truncate">
                             {item.filename}
                           </span>
                         </div>
                       </td>
-                      <td className="py-3 pr-3 font-mono text-[11px] text-[#A7B3C8]">
+                      <td className="py-3 pr-3 font-mono text-[11px] text-[#A1A6B3]">
                         {item.image_variant}
                       </td>
                       <td className="py-3 pr-3">
                         <StatusPill label={meta.label} status={item.final_assessment || "inconclusive"} />
                       </td>
-                      <td className="py-3 pr-3 font-mono text-[#F1F5F9]">
+                      <td className="py-3 pr-3 font-mono text-[#F4F4F6]">
                         {formatPercent(item.ai_probability)}
                       </td>
-                      <td className="py-3 pr-3 font-mono text-[#A7B3C8]">{item.model_id}</td>
-                      <td className="py-3 pr-3 text-[#A7B3C8]">{formatLocalDateTime(item.started_at)}</td>
-                      <td className="py-3 pr-3 font-mono text-[#A7B3C8]">
+                      <td className="py-3 pr-3 font-mono text-[#A1A6B3]">{item.model_id}</td>
+                      <td className="py-3 pr-3 text-[#A1A6B3]">{formatLocalDateTime(item.started_at)}</td>
+                      <td className="py-3 pr-3 font-mono text-[#A1A6B3]">
                         {formatDurationMs(item.duration_ms)}
                       </td>
                       <td className="py-3 pr-3">
@@ -337,7 +338,7 @@ export const HistoryPage: React.FC = () => {
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             onClick={() => navigate(`/analysis?analysisId=${item.analysis_id}`)}
-                            className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-cyan-300 hover:border-cyan-400/50"
+                            className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-amber-300 hover:border-amber-400/50"
                             title="View investigation"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -346,7 +347,7 @@ export const HistoryPage: React.FC = () => {
                             <a
                               href={resolveApiAssetUrl(`/api/reports/${item.report_id}/pdf`)}
                               download
-                              className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-[#F1F5F9] hover:border-purple-400/50"
+                              className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#F4F4F6] hover:border-purple-400/50"
                               title="Download PDF"
                             >
                               <Download className="w-3.5 h-3.5" />
@@ -354,7 +355,7 @@ export const HistoryPage: React.FC = () => {
                           )}
                           <button
                             onClick={() => handleReanalyze(item)}
-                            className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-[#A7B3C8] hover:text-white"
+                            className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#A1A6B3] hover:text-white"
                             title="Reanalyze (creates new record)"
                           >
                             <RefreshCw className="w-3.5 h-3.5" />
@@ -383,7 +384,7 @@ export const HistoryPage: React.FC = () => {
               <GlassCard key={item.analysis_id} padding="sm" className="flex flex-col gap-3">
                 <div
                   onClick={() => navigate(`/analysis?analysisId=${item.analysis_id}`)}
-                  className="h-40 rounded-xl bg-[#090D16] border border-[#283344] overflow-hidden flex items-center justify-center cursor-pointer"
+                  className="h-40 rounded-xl bg-[#08080A] border border-[#23252F] overflow-hidden flex items-center justify-center cursor-pointer"
                 >
                   {item.thumbnail_url && (
                     <img
@@ -394,21 +395,21 @@ export const HistoryPage: React.FC = () => {
                   )}
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs font-semibold text-[#F1F5F9] truncate">{item.filename}</div>
+                  <div className="text-xs font-semibold text-[#F4F4F6] truncate">{item.filename}</div>
                   <div className="flex items-center justify-between">
                     <StatusPill label={meta.shortLabel} status={item.final_assessment || "inconclusive"} />
-                    <span className="text-xs font-mono text-[#F1F5F9]">
+                    <span className="text-xs font-mono text-[#F4F4F6]">
                       {formatPercent(item.ai_probability)}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#64748B] font-mono">
+                  <div className="text-[11px] text-[#686D7A] font-mono">
                     {item.model_id} · {formatLocalDateTime(item.started_at)}
                   </div>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[#283344]/60">
+                <div className="flex items-center justify-between pt-2 border-t border-[#23252F]/60">
                   <button
                     onClick={() => navigate(`/analysis?analysisId=${item.analysis_id}`)}
-                    className="text-xs text-cyan-400 hover:text-cyan-300 font-medium"
+                    className="text-xs text-amber-400 hover:text-amber-300 font-medium"
                   >
                     Open Report →
                   </button>
@@ -436,7 +437,7 @@ export const HistoryPage: React.FC = () => {
           >
             Previous
           </GradientButton>
-          <span className="text-xs font-mono text-[#A7B3C8]">
+          <span className="text-xs font-mono text-[#A1A6B3]">
             Page {data.page} of {data.total_pages}
           </span>
           <GradientButton
@@ -455,7 +456,7 @@ export const HistoryPage: React.FC = () => {
           <GlassCard padding="sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 text-xs">
               <div className="relative lg:col-span-2">
-                <Search className="w-3.5 h-3.5 text-[#64748B] absolute left-3 top-2.5" />
+                <Search className="w-3.5 h-3.5 text-[#686D7A] absolute left-3 top-2.5" />
                 <input
                   type="text"
                   placeholder="Search filename, ID, model..."
@@ -464,7 +465,7 @@ export const HistoryPage: React.FC = () => {
                     setVideoSearch(e.target.value);
                     setVideoPage(1);
                   }}
-                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
                 />
               </div>
 
@@ -474,7 +475,7 @@ export const HistoryPage: React.FC = () => {
                   setVideoAssessment(e.target.value);
                   setVideoPage(1);
                 }}
-                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
               >
                 <option value="all">All Assessments</option>
                 <option value="likely_authentic">Likely Authentic</option>
@@ -489,7 +490,7 @@ export const HistoryPage: React.FC = () => {
                   setVideoModelId(e.target.value);
                   setVideoPage(1);
                 }}
-                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
               >
                 <option value="all">All Video Models</option>
                 {(videoModels?.models ?? [])
@@ -507,7 +508,7 @@ export const HistoryPage: React.FC = () => {
                   setVideoStatus(e.target.value);
                   setVideoPage(1);
                 }}
-                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
               >
                 <option value="all">All Statuses</option>
                 <option value="completed">Completed</option>
@@ -520,7 +521,7 @@ export const HistoryPage: React.FC = () => {
               <select
                 value={videoSortBy}
                 onChange={(e) => setVideoSortBy(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-[#151D2B] border border-[#283344] text-[#F1F5F9]"
+                className="px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
               >
                 <option value="started_at">Newest First</option>
                 <option value="filename">Filename</option>
@@ -552,7 +553,7 @@ export const HistoryPage: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#283344] text-[#64748B] uppercase text-[11px]">
+                    <tr className="border-b border-[#23252F] text-[#686D7A] uppercase text-[11px]">
                       <th className="pb-3 pr-3">Video</th>
                       <th className="pb-3 pr-3">Media Type</th>
                       <th className="pb-3 pr-3">Predicted Class</th>
@@ -563,11 +564,11 @@ export const HistoryPage: React.FC = () => {
                       <th className="pb-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#283344]/60">
+                  <tbody className="divide-y divide-[#23252F]/60">
                     {videoData.items.map((item) => {
                       const meta = getAssessmentMeta(item.final_assessment);
                       return (
-                        <tr key={item.investigation_id} className="hover:bg-[#151D2B]/70">
+                        <tr key={item.investigation_id} className="hover:bg-[#17181E]/70">
                           <td className="py-3 pr-3">
                             <div className="flex items-center gap-2.5">
                               {item.thumbnail_filename ? (
@@ -576,18 +577,18 @@ export const HistoryPage: React.FC = () => {
                                     `/api/video/videos/${item.video_id}/thumbnail`
                                   )}
                                   alt={item.original_filename}
-                                  className="w-9 h-9 rounded-lg object-cover border border-[#283344]"
+                                  className="w-9 h-9 rounded-lg object-cover border border-[#23252F]"
                                 />
                               ) : (
-                                <div className="w-9 h-9 rounded-lg bg-[#1B2433] flex items-center justify-center text-[#64748B]">
+                                <div className="w-9 h-9 rounded-lg bg-[#1E2028] flex items-center justify-center text-[#686D7A]">
                                   <VideoIcon className="w-4 h-4" />
                                 </div>
                               )}
                               <div>
-                                <div className="font-medium text-[#F1F5F9] max-w-[160px] truncate">
+                                <div className="font-medium text-[#F4F4F6] max-w-[160px] truncate">
                                   {item.original_filename}
                                 </div>
-                                <div className="text-[10px] font-mono text-[#64748B]">
+                                <div className="text-[10px] font-mono text-[#686D7A]">
                                   {item.duration != null ? `${item.duration.toFixed(1)}s` : "—"}
                                   {item.width && item.height
                                     ? ` · ${item.width}×${item.height}`
@@ -601,7 +602,7 @@ export const HistoryPage: React.FC = () => {
                               Video
                             </span>
                           </td>
-                          <td className="py-3 pr-3 font-mono text-[#A7B3C8]">
+                          <td className="py-3 pr-3 font-mono text-[#A1A6B3]">
                             {item.predicted_class
                               ? item.predicted_class.replace(/_/g, " ")
                               : "—"}
@@ -612,8 +613,8 @@ export const HistoryPage: React.FC = () => {
                               status={item.final_assessment || "inconclusive"}
                             />
                           </td>
-                          <td className="py-3 pr-3 font-mono text-[#A7B3C8]">{item.model_id}</td>
-                          <td className="py-3 pr-3 text-[#A7B3C8]">
+                          <td className="py-3 pr-3 font-mono text-[#A1A6B3]">{item.model_id}</td>
+                          <td className="py-3 pr-3 text-[#A1A6B3]">
                             {formatLocalDateTime(item.created_at)}
                           </td>
                           <td className="py-3 pr-3">
@@ -627,7 +628,7 @@ export const HistoryPage: React.FC = () => {
                                     `/video-analysis?investigationId=${item.investigation_id}`
                                   )
                                 }
-                                className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-violet-300 hover:border-violet-400/50"
+                                className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-violet-300 hover:border-violet-400/50"
                                 title="View investigation"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -660,7 +661,7 @@ export const HistoryPage: React.FC = () => {
               >
                 Previous
               </GradientButton>
-              <span className="text-xs font-mono text-[#A7B3C8]">
+              <span className="text-xs font-mono text-[#A1A6B3]">
                 Page {videoData.page} of {videoData.total_pages}
               </span>
               <GradientButton

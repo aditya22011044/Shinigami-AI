@@ -71,13 +71,13 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({
 
       {video ? (
         <div className="space-y-3">
-          <div className="flex items-start gap-3 rounded-xl bg-[#151D2B] border border-[#283344] p-3">
+          <div className="flex items-start gap-3 rounded-xl bg-[#17181E] border border-[#23252F] p-3">
             <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-400/40 flex items-center justify-center shrink-0">
               <Film className="w-5 h-5 text-violet-300" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-[#F1F5F9] truncate">{video.original_filename}</p>
-              <p className="text-[11px] text-[#64748B] font-mono mt-0.5">
+              <p className="text-sm font-medium text-[#F4F4F6] truncate">{video.original_filename}</p>
+              <p className="text-[11px] text-[#686D7A] font-mono mt-0.5">
                 {video.file_format.toUpperCase()} · {video.width ?? "?"}×{video.height ?? "?"} ·{" "}
                 {video.frame_count ?? "?"} frames · {formatBytes(video.file_size)}
               </p>
@@ -87,13 +87,13 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({
             </div>
             <button
               onClick={onClear}
-              className="p-1.5 rounded-lg text-[#64748B] hover:text-white hover:bg-[#222D40] shrink-0"
+              className="p-1.5 rounded-lg text-[#686D7A] hover:text-white hover:bg-[#252834] shrink-0"
               aria-label="Remove video"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
-          <p className="text-[11px] text-[#64748B]">
+          <p className="text-[11px] text-[#686D7A]">
             The original file is stored unmodified and is never overwritten.
           </p>
         </div>
@@ -110,7 +110,7 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({
             "flex-1 flex flex-col items-center justify-center text-center rounded-2xl border-2 border-dashed transition-colors py-10 px-6 cursor-pointer",
             dragging
               ? "border-violet-400/70 bg-violet-500/10"
-              : "border-[#283344] bg-[#0D1320]/60 hover:border-violet-400/50 hover:bg-violet-500/5",
+              : "border-[#23252F] bg-[#0D0E12]/60 hover:border-violet-400/50 hover:bg-violet-500/5",
             (disabled || uploading) && "opacity-60 cursor-not-allowed"
           )}
         >
@@ -121,14 +121,14 @@ export const VideoUploader: React.FC<VideoUploaderProps> = ({
               <UploadCloud className="w-6 h-6 text-violet-300" />
             )}
           </div>
-          <p className="text-sm font-semibold text-[#F1F5F9]">
+          <p className="text-sm font-semibold text-[#F4F4F6]">
             {uploading ? "Uploading video…" : "Drop a video here or click to browse"}
           </p>
-          <p className="text-xs text-[#A7B3C8] mt-1.5 max-w-sm leading-relaxed">
+          <p className="text-xs text-[#A1A6B3] mt-1.5 max-w-sm leading-relaxed">
             MP4, MOV, AVI, MKV or WebM. Short clips (≤ 2 min) recommended for temporal analysis.
           </p>
           {uploading && (
-            <div className="w-full max-w-xs mt-4 h-2 rounded-full bg-[#1B2433] overflow-hidden">
+            <div className="w-full max-w-xs mt-4 h-2 rounded-full bg-[#1E2028] overflow-hidden">
               <div
                 className="h-full rounded-full transition-all duration-300"
                 style={{

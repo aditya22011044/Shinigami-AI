@@ -61,7 +61,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      theme: "cyber-cyan",
+      theme: "shinigami-gold",
       setTheme: (theme) => {
         document.documentElement.setAttribute("data-theme", theme);
         set({ theme });
@@ -146,7 +146,7 @@ export const useAppStore = create<AppState>()(
         })),
     }),
     {
-      name: "aiguard-ui-preferences",
+      name: "shinigami-ui-preferences",
       partialize: (state) => ({
         theme: state.theme,
         sidebarCollapsed: state.sidebarCollapsed,

@@ -37,7 +37,7 @@ export const VideoHeatmapViewer: React.FC<VideoHeatmapViewerProps> = ({ frame, e
         </div>
       )}
       {hasXai && (
-        <p className="text-[10px] text-[#64748B] mt-3 leading-relaxed">
+        <p className="text-[10px] text-[#686D7A] mt-3 leading-relaxed">
           Highlighted regions indicate model influence for the target class. They do not
           independently establish that the content is manipulated or AI-generated.
         </p>
@@ -62,7 +62,7 @@ export const VideoHeatmapViewer: React.FC<VideoHeatmapViewerProps> = ({ frame, e
 };
 
 const Panel: React.FC<{ title: string; url: string }> = ({ title, url }) => (
-  <div className="rounded-xl border border-[#283344] overflow-hidden bg-black">
+  <div className="rounded-xl border border-[#23252F] overflow-hidden bg-black">
     <div className="aspect-square flex items-center justify-center">
       {url ? (
         <img src={url} alt={title} className="w-full h-full object-contain" />
@@ -70,7 +70,7 @@ const Panel: React.FC<{ title: string; url: string }> = ({ title, url }) => (
         <span className="text-[10px] text-[#475569]">Unavailable</span>
       )}
     </div>
-    <p className="text-[10px] text-[#A7B3C8] px-2 py-1.5 bg-[#151D2B] border-t border-[#283344] text-center">
+    <p className="text-[10px] text-[#A1A6B3] px-2 py-1.5 bg-[#17181E] border-t border-[#23252F] text-center">
       {title}
     </p>
   </div>

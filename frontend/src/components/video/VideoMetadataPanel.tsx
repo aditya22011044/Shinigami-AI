@@ -89,27 +89,27 @@ export const VideoMetadataPanel: React.FC<VideoMetadataPanelProps> = ({
         {rows.map(([label, value]) => (
           <div
             key={label}
-            className="flex items-start justify-between gap-3 py-1 border-b border-[#283344]/50"
+            className="flex items-start justify-between gap-3 py-1 border-b border-[#23252F]/50"
           >
-            <span className="text-[#64748B] shrink-0">{label}</span>
-            <span className="font-mono text-[#F1F5F9] text-right break-all">{value}</span>
+            <span className="text-[#686D7A] shrink-0">{label}</span>
+            <span className="font-mono text-[#F4F4F6] text-right break-all">{value}</span>
           </div>
         ))}
       </div>
 
       {sha && (
-        <div className="mt-3 rounded-xl bg-[#0D1320] border border-[#283344] p-2.5">
-          <span className="text-[10px] uppercase tracking-wider text-[#64748B] block mb-0.5">
+        <div className="mt-3 rounded-xl bg-[#0D0E12] border border-[#23252F] p-2.5">
+          <span className="text-[10px] uppercase tracking-wider text-[#686D7A] block mb-0.5">
             SHA-256
           </span>
-          <span className="font-mono text-[10px] text-[#A7B3C8] break-all">{sha}</span>
+          <span className="font-mono text-[10px] text-[#A1A6B3] break-all">{sha}</span>
         </div>
       )}
 
-      <div className="mt-4 pt-4 border-t border-[#283344]/70">
+      <div className="mt-4 pt-4 border-t border-[#23252F]/70">
         <div className="flex items-center gap-2 mb-2">
-          <ShieldQuestion className="w-4 h-4 text-[#64748B]" />
-          <span className="text-[10px] uppercase tracking-wider text-[#64748B] font-semibold">
+          <ShieldQuestion className="w-4 h-4 text-[#686D7A]" />
+          <span className="text-[10px] uppercase tracking-wider text-[#686D7A] font-semibold">
             Content Provenance (C2PA)
           </span>
         </div>
@@ -130,7 +130,7 @@ export const VideoMetadataPanel: React.FC<VideoMetadataPanelProps> = ({
             {provenance.signer && <Row label="Signer" value={provenance.signer} />}
           </div>
         ) : (
-          <p className="text-[11px] text-[#64748B] leading-relaxed">
+          <p className="text-[11px] text-[#686D7A] leading-relaxed">
             No C2PA / content-credentials manifest was found for this video. Absence of provenance
             does not indicate manipulation.
           </p>
@@ -142,7 +142,7 @@ export const VideoMetadataPanel: React.FC<VideoMetadataPanelProps> = ({
 
 const Row: React.FC<{ label: string; value: string }> = ({ label, value }) => (
   <div className="flex items-center justify-between gap-3 py-0.5">
-    <span className="text-[#64748B]">{label}</span>
-    <span className="font-mono text-[#F1F5F9] text-right break-all">{value}</span>
+    <span className="text-[#686D7A]">{label}</span>
+    <span className="font-mono text-[#F4F4F6] text-right break-all">{value}</span>
   </div>
 );

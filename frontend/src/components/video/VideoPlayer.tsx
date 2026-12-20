@@ -21,9 +21,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ streamUrl, title }) =>
             controls
             playsInline
             preload="metadata"
-            className="w-full max-h-[320px] rounded-xl bg-black border border-[#283344]"
+            className="w-full max-h-[320px] rounded-xl bg-black border border-[#23252F]"
           />
-          {title && <p className="text-[11px] text-[#64748B] font-mono truncate">{title}</p>}
+          {title && <p className="text-[11px] text-[#686D7A] font-mono truncate">{title}</p>}
         </div>
       ) : (
         <EmptyState

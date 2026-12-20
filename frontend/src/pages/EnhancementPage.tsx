@@ -197,6 +197,7 @@ export const EnhancementPage: React.FC = () => {
   return (
     <div className="space-y-5">
       <PageHeader
+        eyebrow="Non-Destructive Restoration"
         title="Image Enhancement"
         subtitle="Improve image clarity while preserving the original evidence."
         actions={
@@ -239,7 +240,7 @@ export const EnhancementPage: React.FC = () => {
               <a
                 href={resolveApiAssetUrl(savedEnhanced.download_url)}
                 download
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1B2433] border border-lime-500/40 text-sm font-medium text-lime-300 hover:bg-lime-500/15"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1E2028] border border-lime-500/40 text-sm font-medium text-lime-300 hover:bg-lime-500/15"
               >
                 <Download className="w-4 h-4" /> Download Enhanced
               </a>
@@ -272,7 +273,7 @@ export const EnhancementPage: React.FC = () => {
           <div className="xl:col-span-8 space-y-4">
             <GlassCard>
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-1.5 bg-[#151D2B] border border-[#283344] rounded-xl p-1">
+                <div className="flex items-center gap-1.5 bg-[#17181E] border border-[#23252F] rounded-xl p-1">
                   {[
                     { id: "side_by_side", label: "Side by Side", icon: Columns },
                     { id: "slider", label: "Before / After", icon: SplitSquareHorizontal },
@@ -286,7 +287,7 @@ export const EnhancementPage: React.FC = () => {
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium ${
                           viewMode === m.id
                             ? "gradient-bg-theme text-white"
-                            : "text-[#A7B3C8] hover:text-white"
+                            : "text-[#A1A6B3] hover:text-white"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" /> {m.label}
@@ -299,13 +300,13 @@ export const EnhancementPage: React.FC = () => {
                   {previewing && <StatusPill label="Updating preview..." status="running" />}
                   <button
                     onClick={() => setZoom((z) => (z === 1 ? 1.5 : 1))}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-xs text-[#A7B3C8] hover:text-white"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-xs text-[#A1A6B3] hover:text-white"
                   >
                     {zoom === 1 ? "Zoom 150%" : "Fit 100%"}
                   </button>
                   <button
                     onClick={() => setLightboxOpen(true)}
-                    className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-[#A7B3C8] hover:text-white"
+                    className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#A1A6B3] hover:text-white"
                     title="Fullscreen preview"
                   >
                     <Maximize2 className="w-4 h-4" />
@@ -315,8 +316,8 @@ export const EnhancementPage: React.FC = () => {
 
               {viewMode === "side_by_side" && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-[#090D16] border border-[#283344] p-3">
-                    <span className="text-[11px] font-medium text-[#64748B] block mb-2">
+                  <div className="rounded-2xl bg-[#08080A] border border-[#23252F] p-3">
+                    <span className="text-[11px] font-medium text-[#686D7A] block mb-2">
                       BEFORE (Original)
                     </span>
                     <div className="h-[380px] flex items-center justify-center overflow-hidden">
@@ -328,7 +329,7 @@ export const EnhancementPage: React.FC = () => {
                       />
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#090D16] border border-[#283344] p-3">
+                  <div className="rounded-2xl bg-[#08080A] border border-[#23252F] p-3">
                     <span className="text-[11px] font-medium text-lime-300 block mb-2">
                       AFTER (Enhanced Preview)
                     </span>
@@ -369,7 +370,7 @@ export const EnhancementPage: React.FC = () => {
                   onTouchMove={(e) => {
                     if (e.touches[0]) updateDividerFromClientX(e.touches[0].clientX);
                   }}
-                  className="relative h-[420px] rounded-2xl bg-[#090D16] border border-[#283344] overflow-hidden select-none cursor-ew-resize"
+                  className="relative h-[420px] rounded-2xl bg-[#08080A] border border-[#23252F] overflow-hidden select-none cursor-ew-resize"
                 >
                   <img
                     src={enhUrl}
@@ -387,10 +388,10 @@ export const EnhancementPage: React.FC = () => {
                     />
                   </div>
                   <div
-                    className="absolute top-0 bottom-0 w-0.5 bg-cyan-400 shadow-[0_0_12px_#22D3EE]"
+                    className="absolute top-0 bottom-0 w-0.5 bg-cyan-400 shadow-[0_0_12px_#F5B81C]"
                     style={{ left: `${dividerPct}%` }}
                   >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[#111827] border-2 border-cyan-400 flex items-center justify-center text-[10px] font-bold text-cyan-300">
+                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[#121317] border-2 border-amber-400 flex items-center justify-center text-[10px] font-bold text-amber-300">
                       ↔
                     </div>
                   </div>
@@ -404,7 +405,7 @@ export const EnhancementPage: React.FC = () => {
               )}
 
               {viewMode === "enhanced_only" && (
-                <div className="h-[420px] rounded-2xl bg-[#090D16] border border-[#283344] flex items-center justify-center overflow-hidden p-3">
+                <div className="h-[420px] rounded-2xl bg-[#08080A] border border-[#23252F] flex items-center justify-center overflow-hidden p-3">
                   <img
                     src={enhUrl}
                     alt="Enhanced preview"
@@ -437,10 +438,10 @@ export const EnhancementPage: React.FC = () => {
                     </GradientButton>
                   }
                 />
-                <div className="text-xs text-[#A7B3C8] space-y-1">
+                <div className="text-xs text-[#A1A6B3] space-y-1">
                   <div>
-                    Enhanced ID: <span className="font-mono text-[#F1F5F9]">{savedEnhanced.enhanced_image_id}</span> ·{" "}
-                    Dimensions: <span className="font-mono text-[#F1F5F9]">{savedEnhanced.width}×{savedEnhanced.height}</span> ·{" "}
+                    Enhanced ID: <span className="font-mono text-[#F4F4F6]">{savedEnhanced.enhanced_image_id}</span> ·{" "}
+                    Dimensions: <span className="font-mono text-[#F4F4F6]">{savedEnhanced.width}×{savedEnhanced.height}</span> ·{" "}
                     SHA-256: <span className="font-mono">{savedEnhanced.sha256.slice(0, 16)}...</span>
                   </div>
                   <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2 flex items-center gap-2 text-amber-200 mt-2">
@@ -453,32 +454,32 @@ export const EnhancementPage: React.FC = () => {
 
                 {comparison && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-xs">
-                    <div className="p-3 rounded-xl bg-[#151D2B] border border-[#283344]">
-                      <span className="text-[#64748B] block">Original AI Prob</span>
-                      <span className="text-lg font-bold font-mono text-[#F1F5F9]">
+                    <div className="p-3 rounded-xl bg-[#17181E] border border-[#23252F]">
+                      <span className="text-[#686D7A] block">Original AI Prob</span>
+                      <span className="text-lg font-bold font-mono text-[#F4F4F6]">
                         {formatPercent(comparison.original?.ai_probability)}
                       </span>
-                      <span className="block text-[11px] text-[#A7B3C8]">
+                      <span className="block text-[11px] text-[#A1A6B3]">
                         {comparison.original?.prediction || comparison.original?.status || "Unavailable"}
                       </span>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#151D2B] border border-[#283344]">
-                      <span className="text-[#64748B] block">Enhanced AI Prob</span>
-                      <span className="text-lg font-bold font-mono text-[#F1F5F9]">
+                    <div className="p-3 rounded-xl bg-[#17181E] border border-[#23252F]">
+                      <span className="text-[#686D7A] block">Enhanced AI Prob</span>
+                      <span className="text-lg font-bold font-mono text-[#F4F4F6]">
                         {formatPercent(comparison.enhanced?.ai_probability)}
                       </span>
-                      <span className="block text-[11px] text-[#A7B3C8]">
+                      <span className="block text-[11px] text-[#A1A6B3]">
                         {comparison.enhanced?.prediction || comparison.enhanced?.status || "Unavailable"}
                       </span>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#151D2B] border border-[#283344]">
-                      <span className="text-[#64748B] block">Delta (pp)</span>
-                      <span className="text-lg font-bold font-mono text-cyan-300">
+                    <div className="p-3 rounded-xl bg-[#17181E] border border-[#23252F]">
+                      <span className="text-[#686D7A] block">Delta (pp)</span>
+                      <span className="text-lg font-bold font-mono text-amber-300">
                         {comparison.original?.ai_probability != null && comparison.enhanced?.ai_probability != null
                           ? `${((comparison.enhanced.ai_probability - comparison.original.ai_probability) * 100).toFixed(1)} pp`
                           : "—"}
                       </span>
-                      <span className="block text-[11px] text-[#A7B3C8]">{selectedModelId}</span>
+                      <span className="block text-[11px] text-[#A1A6B3]">{selectedModelId}</span>
                     </div>
                   </div>
                 )}
@@ -498,7 +499,7 @@ export const EnhancementPage: React.FC = () => {
                       onClick={undoEnhancement}
                       disabled={enhancementUndoStack.length === 0}
                       title="Undo"
-                      className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-[#A7B3C8] hover:text-white disabled:opacity-40"
+                      className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#A1A6B3] hover:text-white disabled:opacity-40"
                     >
                       <Undo2 className="w-3.5 h-3.5" />
                     </button>
@@ -506,7 +507,7 @@ export const EnhancementPage: React.FC = () => {
                       onClick={redoEnhancement}
                       disabled={enhancementRedoStack.length === 0}
                       title="Redo"
-                      className="p-1.5 rounded-lg bg-[#1B2433] border border-[#283344] text-[#A7B3C8] hover:text-white disabled:opacity-40"
+                      className="p-1.5 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#A1A6B3] hover:text-white disabled:opacity-40"
                     >
                       <Redo2 className="w-3.5 h-3.5" />
                     </button>
@@ -515,9 +516,9 @@ export const EnhancementPage: React.FC = () => {
               />
 
               {/* Sharpening */}
-              <div className="space-y-3 pb-4 border-b border-[#283344]">
+              <div className="space-y-3 pb-4 border-b border-[#23252F]">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#F1F5F9]">Sharpening</span>
+                  <span className="text-xs font-semibold text-[#F4F4F6]">Sharpening</span>
                   <select
                     value={enhancementParams.sharpening_algorithm}
                     onChange={(e) =>
@@ -525,7 +526,7 @@ export const EnhancementPage: React.FC = () => {
                         sharpening_algorithm: e.target.value as "unsharp_mask" | "gaussian",
                       })
                     }
-                    className="bg-[#151D2B] border border-[#283344] rounded-lg px-2 py-1 text-xs text-[#F1F5F9]"
+                    className="bg-[#17181E] border border-[#23252F] rounded-lg px-2 py-1 text-xs text-[#F4F4F6]"
                   >
                     <option value="unsharp_mask">Unsharp Mask</option>
                     <option value="gaussian">Gaussian Sharpen</option>
@@ -534,8 +535,8 @@ export const EnhancementPage: React.FC = () => {
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#A7B3C8]">Amount</span>
-                    <span className="font-mono text-[#F1F5F9]">{enhancementParams.sharpening_amount}%</span>
+                    <span className="text-[#A1A6B3]">Amount</span>
+                    <span className="font-mono text-[#F4F4F6]">{enhancementParams.sharpening_amount}%</span>
                   </div>
                   <input
                     type="range"
@@ -549,8 +550,8 @@ export const EnhancementPage: React.FC = () => {
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#A7B3C8]">Radius</span>
-                    <span className="font-mono text-[#F1F5F9]">{enhancementParams.radius} px</span>
+                    <span className="text-[#A1A6B3]">Radius</span>
+                    <span className="font-mono text-[#F4F4F6]">{enhancementParams.radius} px</span>
                   </div>
                   <input
                     type="range"
@@ -565,8 +566,8 @@ export const EnhancementPage: React.FC = () => {
 
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#A7B3C8]">Threshold</span>
-                    <span className="font-mono text-[#F1F5F9]">{enhancementParams.threshold}</span>
+                    <span className="text-[#A1A6B3]">Threshold</span>
+                    <span className="font-mono text-[#F4F4F6]">{enhancementParams.threshold}</span>
                   </div>
                   <input
                     type="range"
@@ -580,12 +581,12 @@ export const EnhancementPage: React.FC = () => {
               </div>
 
               {/* Tone & Denoise */}
-              <div className="space-y-3 pb-4 border-b border-[#283344]">
-                <span className="text-xs font-semibold text-[#F1F5F9] block">Tone & Noise Reduction</span>
+              <div className="space-y-3 pb-4 border-b border-[#23252F]">
+                <span className="text-xs font-semibold text-[#F4F4F6] block">Tone & Noise Reduction</span>
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#A7B3C8]">Brightness</span>
-                    <span className="font-mono text-[#F1F5F9]">{enhancementParams.brightness}%</span>
+                    <span className="text-[#A1A6B3]">Brightness</span>
+                    <span className="font-mono text-[#F4F4F6]">{enhancementParams.brightness}%</span>
                   </div>
                   <input
                     type="range"
@@ -593,13 +594,13 @@ export const EnhancementPage: React.FC = () => {
                     max={150}
                     value={enhancementParams.brightness}
                     onChange={(e) => updateEnhancementParams({ brightness: Number(e.target.value) })}
-                    className="w-full accent-cyan-400"
+                    className="w-full accent-amber-400"
                   />
                 </div>
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#A7B3C8]">Contrast</span>
-                    <span className="font-mono text-[#F1F5F9]">{enhancementParams.contrast}%</span>
+                    <span className="text-[#A1A6B3]">Contrast</span>
+                    <span className="font-mono text-[#F4F4F6]">{enhancementParams.contrast}%</span>
                   </div>
                   <input
                     type="range"
@@ -607,13 +608,13 @@ export const EnhancementPage: React.FC = () => {
                     max={150}
                     value={enhancementParams.contrast}
                     onChange={(e) => updateEnhancementParams({ contrast: Number(e.target.value) })}
-                    className="w-full accent-cyan-400"
+                    className="w-full accent-amber-400"
                   />
                 </div>
                 <div>
                   <div className="flex justify-between text-xs mb-1">
-                    <span className="text-[#A7B3C8]">Noise Reduction</span>
-                    <span className="font-mono text-[#F1F5F9]">{enhancementParams.noise_reduction}</span>
+                    <span className="text-[#A1A6B3]">Noise Reduction</span>
+                    <span className="font-mono text-[#F4F4F6]">{enhancementParams.noise_reduction}</span>
                   </div>
                   <input
                     type="range"
@@ -629,7 +630,7 @@ export const EnhancementPage: React.FC = () => {
               {/* Resize & Super-Resolution */}
               <div className="space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#F1F5F9]">Resize & Super-Resolution</span>
+                  <span className="text-xs font-semibold text-[#F4F4F6]">Resize & Super-Resolution</span>
                   <div className="flex items-center gap-1">
                     {[50, 75, 100, 150, 200].map((pct) => (
                       <button
@@ -641,7 +642,7 @@ export const EnhancementPage: React.FC = () => {
                             resize_height: pct === 100 ? null : Math.max(16, Math.round((activeImage.height * pct) / 100)),
                           })
                         }
-                        className="px-1.5 py-0.5 rounded bg-[#151D2B] border border-[#283344] text-[10px] font-mono text-[#A7B3C8] hover:text-white hover:border-cyan-400/50"
+                        className="px-1.5 py-0.5 rounded bg-[#17181E] border border-[#23252F] text-[10px] font-mono text-[#A1A6B3] hover:text-white hover:border-amber-400/50"
                       >
                         {pct}%
                       </button>
@@ -650,7 +651,7 @@ export const EnhancementPage: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[11px] text-[#64748B] block mb-1">Width (px)</label>
+                    <label className="text-[11px] text-[#686D7A] block mb-1">Width (px)</label>
                     <input
                       type="number"
                       placeholder={String(activeImage.width)}
@@ -660,11 +661,11 @@ export const EnhancementPage: React.FC = () => {
                           resize_width: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full rounded-lg bg-[#151D2B] border border-[#283344] px-2.5 py-1.5 font-mono text-[#F1F5F9]"
+                      className="w-full rounded-lg bg-[#17181E] border border-[#23252F] px-2.5 py-1.5 font-mono text-[#F4F4F6]"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-[#64748B] block mb-1">Height (px)</label>
+                    <label className="text-[11px] text-[#686D7A] block mb-1">Height (px)</label>
                     <input
                       type="number"
                       placeholder={String(activeImage.height)}
@@ -674,18 +675,18 @@ export const EnhancementPage: React.FC = () => {
                           resize_height: e.target.value ? Number(e.target.value) : null,
                         })
                       }
-                      className="w-full rounded-lg bg-[#151D2B] border border-[#283344] px-2.5 py-1.5 font-mono text-[#F1F5F9]"
+                      className="w-full rounded-lg bg-[#17181E] border border-[#23252F] px-2.5 py-1.5 font-mono text-[#F4F4F6]"
                     />
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between pt-1">
-                  <label className="flex items-center gap-2 text-[#A7B3C8]">
+                  <label className="flex items-center gap-2 text-[#A1A6B3]">
                     <input
                       type="checkbox"
                       checked={enhancementParams.preserve_aspect_ratio}
                       onChange={(e) => updateEnhancementParams({ preserve_aspect_ratio: e.target.checked })}
-                      className="accent-cyan-400"
+                      className="accent-amber-400"
                     />
                     Lock aspect ratio
                   </label>
@@ -696,7 +697,7 @@ export const EnhancementPage: React.FC = () => {
                         interpolation: e.target.value as "lanczos" | "bicubic" | "bilinear",
                       })
                     }
-                    className="bg-[#151D2B] border border-[#283344] rounded-lg px-2 py-1 text-xs text-[#F1F5F9]"
+                    className="bg-[#17181E] border border-[#23252F] rounded-lg px-2 py-1 text-xs text-[#F4F4F6]"
                   >
                     <option value="lanczos">Lanczos</option>
                     <option value="bicubic">Bicubic</option>
@@ -705,7 +706,7 @@ export const EnhancementPage: React.FC = () => {
                 </div>
 
                 <div className="pt-2">
-                  <label className="text-[11px] text-[#64748B] block mb-1">
+                  <label className="text-[11px] text-[#686D7A] block mb-1">
                     Super-Resolution (Real-ESRGAN — optional)
                   </label>
                   <select
@@ -715,13 +716,13 @@ export const EnhancementPage: React.FC = () => {
                         optional_super_resolution: e.target.value as "none" | "2x" | "4x",
                       })
                     }
-                    className="w-full bg-[#151D2B] border border-[#283344] rounded-lg px-2.5 py-1.5 text-xs text-[#F1F5F9]"
+                    className="w-full bg-[#17181E] border border-[#23252F] rounded-lg px-2.5 py-1.5 text-xs text-[#F4F4F6]"
                   >
                     <option value="none">Disabled</option>
                     <option value="2x">2× (if Real-ESRGAN configured)</option>
                     <option value="4x">4× (if Real-ESRGAN configured)</option>
                   </select>
-                  <p className="text-[11px] text-[#64748B] mt-1">
+                  <p className="text-[11px] text-[#686D7A] mt-1">
                     Note: Super-resolution synthesizes plausible detail and cannot guarantee recovery of original pixels.
                   </p>
                 </div>
@@ -732,11 +733,11 @@ export const EnhancementPage: React.FC = () => {
             <GlassCard>
               <SectionHeader
                 title="Enhancement History"
-                dotColor="#22D3EE"
-                right={<History className="w-4 h-4 text-cyan-400" />}
+                dotColor="#F5B81C"
+                right={<History className="w-4 h-4 text-amber-400" />}
               />
               {!enhancementHistory || enhancementHistory.length === 0 ? (
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-[#686D7A]">
                   No applied enhancement derivatives recorded for this image yet.
                 </p>
               ) : (
@@ -750,16 +751,16 @@ export const EnhancementPage: React.FC = () => {
                   }>).map((item) => (
                     <div
                       key={item.enhancement_id}
-                      className="p-2.5 rounded-xl bg-[#151D2B] border border-[#283344] space-y-1"
+                      className="p-2.5 rounded-xl bg-[#17181E] border border-[#23252F] space-y-1"
                     >
-                      <div className="flex justify-between font-mono text-[#F1F5F9]">
+                      <div className="flex justify-between font-mono text-[#F4F4F6]">
                         <span>{item.enhanced_image_id}</span>
                         <span>{item.processing_duration} ms</span>
                       </div>
-                      <div className="text-[#A7B3C8]">
+                      <div className="text-[#A1A6B3]">
                         {String(item.parameters.sharpening_algorithm)} ({String(item.parameters.sharpening_amount)}%, r={String(item.parameters.radius)}, t={String(item.parameters.threshold)}) · Bright {String(item.parameters.brightness)}% · Contrast {String(item.parameters.contrast)}% · Denoise {String(item.parameters.noise_reduction)}
                       </div>
-                      <div className="text-[#64748B]">{formatLocalDateTime(item.created_at)}</div>
+                      <div className="text-[#686D7A]">{formatLocalDateTime(item.created_at)}</div>
                     </div>
                   ))}
                 </div>

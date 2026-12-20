@@ -17,16 +17,16 @@ const AccordionBlock: React.FC<{
 }> = ({ title, defaultOpen = false, children }) => {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="rounded-xl border border-[#283344] bg-[#151D2B] overflow-hidden">
+    <div className="rounded-xl border border-[#23252F] bg-[#17181E] overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full px-4 py-2.5 flex items-center justify-between text-left text-xs font-semibold text-[#F1F5F9] hover:bg-[#1B2433]/60"
+        className="w-full px-4 py-2.5 flex items-center justify-between text-left text-xs font-semibold text-[#F4F4F6] hover:bg-[#1E2028]/60"
       >
         <span>{title}</span>
-        {open ? <ChevronDown className="w-4 h-4 text-[#64748B]" /> : <ChevronRight className="w-4 h-4 text-[#64748B]" />}
+        {open ? <ChevronDown className="w-4 h-4 text-[#686D7A]" /> : <ChevronRight className="w-4 h-4 text-[#686D7A]" />}
       </button>
-      {open && <div className="px-4 pb-3.5 pt-1.5 text-xs text-[#A7B3C8] border-t border-[#283344]/60 space-y-2">{children}</div>}
+      {open && <div className="px-4 pb-3.5 pt-1.5 text-xs text-[#A1A6B3] border-t border-[#23252F]/60 space-y-2">{children}</div>}
     </div>
   );
 };
@@ -83,13 +83,13 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
       />
 
       {!assessment ? (
-        <div className="py-6 text-center text-xs text-[#64748B]">
+        <div className="py-6 text-center text-xs text-[#686D7A]">
           Run an investigation to view the deterministic forensic assessment, evidence breakdown, and downloadable reports.
         </div>
       ) : (
         <div className="space-y-5">
           {/* Prominent Assessment Banner */}
-          <div className="rounded-2xl bg-[#0D1320] border border-[#283344] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="rounded-2xl bg-[#0D0E12] border border-[#23252F] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <span className="text-xl sm:text-2xl font-bold tracking-tight" style={{ color: meta.dotColor }}>
@@ -97,10 +97,10 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
                 </span>
                 <StatusPill label={meta.shortLabel} status={assessment.classification} />
               </div>
-              <p className="text-xs text-[#A7B3C8] mt-1.5">
+              <p className="text-xs text-[#A1A6B3] mt-1.5">
                 The classifier probability is reported separately from the overall forensic assessment.
               </p>
-              <p className="text-xs text-[#F1F5F9] mt-2 leading-relaxed">{assessment.rationale}</p>
+              <p className="text-xs text-[#F4F4F6] mt-2 leading-relaxed">{assessment.rationale}</p>
             </div>
 
             {/* Download Actions */}
@@ -114,7 +114,7 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold ${
                   pdfUrl
                     ? "gradient-bg-theme text-white shadow-[0_0_16px_var(--theme-glow)] hover:brightness-110"
-                    : "bg-[#1B2433] text-[#64748B] opacity-50 cursor-not-allowed"
+                    : "bg-[#1E2028] text-[#686D7A] opacity-50 cursor-not-allowed"
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" /> Download PDF
@@ -125,10 +125,10 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
                 onClick={(e) => {
                   if (!jsonUrl) e.preventDefault();
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#283344] text-xs font-medium ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#23252F] text-xs font-medium ${
                   jsonUrl
-                    ? "bg-[#1B2433] text-[#F1F5F9] hover:border-cyan-400/50"
-                    : "bg-[#151D2B] text-[#64748B] opacity-50 cursor-not-allowed"
+                    ? "bg-[#1E2028] text-[#F4F4F6] hover:border-amber-400/50"
+                    : "bg-[#17181E] text-[#686D7A] opacity-50 cursor-not-allowed"
                 }`}
               >
                 <Download className="w-3.5 h-3.5" /> Download JSON
@@ -139,10 +139,10 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
                 onClick={(e) => {
                   if (!heatmapUrl) e.preventDefault();
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#283344] text-xs font-medium ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#23252F] text-xs font-medium ${
                   heatmapUrl
-                    ? "bg-[#1B2433] text-[#F1F5F9] hover:border-orange-400/50"
-                    : "bg-[#151D2B] text-[#64748B] opacity-50 cursor-not-allowed"
+                    ? "bg-[#1E2028] text-[#F4F4F6] hover:border-orange-400/50"
+                    : "bg-[#17181E] text-[#686D7A] opacity-50 cursor-not-allowed"
                 }`}
               >
                 <Download className="w-3.5 h-3.5" /> Download Heatmap
@@ -153,10 +153,10 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
                 onClick={(e) => {
                   if (!derivedEnhancedUrl) e.preventDefault();
                 }}
-                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#283344] text-xs font-medium ${
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#23252F] text-xs font-medium ${
                   derivedEnhancedUrl
-                    ? "bg-[#1B2433] text-[#F1F5F9] hover:border-lime-400/50"
-                    : "bg-[#151D2B] text-[#64748B] opacity-50 cursor-not-allowed"
+                    ? "bg-[#1E2028] text-[#F4F4F6] hover:border-lime-400/50"
+                    : "bg-[#17181E] text-[#686D7A] opacity-50 cursor-not-allowed"
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5 text-lime-400" /> Download Enhanced Image
@@ -167,7 +167,7 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
           {/* 10 Structured Expandable Sections per Section 8.8 */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <AccordionBlock title="Executive Summary" defaultOpen>
-              <p className="text-[#F1F5F9] leading-relaxed">
+              <p className="text-[#F4F4F6] leading-relaxed">
                 {explanation?.executive_summary || assessment.rationale}
               </p>
             </AccordionBlock>
@@ -175,10 +175,10 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
             <AccordionBlock title="Classifier Findings" defaultOpen>
               {detection?.status === "completed" ? (
                 <div className="space-y-1">
-                  <p><strong className="text-[#F1F5F9]">Predicted Class:</strong> {detection.prediction}</p>
-                  <p><strong className="text-[#F1F5F9]">Real Probability:</strong> {formatPercent(detection.authentic_probability)} | <strong className="text-[#F1F5F9]">AI Probability:</strong> {formatPercent(detection.ai_probability)}</p>
-                  <p><strong className="text-[#F1F5F9]">Model:</strong> {detection.model_name} ({detection.model_version}) · {detection.calibration_status}</p>
-                  {detection.limitations?.length > 0 && <p className="text-[11px] text-[#64748B]">{detection.limitations[0]}</p>}
+                  <p><strong className="text-[#F4F4F6]">Predicted Class:</strong> {detection.prediction}</p>
+                  <p><strong className="text-[#F4F4F6]">Real Probability:</strong> {formatPercent(detection.authentic_probability)} | <strong className="text-[#F4F4F6]">AI Probability:</strong> {formatPercent(detection.ai_probability)}</p>
+                  <p><strong className="text-[#F4F4F6]">Model:</strong> {detection.model_name} ({detection.model_version}) · {detection.calibration_status}</p>
+                  {detection.limitations?.length > 0 && <p className="text-[11px] text-[#686D7A]">{detection.limitations[0]}</p>}
                 </div>
               ) : (
                 <p>Classifier unavailable ({detection?.status || "not run"}): {detection?.error || "No trained checkpoint configured."}</p>
@@ -187,17 +187,17 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
 
             <AccordionBlock title={`Supporting Evidence (${assessment.supporting_evidence.length})`}>
               {assessment.supporting_evidence.length === 0 ? (
-                <p className="text-[#64748B]">No supporting evidence items recorded.</p>
+                <p className="text-[#686D7A]">No supporting evidence items recorded.</p>
               ) : (
                 <ul className="space-y-2">
                   {assessment.supporting_evidence.map((ev) => (
-                    <li key={ev.evidence_id} className="p-2 rounded-lg bg-[#0D1320] border border-[#283344]">
-                      <div className="flex items-center justify-between text-[11px] font-mono text-cyan-300">
+                    <li key={ev.evidence_id} className="p-2 rounded-lg bg-[#0D0E12] border border-[#23252F]">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-amber-300">
                         <span>{ev.evidence_id} · {ev.source_agent}</span>
                         <span>{ev.verification_status}</span>
                       </div>
-                      <p className="mt-1 text-[#F1F5F9]">{ev.observation}</p>
-                      {ev.limitations && <p className="mt-0.5 text-[11px] text-[#64748B]">Limitation: {ev.limitations}</p>}
+                      <p className="mt-1 text-[#F4F4F6]">{ev.observation}</p>
+                      {ev.limitations && <p className="mt-0.5 text-[11px] text-[#686D7A]">Limitation: {ev.limitations}</p>}
                     </li>
                   ))}
                 </ul>
@@ -223,14 +223,14 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
               <p>
                 EXIF tags: {Object.keys(metadata?.exif || {}).length} · IPTC tags: {Object.keys(metadata?.iptc || {}).length} · XMP tags: {Object.keys(metadata?.xmp || {}).length}.
               </p>
-              <p className="text-[11px] text-[#64748B]">
+              <p className="text-[11px] text-[#686D7A]">
                 {metadata?.notice || "Embedded metadata headers represent unverified claims unless cryptographically signed."}
               </p>
             </AccordionBlock>
 
             <AccordionBlock title="Provenance Findings">
-              <p><strong className="text-[#F1F5F9]">C2PA Manifest Status:</strong> {provenance?.manifest_status || "verification_unavailable"}</p>
-              <p><strong className="text-[#F1F5F9]">Signature:</strong> {provenance?.signature_status || "unavailable"} · <strong className="text-[#F1F5F9]">Trust:</strong> {provenance?.trust_status || "unavailable"}</p>
+              <p><strong className="text-[#F4F4F6]">C2PA Manifest Status:</strong> {provenance?.manifest_status || "verification_unavailable"}</p>
+              <p><strong className="text-[#F4F4F6]">Signature:</strong> {provenance?.signature_status || "unavailable"} · <strong className="text-[#F4F4F6]">Trust:</strong> {provenance?.trust_status || "unavailable"}</p>
             </AccordionBlock>
 
             <AccordionBlock title="Forensic Findings">
@@ -257,7 +257,7 @@ export const FinalAssessmentCard: React.FC<FinalAssessmentCardProps> = ({
               {explanation?.detailed_sections ? (
                 <div className="space-y-1.5">
                   <p>{explanation.detailed_sections.final_interpretation}</p>
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-[11px] text-[#686D7A]">
                     Referenced Evidence IDs: {explanation.evidence_references.join(", ") || "None"}
                   </p>
                 </div>

@@ -28,29 +28,29 @@ export const ImageLightbox: React.FC<ImageLightboxProps> = ({ open, src, title, 
       aria-modal="true"
       aria-label={title}
     >
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#283344] bg-[#0D111C]">
-        <span className="text-sm font-medium text-[#F1F5F9] truncate">{title}</span>
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#23252F] bg-[#0C0C0F]">
+        <span className="text-sm font-medium text-[#F4F4F6] truncate">{title}</span>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.25).toFixed(2)))}
-            className="p-2 rounded-lg bg-[#1B2433] border border-[#283344] text-[#F1F5F9] hover:border-cyan-400/50"
+            className="p-2 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#F4F4F6] hover:border-amber-400/50"
             title="Zoom out"
           >
             <ZoomOut className="w-4 h-4" />
           </button>
-          <span className="text-xs font-mono text-[#A7B3C8] w-12 text-center">
+          <span className="text-xs font-mono text-[#A1A6B3] w-12 text-center">
             {Math.round(zoom * 100)}%
           </span>
           <button
             onClick={() => setZoom((z) => Math.min(5, +(z + 0.25).toFixed(2)))}
-            className="p-2 rounded-lg bg-[#1B2433] border border-[#283344] text-[#F1F5F9] hover:border-cyan-400/50"
+            className="p-2 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#F4F4F6] hover:border-amber-400/50"
             title="Zoom in"
           >
             <ZoomIn className="w-4 h-4" />
           </button>
           <button
             onClick={reset}
-            className="p-2 rounded-lg bg-[#1B2433] border border-[#283344] text-[#F1F5F9] hover:border-cyan-400/50"
+            className="p-2 rounded-lg bg-[#1E2028] border border-[#23252F] text-[#F4F4F6] hover:border-amber-400/50"
             title="Reset zoom"
           >
             <RotateCcw className="w-4 h-4" />

@@ -8,6 +8,7 @@ export const THEMES: Array<{
   name: string;
   gradient: string;
 }> = [
+  { id: "shinigami-gold", name: "Shinigami Gold", gradient: "linear-gradient(135deg, #F5B81C, #FACC15, #EA580C)" },
   { id: "cyber-cyan", name: "Cyber Cyan", gradient: "linear-gradient(135deg, #22D3EE, #3B82F6, #8B5CF6)" },
   { id: "solar-orange", name: "Solar Orange", gradient: "linear-gradient(135deg, #FB923C, #F472B6, #FACC15)" },
   { id: "emerald-matrix", name: "Emerald Matrix", gradient: "linear-gradient(135deg, #34D399, #14B8A6, #22D3EE)" },
@@ -19,7 +20,7 @@ export const ThemeSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
 
   if (collapsed) {
     return (
-      <div className="p-2 rounded-xl bg-[#111827] border border-[#283344] flex flex-col items-center gap-2">
+      <div className="p-2 rounded-xl bg-[#121317]/90 border border-[#23252F] flex flex-col items-center gap-1.5">
         {THEMES.map((t) => (
           <button
             key={t.id}
@@ -28,8 +29,8 @@ export const ThemeSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
             aria-label={`Select ${t.name} theme`}
             style={{ background: t.gradient }}
             className={cn(
-              "w-5 h-5 rounded-full transition-transform",
-              theme === t.id ? "ring-2 ring-white scale-110" : "opacity-70 hover:opacity-100"
+              "w-4 h-4 rounded-full transition-transform",
+              theme === t.id ? "ring-2 ring-white scale-110" : "opacity-65 hover:opacity-100"
             )}
           />
         ))}
@@ -38,16 +39,16 @@ export const ThemeSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
   }
 
   return (
-    <div className="p-3 rounded-2xl bg-[#111827] border border-[#283344]">
-      <div className="flex items-center justify-between mb-2.5">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+    <div className="px-3 py-2.5 rounded-2xl bg-[#121317]/90 border border-[#23252F] backdrop-blur-sm">
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#686D7A]">
           Theme
         </span>
-        <span className="text-[11px] text-[#A7B3C8]">
+        <span className="text-[10px] text-[#A1A6B3]">
           {THEMES.find((t) => t.id === theme)?.name}
         </span>
       </div>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-1.5">
         {THEMES.map((t) => (
           <button
             key={t.id}
@@ -56,10 +57,10 @@ export const ThemeSelector: React.FC<{ collapsed?: boolean }> = ({ collapsed }) 
             aria-label={`Select ${t.name} theme`}
             style={{ background: t.gradient }}
             className={cn(
-              "w-7 h-7 rounded-full transition-all duration-150",
+              "w-6 h-6 rounded-full transition-all duration-150",
               theme === t.id
-                ? "ring-2 ring-white ring-offset-2 ring-offset-[#111827] scale-110"
-                : "opacity-75 hover:opacity-100 hover:scale-105"
+                ? "ring-2 ring-white ring-offset-2 ring-offset-[#121317] scale-110"
+                : "opacity-70 hover:opacity-100 hover:scale-105"
             )}
           />
         ))}

@@ -6,20 +6,22 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Cinzel", "Georgia", "serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
       colors: {
         bg: {
-          main: "#090D16",
-          sidebar: "#0D111C",
-          card: "#111827",
-          secondary: "#151D2B",
-          elevated: "#1B2433",
+          main: "#08080A",
+          sidebar: "#0C0C0F",
+          card: "#121317",
+          secondary: "#17181E",
+          elevated: "#1E2028",
         },
         border: {
-          subtle: "#283344",
+          subtle: "#23252F",
         },
         accent: {
+          gold: "#F5B81C",
           cyan: "#22D3EE",
           blue: "#3B82F6",
           purple: "#8B5CF6",
@@ -28,7 +30,7 @@ export default {
           yellow: "#FACC15",
           lime: "#A3E635",
           green: "#34D399",
-          error: "#FB7185",
+          error: "#EF4444",
         },
       },
       borderRadius: {
