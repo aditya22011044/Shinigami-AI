@@ -118,13 +118,11 @@ class BaseAIDetector(ABC):
             self.error_message = f"Checkpoint file '{ckpt_filename}' is missing."
             return False, self.status
 
+        # Store the expected digest from the manifest and defer hashing the
+        # (potentially very large) checkpoint until the model is first loaded,
+        # so registry construction / startup stays fast. Integrity is still
+        # enforced in load_model() before any weights are used.
         expected_sha = raw.get("sha256", "")
-        if expected_sha:
-            actual_sha = compute_sha256_file(ckpt_path)
-            if actual_sha.lower() != expected_sha.lower():
-                self.status = "invalid_checkpoint"
-                self.error_message = "Checkpoint SHA-256 verification failed."
-                return False, self.status
 
         self.manifest = ModelManifest(
             model_id=raw.get("model_id", self.model_id),
@@ -132,7 +130,7 @@ class BaseAIDetector(ABC):
             architecture=arch,
             model_version=str(raw.get("model_version", "1.0.0")),
             checkpoint_filename=ckpt_filename,
-            sha256=expected_sha or compute_sha256_file(ckpt_path),
+            sha256=expected_sha,
             input_size=list(raw.get("input_size", self.default_input_size)),
             resize_strategy=str(raw.get("resize_strategy", "resize")),
             normalization_mean=list(raw.get("normalization_mean", self.default_mean)),
@@ -160,6 +158,12 @@ class BaseAIDetector(ABC):
                 raise RuntimeError(self.error_message or f"Model status: {status}")
 
             ckpt_path = self.checkpoint_dir / self.manifest.checkpoint_filename
+            if self.manifest.sha256:
+                actual_sha = compute_sha256_file(ckpt_path)
+                if actual_sha.lower() != self.manifest.sha256.lower():
+                    self.status = "invalid_checkpoint"
+                    self.error_message = "Checkpoint SHA-256 verification failed."
+                    raise RuntimeError(self.error_message)
             model = self.build_backbone(num_classes=2)
 
             if ckpt_path.suffix.lower() == ".safetensors":

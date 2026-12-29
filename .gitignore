@@ -19,6 +19,11 @@ frontend/.vite/
 # Vercel local project link
 .vercel/
 
+# Local deployment staging & CLI tooling (contains copied weights)
+hf_space/
+.fly_tools/
+.vercel_cfg/
+
 # Local runtime storage & checkpoints
 storage/originals/*
 storage/thumbnails/*

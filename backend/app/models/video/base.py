@@ -146,13 +146,9 @@ class BaseVideoDetector(ABC):
             self.error_message = f"Video checkpoint file '{ckpt_filename}' is missing."
             return False, self.status
 
+        # Defer checkpoint hashing until the model is first loaded so startup
+        # stays fast; integrity is enforced in load_model() before use.
         expected_sha = raw.get("sha256", "")
-        if expected_sha:
-            actual_sha = compute_sha256_file(ckpt_path)
-            if actual_sha.lower() != str(expected_sha).lower():
-                self.status = "invalid_checkpoint"
-                self.error_message = "Video checkpoint SHA-256 verification failed."
-                return False, self.status
 
         self.manifest = VideoModelManifest(
             model_id=raw.get("model_id", self.model_id),
@@ -160,7 +156,7 @@ class BaseVideoDetector(ABC):
             architecture=arch or self.architecture,
             model_version=str(raw.get("model_version", raw.get("version", "1.0.0"))),
             checkpoint_filename=ckpt_filename,
-            sha256=expected_sha or compute_sha256_file(ckpt_path),
+            sha256=str(expected_sha),
             media_type=raw.get("media_type", "video"),
             num_classes=int(raw.get("num_classes", self.num_classes)),
             class_to_index=dict(class_map),
@@ -202,6 +198,12 @@ class BaseVideoDetector(ABC):
                 raise RuntimeError(self.error_message or f"Model status: {status}")
 
             ckpt_path = self.checkpoint_dir / self.manifest.checkpoint_filename
+            if self.manifest.sha256:
+                actual_sha = compute_sha256_file(ckpt_path)
+                if actual_sha.lower() != self.manifest.sha256.lower():
+                    self.status = "invalid_checkpoint"
+                    self.error_message = "Video checkpoint SHA-256 verification failed."
+                    raise RuntimeError(self.error_message)
             model = self.build_model(num_classes=self.manifest.num_classes)
 
             if ckpt_path.suffix.lower() == ".safetensors":
