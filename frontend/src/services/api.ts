@@ -15,7 +15,10 @@ export const API_BASE_URL =
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 60000,
+  // The backend is hosted on a free tier that cold-starts on first request
+  // (loading ~1.2 GB of model weights takes ~60s). A 60s timeout used to
+  // abort that first request; allow enough headroom for a cold start.
+  timeout: 180000,
 });
 
 export function resolveApiAssetUrl(path?: string | null): string {
