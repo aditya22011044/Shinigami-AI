@@ -5,3 +5,12 @@ dist
 .trae
 .log
 .figma
+render.yaml
+backend
+notebooks
+checkpoints
+checkpoints_1
+storage
+Data
+Data_Video
+Data_Video_1

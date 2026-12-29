@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
-      "@images": path.resolve(__dirname, "../images"),
+      "@images": path.resolve(__dirname, "./src/assets"),
     },
   },
   server: {
