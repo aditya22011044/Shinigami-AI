@@ -135,3 +135,31 @@ def test_end_to_end_configured_model_full_workflow_and_delete(client, test_env):
     assert del_resp.status_code == 200
     assert del_resp.json()["deleted"] is True
     assert client.get("/api/history").json()["total"] == 0
+
+
+def test_llm_provider_fallback_chain_order(monkeypatch):
+    from app.config import Settings
+    from app.services import llm_provider
+
+    s = Settings(
+        LLM_PROVIDER="chain",
+        LLM_PROVIDERS="gemini,openrouter,groq,nvidia",
+        GEMINI_API_KEY="g-key",
+        OPENROUTER_API_KEY="or-key",
+        GROQ_API_KEY="gr-key",
+        NVIDIA_API_KEY="nv-key",
+    )
+    attempts: list[str] = []
+
+    def fake_single(provider_name, system_prompt, user_prompt, settings, image_path=None):
+        attempts.append(provider_name)
+        if provider_name in ("gemini", "openrouter"):
+            raise RuntimeError(f"{provider_name} down")
+        return {"executive_summary": "ok"}, provider_name, "mock-model"
+
+    monkeypatch.setattr(llm_provider, "_call_single_provider_json", fake_single)
+    data, used_provider, used_model = llm_provider.call_structured_llm("sys", "usr", s)
+    assert attempts == ["gemini", "openrouter", "groq"]
+    assert used_provider == "groq"
+    assert used_model == "mock-model"
+    assert data["executive_summary"] == "ok"

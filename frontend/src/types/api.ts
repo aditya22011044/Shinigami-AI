@@ -345,12 +345,25 @@ export interface DashboardResponse {
   system_summary: Record<string, unknown>;
 }
 
+export type LLMProviderId =
+  | "disabled"
+  | "auto"
+  | "chain"
+  | "gemini"
+  | "openrouter"
+  | "groq"
+  | "nvidia"
+  | "openai"
+  | "azure_openai"
+  | "ollama";
+
 export interface SettingsResponse {
   default_model: string;
   authentic_threshold: number;
   ai_generated_threshold: number;
   calibration_status: string;
-  llm_provider: "disabled" | "openai" | "azure_openai" | "ollama" | "nvidia";
+  llm_provider: LLMProviderId;
+  llm_providers?: string;
   llm_model: string;
   llm_available: boolean;
   llm_multimodal_supported: boolean;

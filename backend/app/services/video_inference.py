@@ -47,7 +47,12 @@ def apply_video_decision_policy(
     class_probabilities: dict[str, float],
     thresholds: dict[str, float],
 ) -> dict[str, Any]:
-    """Deterministic decision policy: min class score + min class margin."""
+    """Deterministic decision policy: min class score + min class margin.
+
+    A single class whose probability clears the decisive floor (>70% by default)
+    is always reported as that class and never downgraded to "inconclusive",
+    even when the top-two margin is small.
+    """
     if not class_probabilities:
         return {
             "predicted_class": None,
@@ -62,8 +67,9 @@ def apply_video_decision_policy(
 
     min_score = float(thresholds.get("min_class_score", 0.75))
     min_margin = float(thresholds.get("min_class_margin", 0.15))
+    decisive_score = float(thresholds.get("decisive_class_score", 0.70))
 
-    if top_score >= min_score and margin >= min_margin:
+    if (top_score >= min_score and margin >= min_margin) or top_score > decisive_score:
         assessment = CLASS_TO_ASSESSMENT.get(top_class, "inconclusive")
     else:
         assessment = "inconclusive_review_recommended"
@@ -209,6 +215,7 @@ def run_video_detection(
             "min_class_score": settings.VIDEO_MIN_CLASS_SCORE,
             "min_class_margin": settings.VIDEO_MIN_CLASS_MARGIN,
         }
+    thresholds.setdefault("decisive_class_score", settings.VIDEO_DECISIVE_CLASS_SCORE)
     decision = apply_video_decision_policy(video_probs, thresholds)
 
     valid_coverage = round(valid_clips / max(1, len(clips)), 4)

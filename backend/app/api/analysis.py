@@ -7,6 +7,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
 from app.agents.state import InvestigationState
@@ -39,6 +40,26 @@ def _start_investigation(req: AnalyzeRequest, db: Session) -> AnalyzeAcceptedRes
     model_id = req.model_id or saved_settings.get("default_model") or settings.DEFAULT_MODEL
     auth_th = float(saved_settings.get("authentic_threshold", settings.AUTHENTIC_THRESHOLD))
     ai_th = float(saved_settings.get("ai_generated_threshold", settings.AI_GENERATED_THRESHOLD))
+
+    # Idempotency guard: a duplicated submit (e.g. a double-click) must not queue a
+    # second investigation for the same image + model while the first is still in flight.
+    in_flight = db.scalar(
+        select(AnalysisRecord)
+        .where(
+            AnalysisRecord.image_id == img.id,
+            AnalysisRecord.model_id == model_id,
+            AnalysisRecord.is_demo.is_(False),
+            AnalysisRecord.status.in_(["pending", "running"]),
+        )
+        .order_by(desc(AnalysisRecord.started_at))
+    )
+    if in_flight is not None:
+        return AnalyzeAcceptedResponse(
+            analysis_id=in_flight.id,
+            status="accepted",
+            events_url=f"/api/analyses/{in_flight.id}/events",
+            result_url=f"/api/analyses/{in_flight.id}",
+        )
 
     analysis_id = new_id("ana")
     now = datetime.now(timezone.utc)

@@ -124,97 +124,10 @@ def build_deterministic_video_explanation(
 
 
 def _call_llm_json(system_prompt: str, user_prompt: str, settings: Settings) -> tuple[dict[str, Any], str, str]:
-    """Call the configured LLM provider and return (parsed_json, provider, model)."""
-    from app.services.llm_provider import _resolve_nvidia_models  # reuse model chain resolution
+    """Call the configured LLM provider (or fallback chain) and return (parsed_json, provider, model)."""
+    from app.services.llm_provider import call_structured_llm
 
-    provider = settings.LLM_PROVIDER
-    if provider == "openai":
-        if not settings.OPENAI_API_KEY:
-            raise RuntimeError("OPENAI_API_KEY is not configured.")
-        from openai import OpenAI
-
-        client = OpenAI(
-            api_key=settings.OPENAI_API_KEY,
-            base_url=settings.OPENAI_BASE_URL or None,
-            timeout=float(settings.AGENT_TIMEOUT_SECONDS),
-        )
-        model_name = settings.LLM_MODEL or "gpt-4o-mini"
-        resp = client.chat.completions.create(
-            model=model_name,
-            response_format={"type": "json_object"},
-            messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
-            temperature=0.1,
-        )
-        return json.loads(resp.choices[0].message.content or "{}"), "openai", model_name
-
-    if provider == "azure_openai":
-        if not (settings.AZURE_OPENAI_API_KEY and settings.AZURE_OPENAI_ENDPOINT and settings.AZURE_OPENAI_DEPLOYMENT):
-            raise RuntimeError("Azure OpenAI configuration is incomplete.")
-        from openai import AzureOpenAI
-
-        client = AzureOpenAI(
-            api_key=settings.AZURE_OPENAI_API_KEY,
-            azure_endpoint=settings.AZURE_OPENAI_ENDPOINT,
-            api_version=settings.AZURE_OPENAI_API_VERSION,
-            timeout=float(settings.AGENT_TIMEOUT_SECONDS),
-        )
-        model_name = settings.AZURE_OPENAI_DEPLOYMENT
-        resp = client.chat.completions.create(
-            model=model_name,
-            response_format={"type": "json_object"},
-            messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
-            temperature=0.1,
-        )
-        return json.loads(resp.choices[0].message.content or "{}"), "azure_openai", model_name
-
-    if provider == "ollama":
-        model_name = settings.LLM_MODEL or "llama3.2"
-        base = settings.OLLAMA_BASE_URL.rstrip("/")
-        with httpx.Client(timeout=float(settings.AGENT_TIMEOUT_SECONDS)) as client:
-            r = client.post(
-                f"{base}/api/chat",
-                json={
-                    "model": model_name,
-                    "format": "json",
-                    "stream": False,
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
-                },
-            )
-            r.raise_for_status()
-            data = r.json()
-        content = (data.get("message") or {}).get("content") or "{}"
-        return json.loads(content), "ollama", model_name
-
-    if provider == "nvidia":
-        if not settings.NVIDIA_API_KEY:
-            raise RuntimeError("NVIDIA_API_KEY is not configured.")
-        from openai import OpenAI
-
-        client = OpenAI(
-            api_key=settings.NVIDIA_API_KEY,
-            base_url=settings.NVIDIA_BASE_URL or None,
-            timeout=float(settings.AGENT_TIMEOUT_SECONDS),
-            max_retries=0,
-        )
-        errors: list[str] = []
-        for model_name in _resolve_nvidia_models(settings):
-            try:
-                resp = client.chat.completions.create(
-                    model=model_name,
-                    response_format={"type": "json_object"},
-                    messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
-                    temperature=0.1,
-                )
-                return json.loads(resp.choices[0].message.content or "{}"), "nvidia", model_name
-            except Exception as model_exc:  # noqa: BLE001 - try the next model in the chain
-                errors.append(f"{model_name}: {model_exc}")
-                continue
-        raise RuntimeError("All NVIDIA models failed. " + " | ".join(errors))
-
-    raise RuntimeError(f"Unsupported LLM provider '{provider}'.")
+    return call_structured_llm(system_prompt, user_prompt, settings)
 
 
 def generate_video_llm_explanation(

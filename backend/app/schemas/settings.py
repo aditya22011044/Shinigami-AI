@@ -6,12 +6,27 @@ from typing import Any, Literal, Optional
 from pydantic import BaseModel, Field, model_validator
 
 
+LLMProviderType = Literal[
+    "disabled",
+    "auto",
+    "chain",
+    "gemini",
+    "openrouter",
+    "groq",
+    "nvidia",
+    "openai",
+    "azure_openai",
+    "ollama",
+]
+
+
 class SettingsResponse(BaseModel):
     default_model: str
     authentic_threshold: float
     ai_generated_threshold: float
     calibration_status: str
-    llm_provider: Literal["disabled", "openai", "azure_openai", "ollama", "nvidia"]
+    llm_provider: LLMProviderType
+    llm_providers: str = "gemini,openrouter,groq,nvidia"
     llm_model: str
     llm_available: bool
     llm_multimodal_supported: bool
@@ -30,7 +45,8 @@ class SettingsUpdateRequest(BaseModel):
     default_model: Optional[str] = None
     authentic_threshold: Optional[float] = Field(default=None, ge=0.05, le=0.49)
     ai_generated_threshold: Optional[float] = Field(default=None, ge=0.51, le=0.95)
-    llm_provider: Optional[Literal["disabled", "openai", "azure_openai", "ollama", "nvidia"]] = None
+    llm_provider: Optional[LLMProviderType] = None
+    llm_providers: Optional[str] = None
     llm_model: Optional[str] = None
     enable_external_image_sharing: Optional[bool] = None
     enable_llm_explanation: Optional[bool] = None

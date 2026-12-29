@@ -384,6 +384,7 @@ export interface VideoSettings {
   max_clips: number;
   min_class_score: number;
   min_class_margin: number;
+  decisive_class_score: number;
   min_valid_coverage: number;
   enable_optical_flow: boolean;
   enable_face_tracking: boolean;

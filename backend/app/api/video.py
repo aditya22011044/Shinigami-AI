@@ -66,6 +66,7 @@ def _settings_from_db(db: Session) -> VideoSettingsSchema:
         "max_clips": settings.VIDEO_MAX_CLIPS,
         "min_class_score": settings.VIDEO_MIN_CLASS_SCORE,
         "min_class_margin": settings.VIDEO_MIN_CLASS_MARGIN,
+        "decisive_class_score": settings.VIDEO_DECISIVE_CLASS_SCORE,
         "min_valid_coverage": settings.VIDEO_MIN_VALID_COVERAGE,
         "enable_optical_flow": settings.VIDEO_ENABLE_OPTICAL_FLOW,
         "enable_face_tracking": settings.VIDEO_ENABLE_FACE_TRACKING,
@@ -417,6 +418,7 @@ def start_video_analysis(req: VideoAnalyzeRequest, db: Session = Depends(get_db)
         "enable_temporal_occlusion": video_settings.enable_temporal_occlusion,
         "min_class_score": video_settings.min_class_score,
         "min_class_margin": video_settings.min_class_margin,
+        "decisive_class_score": video_settings.decisive_class_score,
     }
 
     investigation_id = new_id("vinv")

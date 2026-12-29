@@ -13,7 +13,7 @@ from app.database.entities import AnalysisRecord, ArtifactRecord, ImageRecord
 from app.database.repositories import SettingRepository
 from app.models.registry import get_model_registry
 from app.schemas.settings import LLMTestResponse, SettingsResponse, SettingsUpdateRequest
-from app.services.llm_provider import test_llm_connection
+from app.services.llm_provider import is_provider_configured, test_llm_connection
 
 router = APIRouter(tags=["Settings"])
 
@@ -46,15 +46,11 @@ def _build_settings_response(db: Session) -> SettingsResponse:
     auth_th = float(saved.get("authentic_threshold", settings.AUTHENTIC_THRESHOLD))
     ai_th = float(saved.get("ai_generated_threshold", settings.AI_GENERATED_THRESHOLD))
     llm_provider = str(saved.get("llm_provider", settings.LLM_PROVIDER))
+    llm_providers = str(saved.get("llm_providers", settings.LLM_PROVIDERS))
     llm_model = str(saved.get("llm_model", settings.LLM_MODEL))
 
     active_info = registry.get_model_info(default_model)
-    llm_available = (
-        (llm_provider == "openai" and bool(settings.OPENAI_API_KEY))
-        or (llm_provider == "azure_openai" and bool(settings.AZURE_OPENAI_API_KEY))
-        or (llm_provider == "nvidia" and bool(settings.NVIDIA_API_KEY))
-        or (llm_provider == "ollama")
-    )
+    llm_available = is_provider_configured(llm_provider, settings)
 
     ext_share = bool(
         saved.get("enable_external_image_sharing", settings.ENABLE_EXTERNAL_IMAGE_SHARING)
@@ -65,6 +61,7 @@ def _build_settings_response(db: Session) -> SettingsResponse:
         ai_generated_threshold=ai_th,
         calibration_status=active_info.calibration_status if active_info else "uncalibrated",
         llm_provider=llm_provider,  # type: ignore[arg-type]
+        llm_providers=llm_providers,
         llm_model=llm_model,
         llm_available=llm_available,
         llm_multimodal_supported=bool(ext_share and llm_provider != "disabled"),
@@ -109,6 +106,8 @@ def update_app_settings(payload: SettingsUpdateRequest, db: Session = Depends(ge
 
     if "llm_provider" in updates:
         settings.LLM_PROVIDER = updates["llm_provider"]
+    if "llm_providers" in updates:
+        settings.LLM_PROVIDERS = updates["llm_providers"]
     if "llm_model" in updates:
         settings.LLM_MODEL = updates["llm_model"]
     if "authentic_threshold" in updates:

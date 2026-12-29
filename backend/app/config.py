@@ -52,8 +52,29 @@ class Settings(BaseSettings):
     GAN_GATE_MODEL: str = "convnext_tiny"
     MODERN_AI_MODEL: str = "modern_ai"
 
-    LLM_PROVIDER: Literal["disabled", "openai", "azure_openai", "ollama", "nvidia"] = "disabled"
+    LLM_PROVIDER: Literal[
+        "disabled",
+        "auto",
+        "chain",
+        "gemini",
+        "openrouter",
+        "groq",
+        "nvidia",
+        "openai",
+        "azure_openai",
+        "ollama",
+    ] = "disabled"
+    LLM_PROVIDERS: str = "gemini,openrouter,groq,nvidia"
     LLM_MODEL: str = ""
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-flash-latest"
+    GEMINI_BASE_URL: str = "https://generativelanguage.googleapis.com/v1beta"
+    OPENROUTER_API_KEY: str = ""
+    OPENROUTER_MODEL: str = "qwen/qwen4-35b-a3b"
+    OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
+    GROQ_API_KEY: str = ""
+    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
     OPENAI_API_KEY: str = ""
     OPENAI_BASE_URL: str = ""
     AZURE_OPENAI_ENDPOINT: str = ""
@@ -91,6 +112,7 @@ class Settings(BaseSettings):
     VIDEO_SAMPLING_STRATEGY: str = "temporal_clips"  # temporal_clips | uniform | contiguous | fixed_fps
     VIDEO_MIN_CLASS_SCORE: float = Field(default=0.75, ge=0.34, le=0.999)
     VIDEO_MIN_CLASS_MARGIN: float = Field(default=0.15, ge=0.0, le=0.9)
+    VIDEO_DECISIVE_CLASS_SCORE: float = Field(default=0.70, ge=0.34, le=0.999)
     VIDEO_MIN_VALID_COVERAGE: float = Field(default=0.6, ge=0.0, le=1.0)
     VIDEO_MODEL_DIR: str = "checkpoints/video"
     VIDEO_DEVICE: str = "auto"  # auto | cpu | cuda

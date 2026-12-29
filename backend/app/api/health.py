@@ -12,6 +12,7 @@ from app.database.connection import get_db
 from app.models.registry import get_model_registry
 from app.schemas.common import HealthResponse, ModelInfoResponse
 from app.services.c2pa_verifier import check_c2pa_availability
+from app.services.llm_provider import is_provider_configured
 from app.services.metadata_extractor import check_exiftool_availability
 
 router = APIRouter(tags=["System & Models"])
@@ -33,16 +34,7 @@ def get_health(db: Session = Depends(get_db)):
 
     llm_status = "disabled"
     if settings.LLM_PROVIDER != "disabled":
-        if settings.LLM_PROVIDER == "openai" and settings.OPENAI_API_KEY:
-            llm_status = "configured"
-        elif settings.LLM_PROVIDER == "azure_openai" and settings.AZURE_OPENAI_API_KEY:
-            llm_status = "configured"
-        elif settings.LLM_PROVIDER == "ollama":
-            llm_status = "configured"
-        elif settings.LLM_PROVIDER == "nvidia" and settings.NVIDIA_API_KEY:
-            llm_status = "configured"
-        else:
-            llm_status = "missing_credentials"
+        llm_status = "configured" if is_provider_configured(settings.LLM_PROVIDER, settings) else "missing_credentials"
 
     return HealthResponse(
         status="ok" if db_status == "connected" else "degraded",

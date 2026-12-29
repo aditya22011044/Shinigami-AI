@@ -149,7 +149,8 @@ export const VideoDetectionResult: React.FC<VideoDetectionResultProps> = ({
           </span>
           <span>
             Policy: score ≥ {formatPercent(detection?.thresholds?.min_class_score ?? 0.75, 0)} · margin ≥{" "}
-            {formatPercent(detection?.thresholds?.min_class_margin ?? 0.15, 0)}
+            {formatPercent(detection?.thresholds?.min_class_margin ?? 0.15, 0)} · or top class &gt;{" "}
+            {formatPercent(detection?.thresholds?.decisive_class_score ?? 0.7, 0)}
           </span>
         </div>
 

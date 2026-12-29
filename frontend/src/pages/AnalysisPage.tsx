@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, FlaskConical, Play, SlidersHorizontal } from "lucide-react";
@@ -43,6 +43,7 @@ export const AnalysisPage: React.FC = () => {
   const [demoResult, setDemoResult] = useState<FullAnalysisResponse | null>(null);
   const [starting, setStarting] = useState(false);
   const [regeneratingXai, setRegeneratingXai] = useState(false);
+  const startingRef = useRef(false);
 
   const effectiveAnalysisId = urlAnalysisId || activeAnalysisId;
 
@@ -165,7 +166,8 @@ export const AnalysisPage: React.FC = () => {
   }, [effectiveAnalysisId, analysisData?.status, demoResult, refetchAnalysis, queryClient]);
 
   const handleAnalyze = async () => {
-    if (!activeImage) return;
+    if (!activeImage || startingRef.current) return;
+    startingRef.current = true;
     setDemoResult(null);
     setStarting(true);
     setLiveAgents(INITIAL_AGENTS);
@@ -190,6 +192,7 @@ export const AnalysisPage: React.FC = () => {
       toast.error(msg);
     } finally {
       setStarting(false);
+      startingRef.current = false;
     }
   };
 

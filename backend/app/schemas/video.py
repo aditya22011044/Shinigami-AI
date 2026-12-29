@@ -467,6 +467,7 @@ class VideoSettingsSchema(BaseModel):
     max_clips: int = 16
     min_class_score: float = 0.75
     min_class_margin: float = 0.15
+    decisive_class_score: float = 0.70
     min_valid_coverage: float = 0.6
     enable_optical_flow: bool = True
     enable_face_tracking: bool = False

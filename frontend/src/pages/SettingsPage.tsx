@@ -24,6 +24,7 @@ import {
 } from "@/components/shared/UIPrimitives";
 import { api } from "@/services/api";
 import { videoApi } from "@/services/videoApi";
+import type { LLMProviderId } from "@/types/api";
 import type { VideoSettings } from "@/types/video";
 import { useAppStore } from "@/stores/useAppStore";
 
@@ -72,7 +73,8 @@ export const SettingsPage: React.FC = () => {
 
   const [authTh, setAuthTh] = useState(0.25);
   const [aiTh, setAiTh] = useState(0.75);
-  const [llmProvider, setLlmProvider] = useState<"disabled" | "openai" | "azure_openai" | "ollama" | "nvidia">("disabled");
+  const [llmProvider, setLlmProvider] = useState<LLMProviderId>("disabled");
+  const [llmProviders, setLlmProviders] = useState("gemini,openrouter,groq,nvidia");
   const [llmModel, setLlmModel] = useState("");
   const [enableLlm, setEnableLlm] = useState(true);
   const [enableGradcam, setEnableGradcam] = useState(true);
@@ -90,6 +92,7 @@ export const SettingsPage: React.FC = () => {
     setAuthTh(settings.authentic_threshold);
     setAiTh(settings.ai_generated_threshold);
     setLlmProvider(settings.llm_provider);
+    setLlmProviders(settings.llm_providers || "gemini,openrouter,groq,nvidia");
     setLlmModel(settings.llm_model);
     setEnableLlm(settings.enable_llm_explanation);
     setEnableGradcam(settings.enable_gradcam);
@@ -144,6 +147,7 @@ export const SettingsPage: React.FC = () => {
       authentic_threshold: authTh,
       ai_generated_threshold: aiTh,
       llm_provider: llmProvider,
+      llm_providers: llmProviders,
       llm_model: llmModel,
       enable_llm_explanation: enableLlm,
       enable_gradcam: enableGradcam,
@@ -394,14 +398,18 @@ export const SettingsPage: React.FC = () => {
                 <label className="text-[#686D7A] block mb-1">LLM Provider</label>
                 <select
                   value={llmProvider}
-                  onChange={(e) => setLlmProvider(e.target.value as typeof llmProvider)}
+                  onChange={(e) => setLlmProvider(e.target.value as LLMProviderId)}
                   className="w-full px-3 py-2 rounded-xl bg-[#17181E] border border-[#23252F] text-[#F4F4F6]"
                 >
                   <option value="disabled">Disabled (Rule-Based Fallback)</option>
+                  <option value="chain">Ordered Chain (Gemini → OpenRouter → Groq → NVIDIA)</option>
+                  <option value="gemini">Google Gemini (Primary)</option>
+                  <option value="openrouter">OpenRouter (Fallback 1)</option>
+                  <option value="groq">Groq (Fallback 2 · Text Only)</option>
+                  <option value="nvidia">NVIDIA NIM (Fallback 3)</option>
                   <option value="openai">OpenAI-Compatible</option>
                   <option value="azure_openai">Azure OpenAI</option>
                   <option value="ollama">Ollama (Local)</option>
-                  <option value="nvidia">NVIDIA NIM (OpenAI-Compatible)</option>
                 </select>
               </div>
               <div>
